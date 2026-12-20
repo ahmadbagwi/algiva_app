@@ -293,3 +293,15 @@ docker compose exec -T postgres pg_restore --list < "$backup" >/dev/null
 Cadangkan juga volume files, konfigurasi, APP_KEY, data NPM dan sertifikat. Simpan salinan terenkripsi di luar VPS. Uji restore berkala ke database terisolasi. Daftar arsip yang terbaca belum membuktikan pemulihan berhasil.
 
 Jika skema kompatibel, pulihkan kedua digest sebelumnya di .env lalu jalankan `docker compose pull backend frontend` dan `docker compose up -d --no-deps backend frontend`. Ulangi pemeriksaan HTTPS. Jika skema tidak kompatibel, hentikan penulisan, periksa hasil migrasi dan uji pemulihan terpisah sebelum mengalihkan trafik. Hindari penghapusan volume dan rollback skema otomatis.
+
+## Akun pertama
+
+Setelah Compose menyelesaikan migrasi, jalankan sekali dari root proyek.
+
+```sh
+docker compose exec backend php artisan account:bootstrap
+```
+
+Masukkan nama, email dan password secara interaktif. Buka http://localhost:3009/login dengan host localhost yang sama seperti API. Jika origin berubah, sesuaikan FRONTEND_URL di Laravel serta NUXT_PUBLIC_API_BASE di Nuxt. Gunakan HTTPS dan cookie aman untuk produksi.
+
+Klien mengambil GET /sanctum/csrf-cookie sebelum login dan mengirim cookie serta X-XSRF-TOKEN untuk perubahan data. Di bawah /api/v1 tersedia POST login dan logout, GET me, PUT profile dan password. Superadmin dapat memakai GET dan POST pada users, roles, permissions serta PUT dan DELETE pada masing-masing /{id}. Gunakan array nama roles untuk user dan array kode permissions untuk role. PUT mengganti daftar penugasan. Contoh kode izin adalah assessments.create. Role awal belum diberi izin bisnis.

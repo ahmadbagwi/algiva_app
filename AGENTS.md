@@ -35,3 +35,9 @@ PostgreSQL 17 hanya tersedia di jaringan Compose pada postgres:5432. Volume post
 - Periksa http://localhost:8009/up untuk Laravel dan http://localhost:3009 untuk Nuxt. Di dalam container gunakan backend:8000 untuk Laravel.
 - Setelah perubahan backend jalankan `docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: backend php artisan test`. Untuk frontend jalankan `docker compose exec frontend npm run build`.
 - Laporkan pengujian yang dijalankan, kegagalan dan langkah yang belum terverifikasi. Perbarui panduan ini saat ada keputusan proyek baru.
+
+## Autentikasi web
+
+Batasi migrasi baru tahap ini pada akun, autentikasi, role dan izin. Kode izin modul boleh dicatat di permissions tanpa membuat tabel bisnis modul tersebut.
+
+Keputusan O02 untuk Nuxt menggunakan cookie sesi Sanctum dan CSRF. Semua akun aktif dapat masuk. Hanya Superadmin mengelola user, role dinamis, kapabilitas dan penugasannya. Pertahankan middleware sesi aktif untuk endpoint terproteksi baru. Gunakan formulir popup untuk tambah dan edit, lalu tutup dan muat ulang tabel setelah sukses.

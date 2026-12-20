@@ -482,3 +482,7 @@ Sumber dibaca pada 20 Desember 2026:
 10. Konfirmasi langsung pemilik 20 Desember: BE Laravel dan FE Nuxt terpisah melalui API, Laravel Sanctum dan Spatie.
 
 Dokumen ini bukan pengganti materi butir asli, repo aktual, kontrak API, schema migration final, atau matriks permission final. File instrumen lengkap/arsip source v15 perlu tersedia juga untuk Codex saat implementasi. Tabel skema, contoh endpoint, strategi service, urutan fase rinci dan beberapa kontrol teknis adalah desain usulan untuk direview; tidak mengubah keputusan produk. Jika ada keputusan baru, catat tanggal, alasan, ruang lingkup dan dampaknya, lalu perbarui dokumen ini.
+
+## Pembaruan modul autentikasi
+
+O02 untuk aplikasi web diputuskan menggunakan cookie sesi Sanctum dan CSRF. Seluruh akun aktif dapat login. Pengelolaan user, role, kapabilitas dan penugasannya khusus Superadmin. Role dinamis. Setiap penugasan modul tetap memerlukan pemeriksaan izin di endpoint modul dan pembatasan objek sesuai konteks. Matriks izin awal modul bisnis belum ditetapkan.

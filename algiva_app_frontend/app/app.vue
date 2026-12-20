@@ -1,6 +1,2 @@
-<template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
-</template>
+<template><NuxtPage /></template>
+<style src="./style.css"></style>
