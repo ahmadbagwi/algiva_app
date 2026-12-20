@@ -1,8 +1,8 @@
-# Al Giva · Talent Journey
+# Talent Journey Al Giva
 
-Al Giva berkembang dari asesmen bakat siswa menjadi sistem manajemen sekolah untuk satu sekolah per instalasi. Tujuannya menghubungkan data siswa, wali, kelas dan SDM dengan proses penerimaan, pembelajaran, asesmen dan pemantauan perkembangan. Riwayat hasil asesmen harus tetap dapat ditelusuri ketika instrumen berubah.
+Talent Journey Al Giva menghubungkan penerimaan siswa, perkembangan anak dan evaluasi SDM dalam satu instalasi per sekolah. Tujuh modulnya adalah Core System (termasuk CMS Berita), PSB, Asesmen Siswa, Asesmen SDM dan Penilaian Kinerja, Pusat Data dan Dokumen, Saran dan Masukan, serta Instrumen dan Laporan. Asesmen siswa berakhir di kelas 6 SD. Setelah itu histori tetap tersedia.
 
-**Status proyek** — Repo masih berisi fondasi Laravel dan Nuxt. Modul bisnis serta integrasi autentikasi belum lengkap. Laravel Sanctum dan Spatie Laravel Permission sudah dipilih untuk autentikasi dan otorisasi. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
+**Status proyek** — Repo masih berisi fondasi Laravel dan Nuxt. Modul bisnis serta integrasi autentikasi belum lengkap. Laravel Sanctum dengan bearer token, Spatie Laravel Permission dan Laravel Policies sudah dipilih untuk autentikasi dan otorisasi. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
 
 [Menjalankan di WSL](#lokal) · [Sinkronisasi Git](#git) · [Dev dan production](#vps) · [Pemulihan](#rollback)
 
@@ -22,13 +22,14 @@ Siapkan WSL2, Git, akses GitHub, Docker Engine dengan Compose v2 atau Docker Des
 Lewati clone bila direktori proyek sudah ada.
 
 ```bash
-git clone --branch dev https://github.com/ahmadbagwi/algiva_app.git ~/algiva_app
+mkdir -p ~/web
+git clone --branch dev https://github.com/ahmadbagwi/algiva_app.git ~/web/algiva_app
 ```
 
 Jalankan dari root repo. Ekspor ulang UID dan GID di terminal baru bila nilainya berbeda dari default 1000.
 
 ```bash
-cd ~/algiva_app
+cd ~/web/algiva_app
 export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
 docker compose config -q
 docker compose up -d --build
@@ -69,7 +70,7 @@ GitHub menjadi titik sinkronisasi. File yang belum di-commit dan commit yang bel
 Periksa `git status` dahulu. Simpan pekerjaan lokal pada cabangnya sebelum berpindah. Buka Codex Local dari root repo agar panduan proyek terbaca.
 
 ```bash
-cd ~/algiva_app
+cd ~/web/algiva_app
 git status -sb
 git switch dev
 git pull --ff-only origin dev
@@ -118,7 +119,7 @@ Tes cepat Laravel menggunakan SQLite sementara. Uji perubahan yang bergantung pa
 <a id="vps"></a>
 ## 3. Deploy ke VPS dev dan production
 
-Kedua lingkungan memakai **Docker**, **Nginx Proxy Manager (NPM) di Docker** dan **Cloudflare DNS**. Keputusan ini memperbarui bagian deployment O17 di [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Dev di VPS digunakan untuk pengujian sebelum promosi ke production. WSL tetap memakai Compose lokal di bagian 1.
+Kedua lingkungan memakai **Docker**, **Nginx Proxy Manager (NPM) di Docker** dan **Cloudflare DNS**. Keputusan ini tercatat di [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Dev di VPS digunakan untuk pengujian sebelum promosi ke production. WSL tetap memakai Compose lokal di bagian 1.
 
 **Status kesiapan** — Contoh di bawah adalah panduan penyiapan server. Image rilis Laravel dan Nuxt masih perlu dibuat. Dockerfile lokal menjalankan server pengembangan dan memasang dependensi saat startup. Jangan memublikasikan stack lokal ke internet.
 

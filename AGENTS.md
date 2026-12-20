@@ -2,7 +2,11 @@
 
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) sebelum mengimplementasikan fitur. Ikuti hanya keputusan FINAL. Konfirmasikan hal yang belum disepakati sebelum menerapkannya.
 
-Al Giva berkembang dari asesmen siswa menjadi sistem manajemen asesmen siswa dan SDM. Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
+Gunakan tujuh modul M00–M06 dan keputusan PD-001 sampai PD-044 di dokumen konteks. Asesmen siswa berakhir di kelas 6 SD. Jangan tambahkan absensi atau modul kinerja terpisah. Gunakan mesin asesmen bersama dan pertahankan histori. Konfirmasikan rumus yang belum disepakati.
+
+Gunakan satu endpoint login dengan Sanctum bearer token. Periksa izin Spatie, Laravel Policies dan relasi data di backend. Bedakan publikasi internal hasil dari dokumen publik tanpa login.
+
+Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
 
 ## Pedoman pengembangan
 
@@ -18,7 +22,7 @@ Al Giva berkembang dari asesmen siswa menjadi sistem manajemen asesmen siswa dan
 Gunakan GitHub untuk sinkronisasi Codex Web dan lokal. Periksa branch dan git status sebelum mengedit. Pertahankan perubahan pengguna. Setelah perubahan tersedia di GitHub, dari branch yang sama di WSL jalankan
 
 ```sh
-cd ~/algiva_app
+cd ~/web/algiva_app
 git pull --ff-only
 export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
 docker compose config -q
