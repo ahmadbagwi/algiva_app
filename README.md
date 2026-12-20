@@ -4,7 +4,7 @@ Al Giva berkembang dari asesmen bakat siswa menjadi sistem manajemen sekolah unt
 
 **Status proyek** — Repo masih berisi fondasi Laravel dan Nuxt. Modul bisnis serta integrasi autentikasi belum lengkap. Laravel Sanctum dan Spatie Laravel Permission sudah dipilih untuk autentikasi dan otorisasi. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
 
-[Menjalankan di WSL](#lokal) · [Sinkronisasi Git](#git) · [Staging dan production](#vps) · [Pemulihan](#rollback)
+[Menjalankan di WSL](#lokal) · [Sinkronisasi Git](#git) · [Dev dan production](#vps) · [Pemulihan](#rollback)
 
 | Komponen | Lokasi | Akses lokal |
 |---|---|---|
@@ -113,180 +113,183 @@ docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: backend php 
 docker compose exec frontend npm run build
 ```
 
-Tes cepat Laravel menggunakan SQLite sementara. Uji perubahan yang bergantung pada PostgreSQL di database tes terpisah sebelum rilis. Jangan arahkan tes yang mereset skema ke database kerja, staging atau production.
+Tes cepat Laravel menggunakan SQLite sementara. Uji perubahan yang bergantung pada PostgreSQL di database tes terpisah sebelum rilis. Jangan arahkan tes yang mereset skema ke database kerja, dev VPS atau production.
 
 <a id="vps"></a>
-## 3. Deploy ke VPS staging dan production
+## 3. Deploy ke VPS dev dan production
 
-**Contoh deployment manual.** Pilihan runtime, domain, CI/CD dan kebijakan rilis masih terbuka di [register keputusan O17](PROJECT_CONTEXT.md). Contoh ini memakai Linux, Nginx, PHP-FPM dan systemd. Repo belum menyediakan konfigurasi VPS siap pakai. Compose lokal menjalankan server pengembangan dan memasang source secara langsung. Jangan memakainya sebagai server publik.
+Kedua lingkungan memakai **Docker**, **Nginx Proxy Manager (NPM) di Docker** dan **Cloudflare DNS**. Keputusan ini memperbarui bagian deployment O17 di [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Dev di VPS digunakan untuk pengujian sebelum promosi ke production. WSL tetap memakai Compose lokal di bagian 1.
 
-| Pengaturan contoh | Staging | Production |
+**Status kesiapan** — Contoh di bawah adalah panduan penyiapan server. Image rilis Laravel dan Nuxt masih perlu dibuat. Dockerfile lokal menjalankan server pengembangan dan memasang dependensi saat startup. Jangan memublikasikan stack lokal ke internet.
+
+| Contoh | VPS dev | VPS production |
 |---|---|---|
-| Root rilis | /srv/algiva/staging | /srv/algiva/production |
-| Frontend | staging.example.org | app.example.org |
-| Laravel | api-staging.example.org | api.example.org |
-| Node lokal | 127.0.0.1:3101 | 127.0.0.1:3102 |
-| Database privat | algiva_staging | algiva_production |
-| Data | Sintetis, akses terbatas | Data operasional |
+| Direktori aplikasi | /srv/algiva/dev | /srv/algiva/prod |
+| Domain Nuxt | dev.example.org | app.example.org |
+| Domain Laravel | api-dev.example.org | api.example.org |
+| Nama proyek Compose | algiva-dev | algiva-prod |
+| Data | Sintetis | Data operasional |
 
-### Persiapan sekali per lingkungan
+Ganti domain contoh dengan domain sekolah. Contoh memakai satu VPS per lingkungan. Bila keduanya berbagi VPS, jalankan satu NPM untuk port 80/443 dan hubungkan NPM ke dua jaringan proxy terpisah. Pertahankan nama proyek, alias, kredensial, APP_KEY, database dan volume terpisah.
 
-1. Siapkan DNS dan sertifikat TLS untuk kedua domain. Izinkan HTTPS, HTTP untuk redirect atau validasi sertifikat, dan SSH terbatas. Tutup port PostgreSQL, PHP-FPM dan Node dari internet. Batasi staging melalui VPN atau kontrol akses setara.
-2. Pasang Git, Nginx, PHP 8.4 CLI dan FPM dengan pdo_pgsql, mbstring, XML, curl dan ekstensi yang diminta Composer, Composer 2, Node 24 dengan npm serta PostgreSQL 17 dan alat backup. Gunakan akun deploy non-root dengan akses baca repo. Pisahkan akun layanan, pool FPM, database, kredensial dan storage antarlingkungan.
-3. Buat database dan role khusus tiap lingkungan. Berikan hak migrasi hanya pada database tujuan. Siapkan direktori `releases` dan `shared` di bawah masing-masing root. Simpan konfigurasi dan file persisten di luar checkout. Izinkan PHP menulis ke storage dan bootstrap/cache. Batasi pembacaan secret ke akun yang memerlukannya.
-4. Siapkan `shared/backend.env` dari [template Laravel](algiva_app_backend/.env.example). Sesuaikan contoh staging berikut. Untuk production gunakan APP_ENV=production, URL, database dan secret production. Jangan gunakan nilai contoh sebagai sandi.
+### A. Siapkan Nginx Proxy Manager
 
-```dotenv
-APP_ENV=staging
-APP_DEBUG=false
-APP_KEY=
-APP_URL=https://api-staging.example.org
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=algiva_staging
-DB_USERNAME=algiva_staging
-DB_PASSWORD="GANTI_DARI_SECRET_STORE"
-SESSION_SECURE_COOKIE=true
+Pasang Docker Engine dan Compose v2. Batasi SSH ke administrator. Hanya NPM yang memublikasikan port web 80/443. Periksa aturan firewall penyedia VPS dan port yang dipublikasikan Docker.
+
+Di setiap VPS, buat jaringan eksternal sekali dengan `docker network create algiva-edge`. Simpan contoh berikut sebagai `/srv/npm/compose.yaml`. Untuk host bersama, gunakan dua nama jaringan eksternal berbeda dan daftarkan keduanya pada layanan NPM.
+
+```yaml
+services:
+  proxy:
+    image: jc21/nginx-proxy-manager:${NPM_VERSION:?isi versi NPM}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "127.0.0.1:81:81"
+    volumes:
+      - data:/data
+      - certificates:/etc/letsencrypt
+    networks: [edge]
+volumes:
+  data:
+  certificates:
+networks:
+  edge:
+    external: true
+    name: algiva-edge
 ```
 
-Contoh mengasumsikan PostgreSQL berada di VPS yang sama. Hapus DB_URL yang bertentangan. Untuk Laravel staging dan production, sesuaikan juga mail, cache, sesi, antrean dan penyimpanan dengan layanan yang tersedia. Jangan masukkan secret ke variabel NUXT_PUBLIC_*.
+Isi `NPM_VERSION` di `/srv/npm/.env` dengan tag stabil yang sudah diperiksa dari [rilis NPM](https://github.com/NginxProxyManager/nginx-proxy-manager/releases). Jalankan di VPS.
 
-### Menyiapkan kandidat rilis di staging
+```bash
+cd /srv/npm
+docker compose config -q
+docker compose up -d
+docker compose ps
+```
 
-Pilih SHA lengkap yang sudah direview di GitHub. Gunakan terminal Bash akun deploy. Variabel di bawah dipakai sampai tahap aktivasi. Hentikan proses bila ada perintah gagal.
+Dari WSL, buka terowongan SSH dengan `ssh -N -L 8181:127.0.0.1:81 admin@IP_VPS`. Akses http://127.0.0.1:8181 dan amankan akun admin saat instalasi pertama. Jangan buat DNS publik untuk panel admin.
+
+### B. Cloudflare DNS dan TLS
+
+1. Pastikan zona domain aktif di Cloudflare. Buat record A untuk setiap domain pada tabel ke IPv4 VPS terkait. Tambahkan AAAA hanya jika IPv6 berfungsi.
+2. Untuk sertifikat origin, di NPM buka **SSL Certificates → Add SSL Certificate → Let's Encrypt**. Pilih domain frontend dan API lingkungan tersebut. Gunakan DNS Challenge dengan penyedia Cloudflare dan token terbatas pada zona terkait dengan izin DNS Edit dan Zone Read. Lindungi token untuk pembaruan otomatis.
+3. Jika memakai proxy Cloudflare (awan oranye), gunakan **Full (strict)** setelah sertifikat origin terpasang. Pastikan perubahan tingkat zona sesuai untuk domain lain. Hindari Flexible. Jika memakai DNS only, browser terhubung langsung ke NPM dan memerlukan sertifikat publik yang valid.
+4. Batasi akses kedua domain dev, misalnya dengan Cloudflare Access saat mode Proxied dan pembatasan akses langsung ke origin. Untuk DNS only gunakan VPN atau daftar izin IP. Hindari cache respons API, sesi dan data pengguna.
+
+### C. Siapkan stack aplikasi
+
+Bangun dua image dari commit yang sama dan simpan di registry privat. Catat digest keduanya. Image Laravel perlu membawa vendor dari Composer tanpa dependensi dev, driver pdo_pgsql, Artisan dan server **HTTP** produksi pada port 8080 dengan root Laravel public. NPM meneruskan HTTP sehingga socket FastCGI saja tidak cukup. Image Nuxt menjalankan hasil `npm ci && npm run build` dengan `node .output/server/index.mjs` pada 0.0.0.0:3000. Pastikan runtimeConfig Nuxt sudah membaca URL API sebelum menguji integrasi. Jangan salin secret ke image.
+
+Simpan template berikut sebagai `compose.yaml` di direktori aplikasi masing-masing VPS.
+
+```yaml
+name: algiva-${TARGET:?dev atau prod}
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: [postgres.env]
+    volumes: [db:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    image: ${BACKEND_IMAGE:?isi image Laravel}
+    restart: unless-stopped
+    env_file: [backend.env]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes: [files:/app/storage/app]
+    networks:
+      private: {}
+      edge:
+        aliases: ["algiva-${TARGET}-api"]
+  frontend:
+    image: ${FRONTEND_IMAGE:?isi image Nuxt}
+    restart: unless-stopped
+    env_file: [frontend.env]
+    networks:
+      edge:
+        aliases: ["algiva-${TARGET}-web"]
+volumes:
+  db:
+  files:
+networks:
+  private:
+    internal: true
+  edge:
+    external: true
+    name: algiva-edge
+```
+
+Siapkan file berikut di samping compose.yaml, di luar Git, dengan izin baca terbatas (chmod 600). Contoh mengasumsikan Laravel terpasang di /app. Pastikan storage dan bootstrap/cache dapat ditulis oleh proses aplikasi.
+
+| File | Isi |
+|---|---|
+| .env | TARGET=dev atau TARGET=prod, BACKEND_IMAGE dan FRONTEND_IMAGE dengan referensi registry lengkap berformat `image@sha256:digest` |
+| postgres.env | POSTGRES_DB, POSTGRES_USER dan POSTGRES_PASSWORD unik untuk inisialisasi. Buat role aplikasi terpisah dengan hak minimum dan hak migrasi pada skema aplikasi. |
+| backend.env | APP_ENV=staging untuk VPS dev atau APP_ENV=production untuk prod, APP_DEBUG=false, APP_URL menggunakan HTTPS API, APP_KEY tetap, DB_CONNECTION=pgsql, DB_HOST=postgres, DB_PORT=5432, DB_DATABASE, DB_USERNAME dan DB_PASSWORD milik role aplikasi |
+| frontend.env | NODE_ENV=production, HOST=0.0.0.0, PORT=3000, NUXT_PUBLIC_API_BASE dan NUXT_API_BASE mengarah ke URL HTTPS API lingkungan terkait |
+
+Gunakan satu variabel per baris. Buat APP_KEY sekali per instalasi dan cadangkan dengan aman. Atur trusted proxies Laravel sesuai jaringan NPM, CORS untuk origin frontend yang tepat serta cookie aman saat autentikasi tersedia.
+
+### D. Deploy dev dan hubungkan domain
+
+Masuk ke registry dengan akun baca. Dari direktori aplikasi dev jalankan tahap pertama berikut.
+
+```bash
+cd /srv/algiva/dev
+docker compose config -q
+docker compose pull
+docker compose up -d --wait postgres
+```
+
+Pada instalasi baru, buat role dan izin database sesuai bagian C sebelum migrasi. Untuk database berisi data, lakukan backup terlebih dahulu. Jalankan migrasi sekali per rilis dan hentikan proses bila gagal.
+
+```bash
+docker compose run --rm backend php artisan migrate --force &&
+docker compose up -d backend frontend
+docker compose ps
+docker compose logs --tail=80 backend frontend
+```
+
+Di NPM buka **Hosts → Proxy Hosts → Add Proxy Host** untuk setiap domain di VPS tersebut. Pilih skema HTTP internal, sertifikat yang cocok di tab SSL dan aktifkan Force SSL. Gunakan alias Docker berikut sebagai Forward Hostname.
+
+| Domain | Forward Hostname | Port |
+|---|---|---|
+| dev.example.org | algiva-dev-web | 3000 |
+| api-dev.example.org | algiva-dev-api | 8080 |
+| app.example.org | algiva-prod-web | 3000 |
+| api.example.org | algiva-prod-api | 8080 |
+
+Uji dari sesi yang diberi akses. Buka frontend dan endpoint HTTPS `/up` pada domain API. Periksa sertifikat, respons HTTP 200, `docker compose exec backend php artisan migrate:status` dan alur yang berubah. Jika muncul 502, periksa jaringan bersama NPM, alias, port dan log aplikasi. Jika Cloudflare menampilkan 526, periksa validitas sertifikat origin dan kecocokan domain.
+
+### E. Promosi ke production
+
+1. Setelah dev lulus uji, catat SHA Git dan kedua digest image. Simpan referensi rilis production sebelumnya.
+2. Masuk ke VPS production dan buka `/srv/algiva/prod`. Periksa TARGET=prod, domain, APP_DEBUG=false, volume dan database tujuan. Ganti hanya referensi image dengan digest yang sudah diuji di dev.
+3. Cadangkan data sesuai bagian berikut. Jadwalkan maintenance bila migrasi tidak kompatibel dengan rilis lama.
+4. Ulangi perintah bagian D dari direktori production tanpa berpindah ke direktori dev. Gunakan Proxy Hosts production. Verifikasi HTTPS, halaman utama, API, database dan log. Pantau kesalahan 5xx setelah rilis.
+
+<a id="rollback"></a>
+### Backup dan rollback
+
+Jalankan dari direktori stack aplikasi yang aktif. Pastikan ruang cukup dan file backup berada di lokasi privat.
 
 ```bash
 set -e
-ROOT=/srv/algiva/staging
-read -rp 'SHA Git lengkap yang akan dirilis: ' SHA
-[[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
-REL="$ROOT/releases/$SHA"
-test ! -e "$REL"
-git clone --no-checkout https://github.com/ahmadbagwi/algiva_app.git "$REL"
-git -C "$REL" checkout --detach "$SHA"
-test "$(git -C "$REL" rev-parse HEAD)" = "$SHA"
-
-cd "$REL/algiva_app_backend"
-test -s "$ROOT/shared/backend.env"
-ln -s "$ROOT/shared/backend.env" .env
-mkdir -p "$ROOT/shared/storage"
-cp -an storage/. "$ROOT/shared/storage/"
-mv storage storage.dist
-ln -s "$ROOT/shared/storage" storage
-composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
-composer check-platform-reqs --no-dev
-if grep -qx 'APP_KEY=' .env; then
-  php artisan key:generate --force
-fi
-php artisan config:cache
-
-cd "$REL/algiva_app_frontend"
-npm ci
-npm run build
-test -f .output/server/index.mjs
-```
-
-Buat APP_KEY sekali saat instalasi baru. Jika kunci instalasi lama hilang, pulihkan dari cadangan sebelum menjalankan prosedur. Pertahankan kunci saat rilis berikutnya. Bila memakai aset Vite Laravel, siapkan build aset backend secara terpisah sesuai kebutuhan halaman.
-
-### Menghubungkan layanan
-
-Buat unit systemd per lingkungan. Contoh `/etc/systemd/system/algiva-staging.service` berikut mengasumsikan akun layanan dan lokasi Node sudah diverifikasi dengan `command -v node`.
-
-```ini
-[Unit]
-Description=Al Giva Nuxt staging
-After=network.target
-
-[Service]
-User=algiva-staging
-WorkingDirectory=/srv/algiva/staging/current/algiva_app_frontend
-Environment=NODE_ENV=production
-Environment=HOST=127.0.0.1
-Environment=PORT=3101
-Environment=NUXT_PUBLIC_API_BASE=https://api-staging.example.org
-Environment=NUXT_API_BASE=https://api-staging.example.org
-ExecStart=/usr/bin/node .output/server/index.mjs
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Untuk production buat unit `algiva-production.service` dengan akun, direktori, port dan URL production. Jalankan `sudo systemctl daemon-reload` setelah mengubah unit. Aktifkan saat boot dengan `sudo systemctl enable algiva-staging.service` atau unit production yang sesuai.
-
-Di Nginx buat dua virtual host HTTPS per lingkungan. Contoh berikut adalah bagian dalam blok server masing-masing. Tambahkan server_name dan sertifikat sesuai domain. Sesuaikan socket dengan pool FPM yang dibuat.
-
-```nginx
-# Frontend staging
-location / {
-    proxy_pass http://127.0.0.1:3101;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-}
-```
-
-```nginx
-# API staging
-root /srv/algiva/staging/current/algiva_app_backend/public;
-location / {
-    try_files $uri $uri/ /index.php?$query_string;
-}
-location = /index.php {
-    include fastcgi_params;
-    fastcgi_param SCRIPT_FILENAME $realpath_root/index.php;
-    fastcgi_param HTTPS on;
-    fastcgi_pass unix:/run/php/algiva-staging.sock;
-}
-location ~ \\.php$ { return 404; }
-location ~ /\\. { deny all; }
-```
-
-### Aktivasi dan verifikasi staging
-
-Sebelum migrasi, pastikan database tujuan benar. Cadangkan database dan storage yang sudah berisi data. Gunakan migrasi yang kompatibel dengan kode lama selama pergantian rilis. Jadwalkan maintenance bila ada perubahan yang tidak kompatibel.
-
-```bash
-ENV_NAME=staging
-test "$ROOT" = "/srv/algiva/$ENV_NAME"
-test "$REL" = "$ROOT/releases/$SHA"
-cd "$REL/algiva_app_backend"
-sudo nginx -t
-php artisan migrate --force
-php artisan migrate:status
-readlink -f "$ROOT/current" || true
-ln -s "$REL" "$ROOT/current.next"
-mv -Tf "$ROOT/current.next" "$ROOT/current"
-sudo systemctl reload php8.4-fpm
-sudo systemctl restart "algiva-$ENV_NAME.service"
-sudo systemctl reload nginx
-sudo systemctl status "algiva-$ENV_NAME.service" --no-pager
-curl -fsS https://api-staging.example.org/up
-curl -fsS -o /dev/null -w '%{http_code}\\n' https://staging.example.org/
-```
-
-Catat lokasi rilis sebelumnya sebelum mengganti current. Uji halaman di browser, koneksi database dan alur yang berubah. Setelah autentikasi tersedia, periksa CORS, cookie, CSRF dan penolakan akses lintas peran. Periksa log Laravel, Nginx dan `journalctl -u algiva-staging.service`. Jika aplikasi memakai worker, restart worker setelah aktivasi dan pastikan scheduler hanya berjalan sekali per lingkungan.
-
-### Promosi ke production
-
-1. Setelah staging lulus pengujian dan diterima, catat SHA, hasil pengujian dan rencana pemulihan. Gunakan **SHA yang sama** walaupun dev sudah berubah.
-2. Ulangi persiapan kandidat dengan `ROOT=/srv/algiva/production` dan konfigurasi production. Pastikan APP_DEBUG=false, APP_KEY tetap, layanan dan database terisolasi. Periksa domain publik serta TLS.
-3. Sebelum aktivasi, buat backup dengan akun yang memiliki akses baca dan autentikasi PostgreSQL aman, misalnya melalui .pgpass. Contoh untuk database lokal VPS berikut memakai direktori backup privat yang sudah disiapkan.
-
-```bash
 umask 077
-BACKUP="/srv/backups/algiva-production-$(date -u +%Y%m%dT%H%M%SZ).dump"
-pg_dump -h 127.0.0.1 -U algiva_production -Fc -f "$BACKUP" algiva_production
-pg_restore --list "$BACKUP" >/dev/null
+backup="$HOME/$(basename "$PWD")-$(date -u +%Y%m%dT%H%M%SZ).dump"
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$backup"
+docker compose exec -T postgres pg_restore --list < "$backup" >/dev/null
 ```
 
-4. Simpan salinan terenkripsi di luar VPS beserta backup storage dan kunci yang dilindungi. Pemeriksaan daftar arsip saja belum membuktikan restore berhasil. Uji pemulihan ke database terisolasi.
-5. Jalankan tahap aktivasi dengan **mengganti** baris ENV_NAME menjadi `ENV_NAME=production` dan kedua URL curl menjadi domain production. Pastikan ROOT dan REL menunjuk production. Pantau HTTP 5xx, log, koneksi database dan fungsi utama sesudah rilis.
+Cadangkan juga volume files, konfigurasi, APP_KEY, data NPM dan sertifikat. Simpan salinan terenkripsi di luar VPS. Uji restore berkala ke database terisolasi. Daftar arsip yang terbaca belum membuktikan pemulihan berhasil.
 
-<a id="rollback"></a>
-### Jika rilis gagal
-
-- Jika build gagal, pertahankan current. Jika migrasi gagal, hentikan aktivasi dan periksa perubahan skema yang sudah diterapkan.
-- Jika skema masih kompatibel, tetapkan REL ke direktori rilis sebelumnya yang sudah diverifikasi. Ulangi langkah mulai dari pembuatan current.next, pergantian symlink, reload FPM, restart Node dan pemeriksaan HTTP. Lewati migrasi.
-- Jika skema tidak kompatibel, hentikan penulisan dan worker. Tinjau opsi perbaikan maju atau pemulihan backup ke database terpisah. Verifikasi konsistensi storage dan dampak terhadap transaksi sejak backup sebelum mengalihkan trafik. Jangan menjalankan rollback migrasi atau menimpa database aktif secara otomatis.
+Jika skema kompatibel, pulihkan kedua digest sebelumnya di .env lalu jalankan `docker compose pull backend frontend` dan `docker compose up -d --no-deps backend frontend`. Ulangi pemeriksaan HTTPS. Jika skema tidak kompatibel, hentikan penulisan, periksa hasil migrasi dan uji pemulihan terpisah sebelum mengalihkan trafik. Hindari penghapusan volume dan rollback skema otomatis.
