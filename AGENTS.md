@@ -1,6 +1,8 @@
 # Al Giva
 
-Al Giva berkembang dari asesmen siswa menjadi sistem manajemen asesmen siswa dan SDM. Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Jangan menganggap modul, peran, skala nilai, atau aturan kelulusan sudah ditetapkan.
+Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) sebelum mengimplementasikan fitur. Ikuti hanya keputusan FINAL. Konfirmasikan hal yang belum disepakati sebelum menerapkannya.
+
+Al Giva berkembang dari asesmen siswa menjadi sistem manajemen asesmen siswa dan SDM. Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
 
 ## Pedoman pengembangan
 
@@ -24,10 +26,12 @@ docker compose up -d --build
 docker compose logs -f
 ```
 
-Untuk clone awal yang belum punya remote, lewati git pull. Docker Compose v2 memakai UID/GID 1000 secara default. Folder sumber di-mount langsung. Setiap start memasang dependensi dari lockfile (npm ci mengganti node_modules frontend), membuat .env backend bila belum ada, mengisi APP_KEY kosong dan menjalankan migrasi SQLite di database/docker.sqlite. Gunakan .env khusus pengembangan lokal. Hentikan dengan docker compose down.
+Untuk clone awal yang belum punya remote, lewati git pull. Docker Compose v2 memakai UID/GID 1000 secara default. Folder sumber di-mount langsung. Setiap start memasang dependensi dari lockfile (npm ci mengganti node_modules frontend), membuat .env backend bila belum ada, mengisi APP_KEY kosong dan menjalankan migrasi PostgreSQL setelah layanan postgres siap. Gunakan .env khusus pengembangan lokal. Hentikan dengan docker compose down.
+
+PostgreSQL 17 hanya tersedia di jaringan Compose pada postgres:5432. Volume postgres_data tetap tersimpan setelah docker compose down. Kredensial bawaan hanya untuk pengembangan lokal. Untuk mengganti sandi awal, ekspor POSTGRES_PASSWORD sebelum membuat volume. Mengubah variabel setelah inisialisasi tidak mengubah sandi di database.
 
 ## Verifikasi
 
 - Periksa http://localhost:8009/up untuk Laravel dan http://localhost:3009 untuk Nuxt. Di dalam container gunakan backend:8000 untuk Laravel.
-- Setelah perubahan backend jalankan `docker compose exec backend php artisan test`. Untuk frontend jalankan `docker compose exec frontend npm run build`.
+- Setelah perubahan backend jalankan `docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: backend php artisan test`. Untuk frontend jalankan `docker compose exec frontend npm run build`.
 - Laporkan pengujian yang dijalankan, kegagalan dan langkah yang belum terverifikasi. Perbarui panduan ini saat ada keputusan proyek baru.

@@ -1,5 +1,22 @@
 services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: algiva
+      POSTGRES_USER: algiva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-algiva_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
   backend:
+    depends_on:
+      postgres:
+        condition: service_healthy
     build:
       context: .
       dockerfile: Dockerfile.backend
@@ -11,8 +28,13 @@ services:
       - ./start-backend.sh:/opt/start.sh:ro
     environment:
       APP_URL: http://localhost:8009
-      DB_CONNECTION: sqlite
-      DB_DATABASE: /app/database/docker.sqlite
+      DB_CONNECTION: pgsql
+      DB_URL: ""
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: algiva
+      DB_USERNAME: algiva
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-algiva_local}
   frontend:
     build:
       context: .
@@ -25,3 +47,6 @@ services:
     environment:
       NUXT_PUBLIC_API_BASE: http://localhost:8009
       NUXT_API_BASE: http://backend:8000
+
+volumes:
+  postgres_data:

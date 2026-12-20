@@ -7,6 +7,6 @@ composer install --no-interaction --prefer-dist
 if grep -qx 'APP_KEY=' .env; then
     php artisan key:generate
 fi
-touch "$DB_DATABASE"
+php artisan config:clear
 php artisan migrate --no-interaction
 exec php artisan serve --host=0.0.0.0 --port=8000
