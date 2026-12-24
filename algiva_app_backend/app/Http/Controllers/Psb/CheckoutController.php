@@ -107,6 +107,6 @@ class CheckoutController
         }
         $snap = $action === 'snap' ? $payment->start($invoice) : null;
 
-        return ['invoice' => $invoice->fresh()->load('purchase.items', 'attempts'), 'snap' => $snap, 'client' => config('services.midtrans.client'), 'production' => config('services.midtrans.production')];
+        return ['invoice' => $invoice->fresh()->load('purchase.items', 'attempts'), 'snap' => $snap['token'] ?? null, 'redirect_url' => $snap['redirect_url'] ?? null, 'client' => trim((string) config('services.midtrans.client')), 'production' => config('services.midtrans.production')];
     }
 }

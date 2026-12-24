@@ -17,12 +17,12 @@ class Attempt extends Model
         return $this->belongsTo(Invoice::class, 'invoice_id');
     }
 
-    protected $hidden = ['token'];
+    protected $hidden = ['token', 'redirect_url'];
 
-    protected $fillable = ['invoice_id', 'status', 'token', 'expires_at', 'gateway_id'];
+    protected $fillable = ['invoice_id', 'status', 'token', 'redirect_url', 'expires_at', 'gateway_id'];
 
     protected function casts(): array
     {
-        return ['expires_at' => 'datetime', 'token' => 'encrypted'];
+        return ['expires_at' => 'datetime', 'token' => 'encrypted', 'redirect_url' => 'encrypted'];
     }
 }

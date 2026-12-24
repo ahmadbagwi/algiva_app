@@ -37,3 +37,16 @@ Artisan::command('account:bootstrap', function () {
     });
     $this->info('Superadmin dibuat.');
 });
+
+Artisan::command('psb:midtrans-check', function () {
+    $production = (bool) config('services.midtrans.production');
+    $this->line('Mode '.($production ? 'production' : 'sandbox'));
+    $this->line('Cache konfigurasi '.(app()->configurationIsCached() ? 'aktif' : 'tidak aktif'));
+    foreach (['server', 'client'] as $field) {
+        $key = trim((string) config("services.midtrans.$field"));
+        $expected = ($production ? '' : 'SB-').'Mid-'.$field.'-';
+        $this->line(ucfirst($field).' Key '.($key === '' ? 'kosong' : (str_starts_with($key, $expected) ? 'terbaca, awalan sesuai' : 'terbaca, periksa jenis key dan mode')));
+    }
+    $this->line('Durasi Snap '.config('services.midtrans.snap_minutes').' menit');
+    $this->line('Pemeriksaan lokal saja. Validitas key ditentukan oleh Midtrans.');
+})->purpose('Periksa konfigurasi Snap tanpa mencetak kredensial atau membuat transaksi');

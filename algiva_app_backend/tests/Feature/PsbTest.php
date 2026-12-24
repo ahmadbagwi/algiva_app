@@ -31,6 +31,10 @@ class PsbTest extends TestCase
 
     private array $cart;
 
+    private int $snapStatus = 201;
+
+    private string $redirect = 'https://app.sandbox.midtrans.com/snap/v4/redirection/snap-demo';
+
     private string $state = 'settlement';
 
     private User $admin;
@@ -53,7 +57,7 @@ class PsbTest extends TestCase
         Storage::fake('local');
         Http::preventStrayRequests();
         Http::fake([
-            'https://app.sandbox.midtrans.com/*' => Http::response(['token' => 'snap-demo']),
+            'https://app.sandbox.midtrans.com/*' => fn () => Http::response($this->snapStatus === 201 ? ['token' => 'snap-demo', 'redirect_url' => $this->redirect] : ['error_messages' => ['invalid item_details sensitive-response']], $this->snapStatus),
             'https://api.sandbox.midtrans.com/*' => function ($request) {
                 $id = basename(dirname($request->url()));
 
@@ -83,7 +87,7 @@ class PsbTest extends TestCase
         return rawurldecode(explode('#', Notification::sent($user, Notice::class)->last()->url)[1]);
     }
 
-    private function register(): User
+    private function register(bool $pay = true): User
     {
         $profile = ['email' => 'demo@example.test', 'name' => 'Wali', 'phone' => '08123456789', 'password' => 'demo-pass', 'password_confirmation' => 'demo-pass', 'roles' => ['Superadmin']];
         foreach ([1, 2] as $n) {
@@ -94,6 +98,9 @@ class PsbTest extends TestCase
         $this->assertSame(['Orangtua'], $user->getRoleNames()->all());
         $this->assertSame(40000, Invoice::sole()->total);
         $this->postJson('/api/v1/login', $profile)->assertUnauthorized();
+        if (! $pay) {
+            return $user;
+        }
         $this->postJson(self::BASE.'payment/snap', ['token' => $this->token($user), 'password' => 'demo-pass'])->assertOk()->assertJsonPath('snap', 'snap-demo');
 
         return $user->refresh();
@@ -283,8 +290,49 @@ class PsbTest extends TestCase
         $this->putJson(self::BASE.'entries/'.$id, ['answers' => $this->answers, 'final' => true])->assertOk();
         $this->actor($this->admin);
         $this->postJson(self::BASE.'review/'.$id, ['verification' => 'verified'])->assertOk();
-        $this->postJson(self::BASE.'review/'.$id,['selection' => 'passed'])->assertUnprocessable();
-        $this->postJson(self::BASE.'review/'.$id,['selection' => 'passed', 'student_code' => 'EXISTING'])->assertOk()->assertJsonPath('student_id',$student->id);
-        $this->assertDatabaseCount('students',1);
+        $this->postJson(self::BASE.'review/'.$id, ['selection' => 'passed'])->assertUnprocessable();
+        $this->postJson(self::BASE.'review/'.$id, ['selection' => 'passed', 'student_code' => 'EXISTING'])->assertOk()->assertJsonPath('student_id', $student->id);
+        $this->assertDatabaseCount('students', 1);
+    }
+
+    public function test_snap_reuses_hosted_checkout_without_webhook_or_popup(): void
+    {
+        $user = $this->register(false);
+        config(['services.midtrans.client' => '']);
+        $body = ['token' => $this->token($user), 'password' => 'demo-pass'];
+        foreach ([1, 2] as $n) {
+            $this->postJson(self::BASE.'payment/snap', $body)->assertOk()
+                ->assertJsonPath('redirect_url', $this->redirect)->assertJsonPath('snap', 'snap-demo')
+                ->assertJsonMissingPath('invoice.attempts.0.redirect_url');
+        }
+        Http::assertSentCount(1);
+        $this->assertDatabaseCount('psb_attempts', 1);
+        $this->assertDatabaseCount('psb_entries', 0);
+        $this->assertFalse($user->fresh()->active);
+    }
+
+    public function test_snap_failure_is_safe_and_retryable(): void
+    {
+        $user = $this->register(false);
+        $body = ['token' => $this->token($user), 'password' => 'demo-pass'];
+        foreach ([401, 400, 503] as $status) {
+            $this->snapStatus = $status;
+            $this->postJson(self::BASE.'payment/snap', $body)->assertStatus(502)
+                ->assertJsonPath('payment_error', 'HTTP_'.$status)->assertDontSee('sensitive-response');
+        }
+        $this->assertDatabaseCount('psb_entries', 0);
+        $this->assertSame('failed', Invoice::sole()->status);
+        $this->snapStatus = 201;
+        $this->redirect = 'https://example.test/snap/untrusted';
+        $this->postJson(self::BASE.'payment/snap', $body)->assertOk()->assertJsonPath('redirect_url', null);
+    }
+
+    public function test_missing_server_key_does_not_call_gateway(): void
+    {
+        $user = $this->register(false);
+        config(['services.midtrans.server' => '']);
+        $this->postJson(self::BASE.'payment/snap', ['token' => $this->token($user), 'password' => 'demo-pass'])
+            ->assertStatus(503)->assertJsonPath('payment_error', 'SERVER_KEY');
+        Http::assertNothingSent();
     }
 }

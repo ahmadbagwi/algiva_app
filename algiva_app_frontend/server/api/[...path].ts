@@ -73,6 +73,16 @@ export default defineEventHandler(async (event) => {
   }
   if (path === "logout" || (response.status === 401 && path !== "login"))
     deleteCookie(event, "algiva", cookie);
+  if (
+    response.status >= 500 &&
+    path.startsWith("psb/payment/") &&
+    /^([A-Z_]{2,30}|HTTP_[0-9]{3})$/.test(response._data?.payment_error || "")
+  ) {
+    return {
+      payment_error: response._data.payment_error,
+      message: response._data.message,
+    };
+  }
   if (response.status >= 500) return { message: "Gangguan layanan." };
   return response._data;
 });

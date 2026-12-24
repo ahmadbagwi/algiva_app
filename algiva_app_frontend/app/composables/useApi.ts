@@ -45,6 +45,9 @@ export function useApi() {
         if (path !== "me") await navigateTo("/login");
         throw new Error("Sesi berakhir. Silakan masuk kembali.");
       }
+      if (path.startsWith("psb/payment/") && e.data?.payment_error) {
+        throw new Error(e.data.message + " (" + e.data.payment_error + ")");
+      }
       const field = Object.keys(e.data?.errors || {})[0];
       if (field && path.startsWith("psb/")) {
         const reason = e.data.errors[field][0];

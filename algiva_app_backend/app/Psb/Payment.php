@@ -4,13 +4,12 @@ namespace App\Psb;
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class Payment
 {
     public function __construct(private Midtrans $gateway) {}
 
-    public function start(Invoice $invoice): string
+    public function start(Invoice $invoice): array
     {
         $result = DB::transaction(function () use ($invoice) {
             $bill = Invoice::lockForUpdate()->findOrFail($invoice->id);
@@ -19,26 +18,26 @@ class Payment
             if ($active) {
                 abort_if($active->expires_at->isPast(), 409, 'Periksa status transaksi sebelum mencoba lagi.');
 
-                return $active->token;
+                return ['token' => $active->token, 'redirect_url' => $active->redirect_url];
             }
             $attempt = $bill->attempts()->create(['status' => 'pending', 'expires_at' => now()->addMinutes(config('services.midtrans.snap_minutes'))]);
             try {
-                $token = $this->gateway->token($attempt);
-            } catch (HttpException $failure) {
+                $session = $this->gateway->token($attempt);
+            } catch (GatewayFailure $failure) {
                 // No Snap token reached the browser. Keep the order ID for reconciliation.
                 $attempt->update(['status' => 'failed']);
                 $bill->update(['status' => 'failed']);
-                $bill->events()->create(['kind' => 'snap', 'state' => 'failed', 'note' => $attempt->id]);
+                $bill->events()->create(['kind' => 'snap', 'state' => 'failed', 'note' => $attempt->id.' '.$failure->reason]);
 
                 return $failure;
             }
-            $attempt->update(['token' => $token]);
+            $attempt->update($session);
             $bill->update(['status' => 'pending']);
             $bill->events()->create(['kind' => 'attempt', 'state' => 'pending', 'note' => $attempt->id]);
 
-            return $token;
+            return $session;
         });
-        if (! is_string($result)) {
+        if ($result instanceof GatewayFailure) {
             throw $result;
         }
 
@@ -118,7 +117,7 @@ class Payment
                 }
             }
             $bill->events()->create(['kind' => 'invoice', 'state' => 'paid']);
-            Notice::bill($bill,true);
+            Notice::bill($bill, true);
         }, 3);
     }
 }

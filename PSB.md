@@ -120,3 +120,20 @@ Status order open, replaced, fulfilled terpisah dari unpaid, pending, paid, fail
 - Field inti wajib aktif berupa full_name (text), birth_date (date) dan address (textarea). Prefill tersedia untuk guardian_name, guardian_phone dan guardian_email. Saat lulus, sistem mencari potensi kecocokan dari nama dan tanggal lahir atau tanggal lahir kosong. Kandidat yang meragukan menghentikan konversi sampai kode master dikonfirmasi. Nama sama dan tanggal lahir sama untuk dua orang berbeda masih memerlukan penanganan sekolah. Jangan menggabungkan berdasarkan nama saja.
 - Batas teknis awal adalah 30 penawaran per order, 50 unit per penawaran, total maksimum Rp999.999.999, 150 field per versi, maksimum 10 berkas per field dan 10 MiB per berkas. Format JPEG, PNG dan PDF, gambar tanpa PDF. Selaraskan batas PHP dan reverse proxy. Storage menggunakan disk local privat. Siapkan backup volume, retensi dan pemeriksaan malware sesuai kebijakan sekolah sebelum produksi.
 - Tarif resmi, daftar dokumen, izin operator per petugas, penanganan salah identitas, koreksi setelah final dan pengesahan keputusan seleksi memerlukan peninjauan pemilik. Tidak ada tes seleksi otomatis, laporan khusus, modul asesmen maupun perluasan M04.
+
+### Diagnosis Snap di WSL
+
+Di algiva_app_backend/.env gunakan MIDTRANS_IS_PRODUCTION=false untuk sandbox dan isi MIDTRANS_SERVER_KEY serta MIDTRANS_CLIENT_KEY dari merchant sandbox yang sama. Setelah perubahan, jalankan dari root proyek dengan nama proyek Compose yang sama dan PostgreSQL yang sudah berjalan.
+
+```sh
+docker compose up -d --build --no-deps --force-recreate backend frontend
+docker compose exec backend php artisan psb:midtrans-check
+```
+
+Tunggu startup backend selesai agar konfigurasi dimuat ulang dan migrasi kolom redirect_url diterapkan. Pemeriksaan lokal hanya memeriksa keberadaan dan awalan key. Jangan membagikan key, token atau tautan transaksi.
+
+Buka tagihan dan pilih Bayar sekarang. Webhook tidak diperlukan untuk menampilkan metode pembayaran. Jika Snap gagal dimuat, gunakan tautan resmi yang dikembalikan Midtrans untuk transaksi yang sama. Sesi lama mungkin belum memiliki tautan. Gunakan Periksa status untuk verifikasi melalui server.
+
+- SERVER_KEY atau ENVIRONMENT menunjukkan masalah konfigurasi Laravel.
+- HTTP_401 atau HTTP_403 memerlukan pemeriksaan key, mode dan akses merchant. HTTP_400 menunjukkan data transaksi ditolak.
+- DNS, TLS, TIMEOUT atau NETWORK menunjukkan masalah koneksi keluar dari backend. Periksa DNS, waktu sistem, sertifikat CA dan akses HTTPS Docker.

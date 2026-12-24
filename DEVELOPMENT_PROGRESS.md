@@ -88,3 +88,9 @@ Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifika
 - Chromium dengan PostgreSQL, Snap dan Get Status simulasi serta penerima SMTP lokal menguji pembuatan periode, preview, publikasi, tarif, registrasi dua unit, email, login, dokumen, draf, final, verifikasi dan lulus. Pemeriksaan awal browser mencari label Terkirim. Antarmuka menampilkan Dikirim. Pemeriksaan basis data dan halaman admin memastikan satu formulir dikirim dan satu masih draf.
 - Situs dokumentasi Midtrans menolak akses HTTP 403 dari Cloud. Endpoint dan autentikasi HTTP diperiksa terhadap SDK resmi PHP 2.6.2 di luar repo. Konfigurasi merchant, signature dari gateway nyata, pembayaran sandbox, webhook publik dan pengiriman SMTP sekolah menunggu uji lokal.
 - Tidak ada merge ke dev atau implementasi Task 04.
+
+### Task 03 — Diagnosis pembayaran lokal
+
+- Menyesuaikan payload Snap, meneruskan kode kegagalan yang aman, menambah psb:midtrans-check dan menyimpan tautan checkout terenkripsi untuk transaksi aktif. Lihat PSB.md.
+- SQLite dan PostgreSQL 17 masing-masing lulus 30 tes dengan 458 asersi. Build Nuxt dan Pint lulus. Chromium dengan backend simulasi menampilkan HTTP_401 dan tautan checkout saat skrip Snap diblokir.
+- Pengujian dengan kredensial merchant sandbox di WSL masih diperlukan untuk memastikan penyebab gangguan lokal dan metode pembayaran yang tersedia.
