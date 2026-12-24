@@ -3,6 +3,8 @@
 use App\Models\User;
 
 return [
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:3009'),
+    'token_minutes' => (int) env('AUTH_TOKEN_MINUTES', 480),
 
     /*
     |--------------------------------------------------------------------------

@@ -6,14 +6,14 @@ Baca juga [keputusan produk](PRODUCT_DECISIONS.md), [rencana sembilan tahap](DEV
 
 Gunakan satu endpoint login dengan Sanctum bearer token. Periksa izin Spatie, Laravel Policies dan relasi data di backend. Bedakan publikasi internal hasil dari dokumen publik tanpa login.
 
-Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
+Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Lihat progres untuk status implementasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
 
 ## Batas pekerjaan
 
 - Laporkan perbedaan antara dokumentasi dan repo sebelum mengubahnya. Perubahan arsitektur memerlukan persetujuan pemilik. Terapkan pembaruan Task 00 sesuai keputusan produk. Jangan menetapkan sendiri jawaban atas pertanyaan terbuka.
 - Jangan membuka registrasi publik akun internal. Jaga konversi PSB agar tidak menggandakan siswa dari jalur mana pun.
 - Gunakan satu Assessment Builder. Simpan versi formulir dan aturan, pisahkan jawaban asli dari kalkulasi. Jangan merata-ratakan atau memeringkat siswa maupun memasukkan instrumen lama secara otomatis.
-- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 00, tunggu instruksi sebelum tahap 01.
+- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 01, tunggu persetujuan sebelum tahap 02.
 
 ## Pedoman pengembangan
 
@@ -21,7 +21,7 @@ Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih be
 - Frontend berada di `algiva_app_frontend/` (Nuxt 4, Vue 3, TypeScript, Node 24). Gunakan npm dan pertahankan lockfile.
 - Saat merancang asesmen, bedakan peserta siswa dan SDM, penilai, periode, instrumen, hasil dan tindak lanjut. Bagikan komponen jika aturan keduanya sama. Pertahankan riwayat hasil ketika instrumen berubah.
 - Periksa izin pada backend untuk setiap akses hasil termasuk ekspor. Uji penolakan akses lintas peserta dan unit. Pakai data sintetis dalam tes. Jangan commit .env, kunci, database lokal atau data pribadi.
-- Saat mengubah API, selaraskan validasi Laravel, tipe frontend dan penanganan kesalahan. Compose menyediakan NUXT_PUBLIC_API_BASE untuk browser dan NUXT_API_BASE untuk SSR. Deklarasikan public.apiBase dan apiBase di runtimeConfig Nuxt saat menambahkan klien API.
+- Saat mengubah API, selaraskan validasi Laravel, tipe frontend dan penanganan kesalahan. Compose menyediakan NUXT_PUBLIC_API_BASE untuk browser dan NUXT_API_BASE untuk SSR. Pertahankan public.apiBase dan apiBase di runtimeConfig. Untuk autentikasi, gunakan rute server Nuxt yang meneruskan bearer token ke Laravel melalui apiBase. Jangan mengekspos token ke JavaScript browser.
 - Gunakan migrasi yang menjaga data. Jangan menjalankan migrate:fresh atau menghapus database tanpa persetujuan.
 
 ## Alur GitHub, Codex dan WSL

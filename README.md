@@ -2,7 +2,7 @@
 
 Talent Journey Al Giva menghubungkan penerimaan siswa, perkembangan anak dan evaluasi SDM dalam satu instalasi per sekolah. Tujuh modulnya adalah Core System (termasuk CMS Berita), PSB, Asesmen Siswa, Asesmen SDM dan Penilaian Kinerja, Pusat Data dan Dokumen, Saran dan Masukan, serta Instrumen dan Laporan. Asesmen siswa berakhir di kelas 6 SD. Setelah itu histori tetap tersedia.
 
-**Status proyek** — Repo masih berisi fondasi Laravel dan Nuxt. Modul bisnis serta integrasi autentikasi belum lengkap. Laravel Sanctum dengan bearer token, Spatie Laravel Permission dan Laravel Policies sudah dipilih untuk autentikasi dan otorisasi. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
+**Status proyek** — [Task 01](#task-01) menyediakan autentikasi dan RBAC. Modul bisnis berikutnya belum dimulai. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
 
 [Menjalankan di WSL](#lokal) · [Sinkronisasi Git](#git) · [Dev dan production](#vps) · [Pemulihan](#rollback)
 
@@ -48,7 +48,7 @@ docker compose exec backend php artisan migrate:status
 docker compose exec postgres psql -U algiva -d algiva -c 'SELECT current_database()'
 ```
 
-Harapkan HTTP 200, migrasi berstatus Ran dan database `algiva`. Browser memakai alamat localhost. Dari Nuxt di dalam container, alamat Laravel adalah `http://backend:8000`. Compose menyediakan NUXT_PUBLIC_API_BASE dan NUXT_API_BASE. Keduanya masih perlu dipetakan di [runtimeConfig Nuxt](algiva_app_frontend/nuxt.config.ts) saat klien API dibuat.
+Harapkan HTTP 200, migrasi berstatus Ran dan database `algiva`. Browser memakai alamat localhost. Dari Nuxt di dalam container, alamat Laravel adalah `http://backend:8000`. Compose menyediakan NUXT_PUBLIC_API_BASE dan NUXT_API_BASE. Keduanya sudah dipetakan di [runtimeConfig Nuxt](algiva_app_frontend/nuxt.config.ts) saat klien API dibuat.
 
 | Kebutuhan | Perintah atau tindakan |
 |---|---|
@@ -294,3 +294,42 @@ docker compose exec -T postgres pg_restore --list < "$backup" >/dev/null
 Cadangkan juga volume files, konfigurasi, APP_KEY, data NPM dan sertifikat. Simpan salinan terenkripsi di luar VPS. Uji restore berkala ke database terisolasi. Daftar arsip yang terbaca belum membuktikan pemulihan berhasil.
 
 Jika skema kompatibel, pulihkan kedua digest sebelumnya di .env lalu jalankan `docker compose pull backend frontend` dan `docker compose up -d --no-deps backend frontend`. Ulangi pemeriksaan HTTPS. Jika skema tidak kompatibel, hentikan penulisan, periksa hasil migrasi dan uji pemulihan terpisah sebelum mengalihkan trafik. Hindari penghapusan volume dan rollback skema otomatis.
+
+<a id="task-01"></a>
+## Task 01 · Pengujian autentikasi dan RBAC di WSL
+
+Gunakan checkout yang berisi Task 01 dan data sintetis. Dari root repo, jalankan Compose dengan nama proyek khusus tes agar volume PostgreSQL terpisah. Pastikan port lokal 3009 dan 8009 tersedia. Startup menjalankan migrasi tambahan secara otomatis. Tunggu backend siap sebelum menjalankan seeder.
+
+```bash
+cd ~/web/algiva_app
+export COMPOSE_PROJECT_NAME=algiva_auth_test
+export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"
+docker compose config -q
+docker compose up -d --build
+docker compose logs --tail=50 backend frontend
+curl -fsS http://localhost:8009/up
+docker compose exec backend php artisan migrate:status
+docker compose exec backend php artisan db:seed
+docker compose exec backend php artisan account:bootstrap
+```
+
+Masukkan nama, email uji unik dan kata sandi kuat pada prompt tersembunyi. Jangan menaruh kata sandi dalam perintah. Seeder menyiapkan role dan izin saja. Perintah bootstrap hanya untuk Superadmin pertama. Pada database lama, tinjau akun yang ada terlebih dahulu. Migrasi baru memberi status nonaktif secara default. Jika pernah memakai branch referensi, tinjau juga role dan izin lama karena seeder tidak menghapus penugasan.
+
+### Tes otomatis
+
+Gunakan terminal dengan variabel Compose yang sama. Tes Laravel menggunakan database sementara. Jangan arahkan tes ke database kerja.
+
+```bash
+docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: -e DB_URL= backend php artisan test
+docker compose exec frontend npm run build
+```
+
+### Uji manual
+
+1. Buka http://localhost:3009/dashboard/users sebagai tamu. Pastikan halaman login muncul. Masuk sebagai Superadmin, lalu buat akun Guru dan tambahkan role Orangtua. Periksa kedua role pada dashboard akun itu di browser terpisah.
+2. Buka halaman administrasi sebagai Guru. Harapkan kembali ke dashboard. Periksa API Laravel secara langsung melalui `GET /api/v1/users` dengan header `Accept: application/json`. Tanpa token harus 401. Dengan bearer Guru harus 403. Token didapat dari `POST /api/v1/login` dengan email dan password. Jangan membagikan respons login.
+3. Buat izin uji dan role uji, pasangkan lalu lepaskan izin. Periksa daftar permissions pada `GET /api/v1/me`. Pastikan `access.manage` tidak bisa dialihkan. Nonaktifkan Guru, muat ulang dashboard Guru dan coba login. Keduanya harus ditolak. Aktifkan kembali dan pastikan login baru diperlukan.
+4. Dari login pilih Lupa kata sandi. Gunakan `FRONTEND_URL=http://localhost:3009` dan mailer lokal di .env backend. Dengan `MAIL_MAILER=log`, buka tautan dari log Laravel lokal secara privat. Pastikan tautan hanya berhasil sekali, token lama ditolak dan kata sandi baru bisa dipakai. Logout lalu buka kembali dashboard. Jangan menyalin log pemulihan ke tiket atau Git.
+5. Hentikan stack tes dengan `docker compose down`. Volume tetap disimpan.
+
+Nuxt meneruskan permintaan autentikasi dari `/api` ke `NUXT_API_BASE` melalui server. Laravel memeriksa bearer pada `/api/v1`. Pastikan proxy domain frontend meneruskan `/api` ke Nuxt. Untuk produksi gunakan HTTPS, SMTP privat, FRONTEND_URL sesuai domain, APP_DEBUG=false dan AUTH_TOKEN_MINUTES sesuai kebijakan. Cookie HttpOnly bersifat Secure pada build produksi. Jangan gunakan mailer log untuk akun nyata.
