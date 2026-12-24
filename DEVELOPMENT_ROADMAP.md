@@ -1,6 +1,6 @@
 # Rencana pengembangan Talent Journey AlGiva
 
-Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Persiapan Task 00 tidak mengizinkan implementasi.
+Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 01 diizinkan pemilik. Tahap berikutnya menunggu instruksi.
 
 Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu catat hasil sesuai [AGENTS.md](AGENTS.md). Uji integritas dan konkurensi di PostgreSQL tes terpisah. Selesaikan pertanyaan yang memengaruhi perilaku sebelum menerapkannya.
 
@@ -8,8 +8,8 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 
 **Dependensi** — Task 00, instruksi mulai, Q1.
 
-- [ ] Siapkan Sanctum bearer, login tunggal, logout, pencabutan token dan pengelolaan akun internal.
-- [ ] Terapkan Spatie, Policies dan batas relasi pada query. Hubungkan klien Nuxt untuk browser dan SSR.
+- [x] Siapkan Sanctum bearer, login tunggal, logout, pencabutan token dan pengelolaan akun internal.
+- [x] Terapkan Spatie, Policies dan batas relasi pada query. Hubungkan klien Nuxt untuk browser dan SSR.
 
 **Kriteria penerimaan** — Akun multirole memperoleh akses sesuai izin dan relasi. API menolak akun nonaktif, token tidak sah dan pembuatan akun internal oleh publik.
 
