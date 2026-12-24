@@ -1,0 +1,75 @@
+name: algiva-staging
+x-laravel: &laravel
+  image: algiva-staging-backend:${REVISION:?}
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+  volumes:
+    - documents:/var/www/html/storage/app
+  environment:
+    APP_NAME: Al Giva
+    APP_ENV: staging
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?}
+    APP_URL: &url https://app-dev.sekolahalam-algiva.sch.id
+    FRONTEND_URL: *url
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_DATABASE: algiva
+    DB_USERNAME: algiva
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?}
+    QUEUE_CONNECTION: database
+    CACHE_STORE: database
+    MAIL_MAILER: smtp
+    MAIL_HOST: ${MAIL_HOST:?}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_SCHEME: ${MAIL_SCHEME:-smtp}
+    MAIL_USERNAME: ${MAIL_USERNAME:?}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:?}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?}
+    MAIL_FROM_NAME: Al Giva
+    MIDTRANS_IS_PRODUCTION: "false"
+    MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY:?}
+    MIDTRANS_CLIENT_KEY: ${MIDTRANS_CLIENT_KEY:?}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    volumes:
+      - database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: algiva
+      POSTGRES_USER: algiva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "algiva", "-d", "algiva", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  backend:
+    <<: *laravel
+    build:
+      context: ../algiva_app_backend
+      dockerfile: ../deploy/backend.Dockerfile
+    ports: ["127.0.0.1:8009:80"]
+  worker:
+    <<: *laravel
+    user: www-data
+    command: ["php", "artisan", "queue:work", "--tries=3", "--backoff=60", "--timeout=60"]
+    stop_grace_period: 75s
+  frontend:
+    image: algiva-staging-frontend:${REVISION:?}
+    build:
+      context: ../algiva_app_frontend
+      dockerfile: ../deploy/frontend.Dockerfile
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://backend
+      NUXT_PUBLIC_API_BASE: *url
+    ports: ["127.0.0.1:3009:3000"]
+volumes:
+  database:
+  documents:

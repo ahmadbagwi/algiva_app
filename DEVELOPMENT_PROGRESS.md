@@ -94,3 +94,9 @@ Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifika
 - Menyesuaikan payload Snap, meneruskan kode kegagalan yang aman, menambah psb:midtrans-check dan menyimpan tautan checkout terenkripsi untuk transaksi aktif. Lihat PSB.md.
 - SQLite dan PostgreSQL 17 masing-masing lulus 30 tes dengan 458 asersi. Build Nuxt dan Pint lulus. Chromium dengan backend simulasi menampilkan HTTP_401 dan tautan checkout saat skrip Snap diblokir.
 - Pengujian dengan kredensial merchant sandbox di WSL masih diperlukan untuk memastikan penyebab gangguan lokal dan metode pembayaran yang tersedia.
+
+### Task 03 — Persiapan staging
+
+- Pengguna mengonfirmasi Snap tampil di WSL setelah koreksi Server Key.
+- [Panduan staging](STAGING.md) mencakup Actions pada push dev, Nginx VPS, HTTPS, PostgreSQL, worker SMTP dan uji webhook sandbox. Belum merge ke dev.
+- actionlint, bash -n dan validasi Compose dengan data dummy lulus. Konfigurasi kosong ditolak. Simulasi skrip menerima 422 untuk webhook kosong dan menolak 404. Build Docker Cloud berhenti saat ekstraksi layer Node karena ruang disk habis. Build lengkap, SSH runner, deploy VPS dan webhook asli belum terverifikasi.

@@ -1,0 +1,53 @@
+name: Deploy staging
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: algiva-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: staging
+      url: https://app-dev.sekolahalam-algiva.sch.id
+    steps:
+      - name: Deploy verified dev revision
+        shell: bash
+        env:
+          HOST: ${{ secrets.STAGING_HOST }}
+          PORT: ${{ secrets.STAGING_PORT || '22' }}
+          LOGIN: ${{ secrets.STAGING_USER }}
+          PRIVATE_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          HOST_KEYS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${HOST:?}" "${LOGIN:?}" "${PRIVATE_KEY:?}" "${HOST_KEYS:?}"
+          umask 077
+          keys=$(mktemp -d)
+          trap 'rm -f "$keys/key" "$keys/hosts"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" | tr -d '\r' > "$keys/key"
+          printf '%s\n' "$HOST_KEYS" > "$keys/hosts"
+          ssh -i "$keys/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keys/hosts" \
+            -p "$PORT" -- "$LOGIN@$HOST" "bash -se -- $GITHUB_SHA" <<'REMOTE'
+          set -euo pipefail
+          cd "$HOME/algiva-staging"
+          exec 9>deploy.lock
+          flock -w 300 9
+          git -C repo fetch --no-tags origin refs/heads/dev
+          if [[ $(git -C repo rev-parse FETCH_HEAD) != "$1" ]]; then
+            echo 'Commit sudah digantikan di dev. Melewati deploy lama.'
+            exit 0
+          fi
+          mkdir -p releases
+          release=$(mktemp -d "$PWD/releases/$1.XXXXXX")
+          git -C repo archive "$1" | tar -x -C "$release"
+          bash "$release/deploy/staging.sh" "$release"
+          REMOTE
