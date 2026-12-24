@@ -2,11 +2,18 @@
 
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) sebelum mengimplementasikan fitur. Ikuti hanya keputusan FINAL. Konfirmasikan hal yang belum disepakati sebelum menerapkannya.
 
-Gunakan tujuh modul M00–M06 dan keputusan PD-001 sampai PD-044 di dokumen konteks. Asesmen siswa berakhir di kelas 6 SD. Jangan tambahkan absensi atau modul kinerja terpisah. Gunakan mesin asesmen bersama dan pertahankan histori. Konfirmasikan rumus yang belum disepakati.
+Baca juga [keputusan produk](PRODUCT_DECISIONS.md), [rencana sembilan tahap](DEVELOPMENT_ROADMAP.md) dan [progres](DEVELOPMENT_PROGRESS.md). Sembilan tahap mengatur urutan kerja. Gunakan tujuh modul M00–M06 dan keputusan PD-001 sampai PD-044 di dokumen konteks. Asesmen siswa berakhir di kelas 6 SD. Jangan tambahkan absensi atau modul kinerja terpisah. Gunakan mesin asesmen bersama dan pertahankan histori. Konfirmasikan rumus yang belum disepakati.
 
 Gunakan satu endpoint login dengan Sanctum bearer token. Periksa izin Spatie, Laravel Policies dan relasi data di backend. Bedakan publikasi internal hasil dari dokumen publik tanpa login.
 
 Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Repo masih berupa fondasi aplikasi. Gunakan keputusan terbaru pengguna jika ada perubahan.
+
+## Batas pekerjaan
+
+- Laporkan perbedaan antara dokumentasi dan repo sebelum mengubahnya. Perubahan arsitektur memerlukan persetujuan pemilik. Terapkan pembaruan Task 00 sesuai keputusan produk. Jangan menetapkan sendiri jawaban atas pertanyaan terbuka.
+- Jangan membuka registrasi publik akun internal. Jaga konversi PSB agar tidak menggandakan siswa dari jalur mana pun.
+- Gunakan satu Assessment Builder. Simpan versi formulir dan aturan, pisahkan jawaban asli dari kalkulasi. Jangan merata-ratakan atau memeringkat siswa maupun memasukkan instrumen lama secara otomatis.
+- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 00, tunggu instruksi sebelum tahap 01.
 
 ## Pedoman pengembangan
 
