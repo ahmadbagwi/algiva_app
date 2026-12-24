@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Psb\Purchase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ class AccountController extends Controller
 {
     public function index(): Collection
     {
-        return User::with('roles:id,name')->orderBy('name')->get(['id', 'name', 'email', 'active'])->map(fn (User $user) => $user->only('id', 'name', 'email', 'active') + ['roles' => $user->getRoleNames()]);
+        return User::with('roles:id,name')->orderBy('name')->get(['id', 'name', 'email', 'active', 'awaiting_payment'])->map(fn (User $user) => $user->only('id', 'name', 'email', 'active') + ['roles' => $user->getRoleNames(), 'account_status' => $user->accountStatus()]);
     }
 
     public function save(Request $request, User $user): Response
@@ -50,6 +51,14 @@ class AccountController extends Controller
                 $user->tokens()->delete();
             }
             $user->fill($request->only('name', 'email'));
+            if ($user->exists && ! $user->active && $data['active']) {
+                $orders = Purchase::whereUserId($user->id);
+                $pending = $user->awaiting_payment || ((clone $orders)->whereRequestKey('initial')->exists() && ! $orders->whereStatus('fulfilled')->exists());
+                abort_if($pending, 422, 'Akun PSB menunggu pembayaran.');
+            }
+            if (! $data['active'] && $request->boolean('disable_pending')) {
+                $user->awaiting_payment = false;
+            }
             $user->active = $data['active'];
             if ($request->filled('password')) {
                 $user->password = $data['password'];

@@ -1,5 +1,7 @@
 # Talent Journey Al Giva
 
+[Task 03 · Panduan PSB, Midtrans Sandbox, SMTP dan uji WSL](PSB.md)
+
 Talent Journey Al Giva menghubungkan penerimaan siswa, perkembangan anak dan evaluasi SDM dalam satu instalasi per sekolah. Tujuh modulnya adalah Core System (termasuk CMS Berita), PSB, Asesmen Siswa, Asesmen SDM dan Penilaian Kinerja, Pusat Data dan Dokumen, Saran dan Masukan, serta Instrumen dan Laporan. Asesmen siswa berakhir di kelas 6 SD. Setelah itu histori tetap tersedia.
 
 **Status proyek** — [Task 01](#task-01) menyediakan autentikasi dan RBAC. Untuk [Task 02 dan upgrade UUID](MASTER_DATA.md), baca langkah backup sebelum menyalakan Compose. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.

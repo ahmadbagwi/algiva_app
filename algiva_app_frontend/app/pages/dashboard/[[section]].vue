@@ -65,6 +65,9 @@ async function logout() {
               /></svg
             >Dashboard</NuxtLink
           >
+          <NuxtLink v-if="hasPsb(account)" to="/dashboard/psb"
+            >Pendaftaran siswa</NuxtLink
+          >
           <template v-if="admin">
             <button
               :aria-expanded="expanded"
@@ -115,7 +118,11 @@ async function logout() {
             ☰
           </button>
           <h2>
-            {{ resources[section]?.title || menus[section] || "Dashboard" }}
+            {{
+              section === "psb"
+                ? "Pendaftaran siswa baru"
+                : resources[section]?.title || menus[section] || "Dashboard"
+            }}
           </h2>
           <button
             class="identity"
@@ -139,6 +146,7 @@ async function logout() {
             <h1>Selamat datang, {{ account.name }}</h1>
             <p>Sistem Manajemen Sekolah Al Giva</p>
           </section>
+          <PsbPanel v-else-if="section === 'psb' && hasPsb(account)" />
           <MasterData
             v-else-if="
               Object.hasOwn(resources, section) && canManage(account, section)

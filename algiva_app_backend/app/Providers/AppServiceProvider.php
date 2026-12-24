@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Master\Catalog;
+use App\Policies\EntryPolicy;
 use App\Policies\MasterPolicy;
+use App\Psb\Entry;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -26,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Entry::class, EntryPolicy::class);
         Gate::policy(Catalog::class, MasterPolicy::class);
         config(['sanctum.guard' => []]);
         // Browser requests share the Nuxt server's address. Keep separate budgets per action and email.

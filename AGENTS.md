@@ -13,7 +13,7 @@ Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Lihat progres
 - Laporkan perbedaan antara dokumentasi dan repo sebelum mengubahnya. Perubahan arsitektur memerlukan persetujuan pemilik. Terapkan pembaruan Task 00 sesuai keputusan produk. Jangan menetapkan sendiri jawaban atas pertanyaan terbuka.
 - Jangan membuka registrasi publik akun internal. Jaga konversi PSB agar tidak menggandakan siswa dari jalur mana pun.
 - Gunakan satu Assessment Builder. Simpan versi formulir dan aturan, pisahkan jawaban asli dari kalkulasi. Jangan merata-ratakan atau memeringkat siswa maupun memasukkan instrumen lama secara otomatis.
-- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 02, tunggu pengujian lokal dan persetujuan sebelum merge dan melanjutkan tahap berikutnya.
+- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 03, tunggu pengujian lokal dan persetujuan sebelum merge dan melanjutkan tahap berikutnya.
 
 ## Pedoman pengembangan
 
@@ -32,7 +32,7 @@ Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Lihat progres
 
 ## Alur GitHub, Codex dan WSL
 
-Buat branch feature/NN-nama dari dev terbaru untuk tiap tahap. Uji lokal sebelum merge. Pemilik menyebut develop sebagai target integrasi, sedangkan remote saat Task 02 hanya memiliki dev. Pastikan tujuan merge bersama pemilik sebelum integrasi.
+Buat branch feature/NN-nama dari dev terbaru untuk tiap tahap. Uji lokal sebelum merge. Pemilik mengintegrasikan Task 02 ke dev. Jangan merge Task 03 langsung ke dev. Baca [PSB.md](PSB.md) sebelum mengubah siklus akun, pembayaran atau dokumen. Jangan menaruh kredensial dan tautan pembayaran di Git atau log.
 
 Gunakan GitHub untuk sinkronisasi Codex Web dan lokal. Periksa branch dan git status sebelum mengedit. Pertahankan perubahan pengguna. Setelah perubahan tersedia di GitHub, dari branch yang sama di WSL jalankan
 

@@ -10,7 +10,10 @@ export default defineEventHandler(async (event) => {
       uuid +
       ")?)$",
   );
-  if (!route.test(path)) throw createError({ statusCode: 404 });
+  const psb =
+    /^psb\/(filters|catalog|quote|email\/(register|resend|repeat)|confirm|additional|payment\/(snap|status|bill)|setup(\/(periods|templates|offers)(\/[a-f0-9-]{36})?)?|(mine|admin)\/(entries|invoices)|(documents|review|reconcile)\/[a-f0-9-]{36}|entries\/[a-f0-9-]{36}(\/files(\/[a-f0-9-]{36})?)?)$/;
+  if (!route.test(path) && !psb.test(path))
+    throw createError({ statusCode: 404 });
   if (
     getHeader(event, "x-algiva") !== "dashboard" ||
     (getHeader(event, "sec-fetch-site") &&
@@ -25,20 +28,45 @@ export default defineEventHandler(async (event) => {
     sameSite: "strict" as const,
     secure: !import.meta.dev,
   };
+  const multipart = path.endsWith("/files") && method === "POST";
+  const binary = path.startsWith("psb/documents/");
+  if (
+    multipart &&
+    Number(getHeader(event, "content-length") || 0) > 11 * 1024 * 1024
+  )
+    throw createError({ statusCode: 413 });
   const response = await $fetch.raw<any>("/api/v1/" + path, {
     baseURL: useRuntimeConfig(event).apiBase,
     method,
     query: method === "GET" ? getQuery(event) : undefined,
-    body: ["POST", "PUT"].includes(method) ? await readBody(event) : undefined,
+    body: ["POST", "PUT"].includes(method)
+      ? multipart
+        ? await readFormData(event)
+        : await readBody(event)
+      : undefined,
     headers: {
       Accept: "application/json",
       ...(token ? { Authorization: "Bearer " + token } : {}),
     },
+    responseType: binary ? "arrayBuffer" : "json",
     redirect: "error",
     retry: 0,
     ignoreResponseError: true,
   });
   setResponseStatus(event, response.status);
+  if (binary) {
+    if (!response.ok) throw createError({ statusCode: response.status });
+    for (const header of [
+      "content-type",
+      "content-disposition",
+      "x-content-type-options",
+      "content-security-policy",
+    ]) {
+      const value = response.headers.get(header);
+      if (value) setResponseHeader(event, header, value);
+    }
+    return new Uint8Array(response._data);
+  }
   if (path === "login" && response.ok) {
     setCookie(event, "algiva", response._data.token, cookie);
     return response._data.user;

@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01 lulus WSL menurut pemilik. Task 02 siap diuji di WSL.** Lihat [panduan Task 01](README.md#task-01).
+**Task 01 dan 02 lulus WSL menurut pemilik. Task 03 siap untuk review dan uji lokal.** Lihat [panduan PSB](PSB.md).
 
 ## Baseline historis Task 00
 
@@ -25,8 +25,8 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 | Tahap | Status | Hal yang perlu disiapkan |
 |---|---|---|
 | 01 Autentikasi dan RBAC | Lulus uji WSL oleh pemilik | Detail Q1 tetap dapat ditinjau |
-| 02 Master data | Implementasi dan tes Cloud selesai | Uji WSL, tinjau Q2 dan tujuan merge |
-| 03 PSB | Belum dimulai | Q2–Q3 dan sandbox |
+| 02 Master data | Lulus WSL dan terintegrasi ke dev | Q2 untuk kecocokan data |
+| 03 PSB | Implementasi dan uji simulasi selesai | UAT WSL, sandbox, webhook dan SMTP nyata |
 | 04 Assessment Builder | Belum dimulai | Q4–Q5 dan sumber template |
 | 05 Penugasan | Belum dimulai | Q4 |
 | 06 Penilaian siswa | Belum dimulai | Q4 |
@@ -76,4 +76,15 @@ Branch `feature/02-master-data` dari `dev` pada `ef8f72d`. [Struktur data, batas
 - User dan semua entitas master memakai UUID v7. Migrasi upgrade menjaga ID referensi sesi, token dan dua pivot Spatie. Inisialisasi data dasar dijalankan saat migrasi. Akun opsional dan profil dapat digunakan lintas peran.
 - PHPUnit lulus pada SQLite dalam memori dan PostgreSQL 17 terisolasi, masing-masing 18 tes dengan 211 assertion. Pada PostgreSQL, skema disiapkan lewat migrasi biasa dan tes dijalankan dalam transaksi dengan bootstrap lokal yang menandai skema sudah dimigrasikan. Tidak menjalankan reset database persisten.
 - Uji instalasi baru dan upgrade dari migrasi asli dev dengan data sintetis. Token yang dibuat sebelum upgrade masih dapat memanggil me. Join pengguna, sesi, token, izin langsung dan role mengembalikan satu akun dengan ID baru. Pint, build Nuxt, validasi Compose dan pemeriksaan diff lulus.
-- Chromium dengan hasil build dan PostgreSQL berhasil membuka 14 daftar, membuat individu tanpa akun, membuat profil siswa dan menempatkannya di kelas. Belum ada UAT WSL Task 02. Belum ada merge atau implementasi Task 03.
+- Chromium dengan hasil build dan PostgreSQL berhasil membuka 14 daftar, membuat individu tanpa akun, membuat profil siswa dan menempatkannya di kelas. Pemilik mengonfirmasi migrasi, login, pembaruan data dan merge Task 02 ke dev.
+
+## Task 03 · Pendaftaran Siswa Baru
+
+Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifikasi Task 03 beserta revisi akhir pembelian. Lihat [PSB.md](PSB.md) untuk operasi, batasan dan keputusan sementara.
+
+- Periode, dua draf awal, Form Builder berversi, harga per penawaran, pendaftaran publik dan tiga jalur pembelian dengan layanan tagihan bersama.
+- Integrasi Snap, rekonsiliasi server, riwayat, aktivasi, email antrean, hak pengisian per unit, draf/final, dokumen privat, verifikasi, seleksi dan konversi.
+- PHPUnit dengan HTTP Midtrans simulasi lulus di SQLite memori dan PostgreSQL 17 terisolasi, masing-masing 27 tes dan 406 assertion termasuk regresi Task 01–02. PostgreSQL menggunakan skema yang dimigrasikan sebelumnya dan transaksi per tes. Pint, validasi Compose dan build Nuxt lulus.
+- Chromium dengan PostgreSQL, Snap dan Get Status simulasi serta penerima SMTP lokal menguji pembuatan periode, preview, publikasi, tarif, registrasi dua unit, email, login, dokumen, draf, final, verifikasi dan lulus. Pemeriksaan awal browser mencari label Terkirim. Antarmuka menampilkan Dikirim. Pemeriksaan basis data dan halaman admin memastikan satu formulir dikirim dan satu masih draf.
+- Situs dokumentasi Midtrans menolak akses HTTP 403 dari Cloud. Endpoint dan autentikasi HTTP diperiksa terhadap SDK resmi PHP 2.6.2 di luar repo. Konfigurasi merchant, signature dari gateway nyata, pembayaran sandbox, webhook publik dan pengiriman SMTP sekolah menunggu uji lokal.
+- Tidak ada merge ke dev atau implementasi Task 04.

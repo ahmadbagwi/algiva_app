@@ -23,6 +23,11 @@ class User extends Authenticatable
 
     protected string $guard_name = 'web';
 
+    public function accountStatus(): string
+    {
+        return $this->active ? 'active' : ($this->awaiting_payment ? 'pending_payment' : 'disabled');
+    }
+
     public function person(): HasOne
     {
         return $this->hasOne(Person::class);
@@ -39,6 +44,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'active' => 'boolean',
+            'awaiting_payment' => 'boolean',
         ];
     }
 }

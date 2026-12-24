@@ -1,6 +1,6 @@
 # Rencana pengembangan Talent Journey AlGiva
 
-Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 02 diizinkan pemilik. Tahap berikutnya menunggu pengujian dan instruksi.
+Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 03 diizinkan pemilik. Tahap berikutnya menunggu pengujian dan instruksi.
 
 Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu catat hasil sesuai [AGENTS.md](AGENTS.md). Uji integritas dan konkurensi di PostgreSQL tes terpisah. Selesaikan pertanyaan yang memengaruhi perilaku sebelum menerapkannya.
 
@@ -30,8 +30,11 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 
 **Dependensi** — 01–02, Q2–Q3 dan akses sandbox gateway.
 
-- [ ] Siapkan informasi PSB melalui CMS, pendaftaran wali/calon, pembayaran terverifikasi, aktivasi, berkas privat dan seleksi.
-- [ ] Proses notifikasi secara idempoten. Jalankan konversi otomatis saat lulus dengan transaksi dan perlindungan terhadap duplikasi.
+- [x] Siapkan periode, tarif, versi formulir, halaman publik, registrasi, beli ulang dan pembelian tambahan.
+- [x] Implementasikan Snap, aktivasi, formulir per unit, berkas privat dan seleksi. CMS umum tetap terpisah.
+- [x] Proses notifikasi secara idempoten. Jalankan konversi otomatis saat lulus dengan transaksi dan perlindungan terhadap duplikasi.
+
+- [ ] Selesaikan UAT WSL dengan Midtrans Sandbox, webhook HTTPS dan SMTP sekolah sesuai [panduan](PSB.md).
 
 **Kriteria penerimaan** — Redirect saja tidak mengaktifkan akun. Kelulusan menghasilkan satu relasi ke siswa yang tepat dengan histori dan wali terjaga. Calon tidak lulus tetap tercatat tanpa konversi.
 

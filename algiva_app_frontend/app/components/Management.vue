@@ -69,7 +69,11 @@ function saved() {
               <td>{{ row.roles?.join(", ") }}</td>
               <td>
                 <small :class="{ danger: !row.active }">{{
-                  row.active ? "Aktif" : "Nonaktif"
+                  row.active
+                    ? "Aktif"
+                    : row.account_status === "pending_payment"
+                      ? "Menunggu pembayaran"
+                      : "Nonaktif"
                 }}</small>
               </td></template
             >
@@ -81,7 +85,10 @@ function saved() {
               <button
                 v-if="
                   !(
-                    (section === 'roles' && ['Superadmin','Operator','Guru','Orangtua'].includes(row.name)) ||
+                    (section === 'roles' &&
+                      ['Superadmin', 'Operator', 'Guru', 'Orangtua'].includes(
+                        row.name,
+                      )) ||
                     section === 'users'
                   )
                 "

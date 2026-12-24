@@ -41,10 +41,14 @@ CMS mengelola judul, slug, isi, gambar utama, kategori, penulis, tanggal terbit,
 
 ### M01 · Dari calon siswa ke siswa aktif
 
-1. Registrasi publik akun internal dilarang. Dalam alur PSB, orangtua mendaftarkan diri dan calon siswa lalu membayar melalui payment gateway.
+1. Registrasi publik akun internal dilarang. Orang tua mendaftar lewat PSB dengan pilihan formulir dan jumlah. Isi data calon siswa setelah pembayaran. Periode dan penawaran mengatur waktu, tingkat, versi serta tarif.
 2. Backend memeriksa keaslian notifikasi pembayaran dan memprosesnya secara idempoten. Aktivasi akun mengikuti konfirmasi pembayaran. Redirect browser saja tidak membuktikan pelunasan.
 3. Orangtua melengkapi profil dan berkas. Sekolah melakukan seleksi.
 4. Jika lulus, konversi otomatis ke master siswa tanpa duplikasi, termasuk bila siswa sudah diinput langsung. Pertahankan histori dan relasi wali. Jika tidak lulus, simpan pendaftaran dan hasil tanpa konversi.
+
+[Implementasi Task 03](PSB.md) memisahkan pembelian awal, beli ulang bagi akun pending melalui konfirmasi email dan pembelian tambahan bagi akun aktif. Setiap unit yang lunas memiliki pendaftaran mandiri. Keputusan transaksi mengikuti verifikasi server Midtrans Snap. Akun disabled tidak diaktifkan otomatis. Pembelian tambahan tidak menutup hak sebelumnya. Pengembalian dana diurus manual di sekolah.
+
+Form Builder PSB memversikan field dan ketentuan berkas. Dalam lingkup Task 03, M04 hanya berupa penyimpanan privat dan metadata unggahan PSB. Akses dilakukan dari detail formulir sesuai hak. Integrasi penuh M04 dan CMS berita dijadwalkan terpisah.
 
 Satu portal orangtua mendukung beberapa anak. Fitur yang tersedia mengikuti status masing-masing anak, penugasan dan periode.
 
@@ -151,7 +155,7 @@ Instrumen hanya dapat dipakai setelah aturan pengolahan tersedia. Perubahan memb
 
 ## Detail terbuka dan rancangan
 
-- Pilihan gateway Xendit atau Midtrans, biaya dan persyaratan PSB menunggu keputusan sekolah.
+- Gateway PSB menggunakan Midtrans Snap. Tarif, isi formulir resmi, syarat dan keputusan operasional Q2–Q3 masih perlu penetapan sekolah.
 - Batas numerik skala ABS yang dapat diatur admin, detail agregasi dan pembulatan, indikator lengkap divisi, rumus kesimpulan bakat/minat, format laporan dan pengesahan perlu konfirmasi atau verifikasi sumber asli.
 - Batas penyimpanan mengikuti konfigurasi server. Mekanisme penyimpanan dan kebijakan retensi belum final.
 - Versi framework serta susunan repo yang berjalan merupakan kondisi implementasi saat ini. Struktur folder, ERD, migrasi, nama tabel, contoh konfigurasi dan kontrak endpoint seperti `/api/v1/` di PDF masih rancangan.

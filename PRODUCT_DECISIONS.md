@@ -20,13 +20,26 @@ Untuk empat skor komponen lengkap, hasil tahunan ABS adalah
 `0,25 × S1 Self + 0,25 × S1 Manager + 0,25 × S2 Self + 0,25 × S2 Manager`.
 Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belum menentukan cara membentuk setiap skor komponen.
 
+## Keputusan final Task 03 dan revisi pembelian tambahan
+
+| ID | Aturan |
+|---|---|
+| PD-054 | Satu periode memuat penawaran per versi formulir, tingkat dan harga. Satu order dapat memuat banyak jenis dan jumlah, dengan satu tagihan dan snapshot harga. |
+| PD-055 | Registrasi publik PSB memberi role Orangtua. Akun pending_payment memerlukan verifikasi email dan pembayaran sukses. Akun disabled tidak dipulihkan webhook. |
+| PD-056 | Beli ulang akun pending setelah gagal atau expired memerlukan konfirmasi email, tanpa membuat akun atau profil baru. Pertahankan tagihan lama. Jangan terbitkan tagihan ulang bila pembayaran sukses atau transaksi aktif masih ada. |
+| PD-057 | Pembelian tambahan memakai akun aktif. Tagihan baru tidak mengubah akses dan hak sebelumnya. Setiap unit yang dibayar menghasilkan satu formulir, tepat sekali. |
+| PD-058 | Midtrans Snap sandbox secara default. Backend memeriksa signature dan Get Status. Bedakan masa transaksi, tautan, pembukaan pendaftaran dan tenggat submit. |
+| PD-059 | Draf parsial diperbolehkan. Pengiriman final memvalidasi versi dan berkas, kemudian mengunci isian. Simpan dokumen privat untuk kebutuhan PSB saja. |
+| PD-060 | Lulus menghubungkan atau membuat siswa dan relasi wali sekali, tanpa akun siswa dan tanpa penempatan kelas otomatis. Tidak lulus tidak mengonversi. |
+| PD-061 | Refund manual di sekolah. Perubahan eksternal dicatat untuk pemeriksaan tanpa menghapus hak, arsip atau pembayaran. |
+
 ## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
 
 | ID | Tahap | Pertanyaan terbuka |
 |---|---|---|
 | Q1 | 01 | Apa matriks izin per tindakan, cara penyediaan akun pertama, masa berlaku token dan mekanisme pemulihan akun? |
 | Q2 | 02–03 | Identitas apa yang menentukan kecocokan siswa lintas jalur? Siapa yang menyelesaikan kecocokan ambigu? Apa aturan perpindahan kelas dan periode tumpang tindih? |
-| Q3 | 03 | Gateway mana, berapa biaya, berkas wajib, tahapan seleksi dan siapa yang menetapkan atau membatalkan kelulusan? |
+| Q3 | 03 | Berapa biaya setiap penawaran, berkas wajib, tahapan seleksi dan siapa yang menetapkan atau membatalkan kelulusan? |
 | Q4 | 04–06 | Di mana sumber resmi indikator sembilan template, kewajiban tiap butir dan variasi per penilai? Bagaimana menangani pergantian penilai, penutupan periode dan koreksi setelah final? |
 | Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Kapan Self terlihat oleh Manager? Bagaimana menghitung kelompok berbeda ukuran, nilai kosong, hasil sementara, pembulatan dan perubahan skala antarsemester? |
 | Q6 | 08–09 | Siapa penerima rekap ABS, apa format ekspor, pengesahan, retensi, dan metode membandingkan versi? Apakah instrumen lama akan dipakai dan dengan interpretasi apa? |

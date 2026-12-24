@@ -409,3 +409,98 @@ aside {
 .master dialog p {
   font-size: 14px;
 }
+
+.psb {
+  max-width: 1024px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.psb-public {
+  max-width: 820px;
+  padding: 32px 18px;
+}
+.psb .psb-box {
+  padding: clamp(16px, 3vw, 30px);
+  margin: 16px 0;
+}
+.psb h2,
+.psb h3 {
+  margin: 8px 0;
+}
+.psb p {
+  padding: 0;
+  margin: 10px 0;
+}
+.psb small {
+  color: #536763;
+}
+.psb-tabs,
+.psb-line,
+.psb footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.psb-line {
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8e7;
+  padding: 14px 0;
+}
+.psb-line > div {
+  min-width: 0;
+}
+.psb-tabs {
+  margin: 14px 0;
+}
+.psb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+}
+.psb select,
+.psb textarea {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d2dcda;
+  border-radius: 9px;
+  margin-top: 6px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.psb textarea {
+  min-height: 86px;
+}
+.psb fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+}
+.psb-field {
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8e7;
+}
+.psb summary {
+  cursor: pointer;
+  color: #116450;
+  font-weight: 600;
+}
+.psb .check input[type="radio"] {
+  width: auto;
+  margin: 0;
+}
+.psb [role="status"]:not(:empty) {
+  padding: 12px;
+  background: #e4f3ee;
+  color: #115847;
+  border-radius: 9px;
+}
+.psb form > .primary {
+  margin-top: 16px;
+}

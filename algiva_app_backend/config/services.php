@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'midtrans' => [
+        'production' => env('MIDTRANS_IS_PRODUCTION', false),
+        'server' => env('MIDTRANS_SERVER_KEY'),
+        'client' => env('MIDTRANS_CLIENT_KEY'),
+        'signature_secret' => env('MIDTRANS_SIGNATURE_SECRET_KEY'),
+        'link_minutes' => (int) env('PSB_LINK_MINUTES', 1440),
+        'snap_minutes' => (int) env('PSB_SNAP_MINUTES', 60),
+    ],
 
     /*
     |--------------------------------------------------------------------------

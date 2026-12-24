@@ -35,6 +35,8 @@ async function open(type: string, row?: Row, remove = false) {
     name: row?.name || "",
     email: row?.email || "",
     active: row?.active ?? true,
+    account_status: row?.account_status,
+    disable_pending: false,
     roles: [...(row?.roles || [])],
     permissions: [...(row?.permissions || [])],
   };
@@ -67,6 +69,7 @@ async function save() {
     Object.assign(body, {
       roles: row.roles,
       active: row.active,
+      disable_pending: row.disable_pending,
       password: password.value || undefined,
     });
   if (type === "roles") body.permissions = row.permissions;
@@ -128,11 +131,17 @@ async function save() {
             v-model.trim="form.name"
             required
             :readonly="
-              kind === 'roles' && !!form.id && ['Superadmin','Operator','Guru','Orangtua'].includes(form.name)
+              kind === 'roles' &&
+              !!form.id &&
+              ['Superadmin', 'Operator', 'Guru', 'Orangtua'].includes(form.name)
             "
         /></label>
         <label v-if="kind === 'users' || kind === 'profile'"
-          >Email<input v-model.trim="form.email" :readonly="kind === 'profile'" type="email" required
+          >Email<input
+            v-model.trim="form.email"
+            :readonly="kind === 'profile'"
+            type="email"
+            required
         /></label>
         <label v-if="kind === 'password'"
           >Password saat ini<input
@@ -159,7 +168,13 @@ async function save() {
             autocomplete="new-password"
             required
         /></label>
-        <label v-if="kind === 'users'" class="check"
+        <label
+          v-if="kind === 'users' && form.account_status === 'pending_payment'"
+          class="check"
+          ><input type="checkbox" v-model="form.disable_pending" />Nonaktifkan
+          akun yang menunggu pembayaran</label
+        >
+        <label v-else-if="kind === 'users'" class="check"
           ><input v-model="form.active" type="checkbox" :disabled="self" />Akun
           aktif</label
         >
@@ -170,7 +185,10 @@ async function save() {
               v-model="form[selection]"
               type="checkbox"
               :value="item.name"
-              :disabled="(self && item.name === 'Superadmin') || item.name === 'access.manage'"
+              :disabled="
+                (self && item.name === 'Superadmin') ||
+                item.name === 'access.manage'
+              "
             />{{ item.name }}</label
           >
         </fieldset>

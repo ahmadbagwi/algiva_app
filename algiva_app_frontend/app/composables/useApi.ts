@@ -10,6 +10,8 @@ export interface Row {
   name: string;
   email?: string;
   active?: boolean;
+  account_status?: string;
+  disable_pending?: boolean;
   roles?: string[];
   permissions?: string[];
 }
@@ -28,7 +30,7 @@ export function useApi() {
   return async function api<T = void>(
     path: string,
     method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
-    body?: Record<string, unknown>,
+    body?: Record<string, unknown> | FormData,
   ) {
     try {
       return await $fetch<T>("/api/" + path, {
@@ -44,6 +46,12 @@ export function useApi() {
         throw new Error("Sesi berakhir. Silakan masuk kembali.");
       }
       const field = Object.keys(e.data?.errors || {})[0];
+      if (field && path.startsWith("psb/")) {
+        const reason = e.data.errors[field][0];
+        throw new Error(
+          reason.startsWith("The ") ? "Periksa isian " + field + "." : reason,
+        );
+      }
       throw new Error(
         path.startsWith("master/") && field
           ? field === "record" || !e.data.errors[field][0].startsWith("The ")
