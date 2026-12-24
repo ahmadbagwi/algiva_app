@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
+use App\Master\Catalog;
+use App\Policies\MasterPolicy;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Catalog::class, MasterPolicy::class);
         config(['sanctum.guard' => []]);
         // Browser requests share the Nuxt server's address. Keep separate budgets per action and email.
         RateLimiter::for('account', function (Request $request) {

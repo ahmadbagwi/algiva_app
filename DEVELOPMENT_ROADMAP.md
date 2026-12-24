@@ -1,6 +1,6 @@
 # Rencana pengembangan Talent Journey AlGiva
 
-Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 01 diizinkan pemilik. Tahap berikutnya menunggu instruksi.
+Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 02 diizinkan pemilik. Tahap berikutnya menunggu pengujian dan instruksi.
 
 Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu catat hasil sesuai [AGENTS.md](AGENTS.md). Uji integritas dan konkurensi di PostgreSQL tes terpisah. Selesaikan pertanyaan yang memengaruhi perilaku sebelum menerapkannya.
 
@@ -19,8 +19,8 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 
 **Dependensi** — 01 dan Q2.
 
-- [ ] Kelola jenjang, kelas, tahun ajaran, semester dan periode asesmen oleh admin/operator.
-- [ ] Kelola siswa langsung, relasi wali, SDM, divisi dan struktur atasan. Terapkan aturan identitas yang disepakati.
+- [x] Kelola jenjang, kelas, tahun ajaran, semester dan periode asesmen oleh admin/operator.
+- [x] Kelola individu, siswa langsung, relasi wali, SDM, guru, penempatan dan penugasan manager. Gunakan kode unik sementara sesuai [catatan Task 02](MASTER_DATA.md). Divisi dan akses wali ke data anak belum termasuk instruksi tahap ini.
 
 **Kriteria penerimaan** — Siswa dapat dibuat tanpa pendaftaran. Satu wali dapat terhubung ke beberapa anak. Data dan periode hanya dapat diubah sesuai izin.
 

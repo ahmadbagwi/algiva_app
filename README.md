@@ -2,7 +2,7 @@
 
 Talent Journey Al Giva menghubungkan penerimaan siswa, perkembangan anak dan evaluasi SDM dalam satu instalasi per sekolah. Tujuh modulnya adalah Core System (termasuk CMS Berita), PSB, Asesmen Siswa, Asesmen SDM dan Penilaian Kinerja, Pusat Data dan Dokumen, Saran dan Masukan, serta Instrumen dan Laporan. Asesmen siswa berakhir di kelas 6 SD. Setelah itu histori tetap tersedia.
 
-**Status proyek** — [Task 01](#task-01) menyediakan autentikasi dan RBAC. Modul bisnis berikutnya belum dimulai. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
+**Status proyek** — [Task 01](#task-01) menyediakan autentikasi dan RBAC. Untuk [Task 02 dan upgrade UUID](MASTER_DATA.md), baca langkah backup sebelum menyalakan Compose. Baca [konteks proyek](PROJECT_CONTEXT.md) dan [panduan Codex](AGENTS.md) sebelum mengubah aplikasi. Ikuti keputusan **FINAL** dan konfirmasikan perkara yang masih terbuka.
 
 [Menjalankan di WSL](#lokal) · [Sinkronisasi Git](#git) · [Dev dan production](#vps) · [Pemulihan](#rollback)
 
@@ -74,13 +74,13 @@ cd ~/web/algiva_app
 git status -sb
 git switch dev
 git pull --ff-only origin dev
-git switch -c fitur/contoh
+git switch -c feature/NN-nama
 # Edit dan uji perubahan
 git add -p
 # Tambahkan file baru dengan git add diikuti path file yang dipilih
 git diff --cached
 git commit -m "Jelaskan perubahan dan tujuannya"
-git push -u origin fitur/contoh
+git push -u origin feature/NN-nama
 ```
 
 ### Melanjutkan di Codex Web
@@ -88,12 +88,12 @@ git push -u origin fitur/contoh
 1. Pilih repo `ahmadbagwi/algiva_app`. Untuk tugas baru gunakan basis `dev`. Untuk melanjutkan pekerjaan lokal pilih cabang yang sudah di-push.
 2. Sertakan tujuan, batas perubahan dan kriteria pengujian. Minta Codex membaca AGENTS.md dan PROJECT_CONTEXT.md. Hindari dua sesi mengedit cabang yang sama secara bersamaan.
 3. Tinjau diff dan hasil tes. Pastikan hasil Web tersedia di GitHub melalui push atau pull request (PR). Catat nama cabang sumber dan SHA commit terbaru. Cabang sumber PR dapat berbeda dari cabang awal.
-4. Untuk menguji sebelum merge, ganti `fitur/contoh` dengan cabang sumber di origin. Jika cabang lokal belum ada, Git biasanya membuatnya dari remote yang cocok.
+4. Untuk menguji sebelum merge, ganti `feature/NN-nama` dengan cabang sumber di origin. Jika cabang lokal belum ada, Git biasanya membuatnya dari remote yang cocok.
 
 ```bash
 git fetch origin --prune
-git switch fitur/contoh
-git pull --ff-only origin fitur/contoh
+git switch feature/NN-nama
+git pull --ff-only origin feature/NN-nama
 git log -1 --oneline
 ```
 

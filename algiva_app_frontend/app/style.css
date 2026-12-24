@@ -361,3 +361,51 @@ footer {
     max-width: none;
   }
 }
+
+aside {
+  overflow-y: auto;
+}
+.master select {
+  padding: 11px 13px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  border-radius: 9px;
+  border: 1px solid #d2dcda;
+  background: white;
+  color: inherit;
+}
+.master .toolbar,
+.master footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.master > footer {
+  margin: 0;
+  padding: 14px 20px;
+}
+.master > footer span {
+  margin-right: auto;
+  font-size: 14px;
+}
+.master .filter {
+  padding: 0 20px 14px;
+  max-width: 460px;
+}
+.picker select {
+  margin-top: 6px;
+  width: 100%;
+}
+.field-title {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.master [role="status"] {
+  color: #126452;
+  background: #effaf6;
+  margin: 0;
+}
+.master dialog p {
+  font-size: 14px;
+}

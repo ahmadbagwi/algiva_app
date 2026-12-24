@@ -9,6 +9,12 @@ export default defineNuxtRouteMiddleware(async (to) => {
     account.value = null;
     return navigateTo("/login");
   }
-  if (to.params.section && !canAdminister(account.value))
+  const section = String(to.params.section || "");
+  if (
+    section &&
+    !(Object.hasOwn(resources, section)
+      ? canManage(account.value, section)
+      : canAdminister(account.value))
+  )
     return navigateTo("/dashboard");
 });

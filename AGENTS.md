@@ -13,7 +13,7 @@ Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Lihat progres
 - Laporkan perbedaan antara dokumentasi dan repo sebelum mengubahnya. Perubahan arsitektur memerlukan persetujuan pemilik. Terapkan pembaruan Task 00 sesuai keputusan produk. Jangan menetapkan sendiri jawaban atas pertanyaan terbuka.
 - Jangan membuka registrasi publik akun internal. Jaga konversi PSB agar tidak menggandakan siswa dari jalur mana pun.
 - Gunakan satu Assessment Builder. Simpan versi formulir dan aturan, pisahkan jawaban asli dari kalkulasi. Jangan merata-ratakan atau memeringkat siswa maupun memasukkan instrumen lama secara otomatis.
-- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 01, tunggu persetujuan sebelum tahap 02.
+- Kerjakan tahap yang diminta saja. Catat bukti uji dan kendala di progres. Setelah Task 02, tunggu pengujian lokal dan persetujuan sebelum merge dan melanjutkan tahap berikutnya.
 
 ## Pedoman pengembangan
 
@@ -24,7 +24,15 @@ Gunakan bahasa Indonesia untuk komunikasi dan teks antarmuka baru. Lihat progres
 - Saat mengubah API, selaraskan validasi Laravel, tipe frontend dan penanganan kesalahan. Compose menyediakan NUXT_PUBLIC_API_BASE untuk browser dan NUXT_API_BASE untuk SSR. Pertahankan public.apiBase dan apiBase di runtimeConfig. Untuk autentikasi, gunakan rute server Nuxt yang meneruskan bearer token ke Laravel melalui apiBase. Jangan mengekspos token ke JavaScript browser.
 - Gunakan migrasi yang menjaga data. Jangan menjalankan migrate:fresh atau menghapus database tanpa persetujuan.
 
+## Standar UUID dan identitas
+
+- Semua entitas bisnis termasuk users, master, PSB dan asesmen memakai UUID v7. Gunakan HasUuids Laravel 13, uuid('id')->primary(), foreignUuid dengan target eksplisit serta tipe native uuid PostgreSQL. Gunakan string pada TypeScript dan validasi UUID untuk route dan input. Otorisasi dan relasi tetap diperiksa backend.
+- PK internal Sanctum dan Spatie dapat mengikuti paket. Kolom yang merujuk users termasuk tokenable_id dan model_id memakai UUID. Periksa [catatan migrasi](MASTER_DATA.md) sebelum menjalankan startup pada database lama.
+- Master individu berdiri sendiri. Tautkan akun opsional melalui people.user_id yang unik. Jangan otomatis membuat akun, memberi role, atau menghapus riwayat saat akun nonaktif.
+
 ## Alur GitHub, Codex dan WSL
+
+Buat branch feature/NN-nama dari dev terbaru untuk tiap tahap. Uji lokal sebelum merge. Pemilik menyebut develop sebagai target integrasi, sedangkan remote saat Task 02 hanya memiliki dev. Pastikan tujuan merge bersama pemilik sebelum integrasi.
 
 Gunakan GitHub untuk sinkronisasi Codex Web dan lokal. Periksa branch dan git status sebelum mengedit. Pertahankan perubahan pengguna. Setelah perubahan tersedia di GitHub, dari branch yang sama di WSL jalankan
 

@@ -10,10 +10,13 @@ const menus: Record<string, string> = {
 };
 const section = computed(() => String(route.params.section || ""));
 const admin = computed(() => canAdminister(account.value));
+const masterMenus = computed(() =>
+  Object.entries(resources).filter(([key]) => canManage(account.value, key)),
+);
+const showMaster = ref(true);
 const dropdown = ref(false),
   sidebar = ref(false),
   expanded = ref(true),
-
   error = ref("");
 const editor = ref<InstanceType<typeof AccountForm>>();
 import AccountForm from "~/components/AccountForm.vue";
@@ -87,6 +90,23 @@ async function logout() {
               >
             </div>
           </template>
+          <template v-if="masterMenus.length">
+            <button
+              :aria-expanded="showMaster"
+              @click.stop="showMaster = !showMaster"
+            >
+              Master data <span>{{ showMaster ? "⌃" : "⌄" }}</span>
+            </button>
+            <div v-show="showMaster" class="sub">
+              <NuxtLink
+                v-for="[key, info] in masterMenus"
+                :key="key"
+                :to="'/dashboard/' + key"
+              >
+                {{ info.title }}
+              </NuxtLink>
+            </div>
+          </template>
         </nav>
       </aside>
       <main class="work">
@@ -94,14 +114,17 @@ async function logout() {
           <button class="mobile" aria-label="Menu" @click="sidebar = true">
             ☰
           </button>
-          <h2>{{ menus[section] || "Dashboard" }}</h2>
+          <h2>
+            {{ resources[section]?.title || menus[section] || "Dashboard" }}
+          </h2>
           <button
             class="identity"
             :aria-expanded="dropdown"
             @click.stop="dropdown = !dropdown"
           >
-            <b>{{ account.name[0]?.toUpperCase() }}</b
-            ><strong>{{ account.name }}</strong
+            <b>{{ account.name[0]?.toUpperCase() }}</b><strong>{{
+              account.name
+            }}</strong
             >⌄
           </button>
           <div v-if="dropdown" class="dropdown card">
@@ -116,6 +139,13 @@ async function logout() {
             <h1>Selamat datang, {{ account.name }}</h1>
             <p>Sistem Manajemen Sekolah Al Giva</p>
           </section>
+          <MasterData
+            v-else-if="
+              Object.hasOwn(resources, section) && canManage(account, section)
+            "
+            :key="section"
+            :section="section"
+          />
           <Management
             v-else-if="admin && Object.hasOwn(menus, section)"
             :key="section"
@@ -123,13 +153,7 @@ async function logout() {
           />
           <p v-else role="alert">Halaman tidak tersedia untuk akun Anda.</p>
         </div>
-        <AccountForm
-          ref="editor"
-          @saved="
-
-            refreshNuxtData();
-          "
-        />
+        <AccountForm ref="editor" @saved="refreshNuxtData()" />
       </main>
     </template>
     <p v-else-if="!error">Memuat akun…</p>

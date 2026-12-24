@@ -2,20 +2,41 @@
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, "Cache-Control", "private, no-store");
   const path = getRouterParam(event, "path") || "";
-  if (!/^(login|logout|forgot-password|reset-password|me|profile|password|(users|roles|permissions)(\/[1-9]\d*)?)$/.test(path))
-    throw createError({ statusCode: 404 });
-  if (getHeader(event, "x-algiva") !== "dashboard" ||
-      (getHeader(event, "sec-fetch-site") && getHeader(event, "sec-fetch-site") !== "same-origin"))
+  const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+  const route = new RegExp(
+    "^(login|logout|forgot-password|reset-password|me|profile|password|users(/" +
+      uuid +
+      ")?|(roles|permissions)(/[1-9][0-9]*)?|master/[a-z-]+(/" +
+      uuid +
+      ")?)$",
+  );
+  if (!route.test(path)) throw createError({ statusCode: 404 });
+  if (
+    getHeader(event, "x-algiva") !== "dashboard" ||
+    (getHeader(event, "sec-fetch-site") &&
+      getHeader(event, "sec-fetch-site") !== "same-origin")
+  )
     throw createError({ statusCode: 403 });
   const token = getCookie(event, "algiva");
   const method = event.method;
-  const cookie = { path: "/api", httpOnly: true, sameSite: "strict" as const, secure: !import.meta.dev };
+  const cookie = {
+    path: "/api",
+    httpOnly: true,
+    sameSite: "strict" as const,
+    secure: !import.meta.dev,
+  };
   const response = await $fetch.raw<any>("/api/v1/" + path, {
     baseURL: useRuntimeConfig(event).apiBase,
     method,
+    query: method === "GET" ? getQuery(event) : undefined,
     body: ["POST", "PUT"].includes(method) ? await readBody(event) : undefined,
-    headers: { Accept: "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
-    redirect: "error", retry: 0, ignoreResponseError: true,
+    headers: {
+      Accept: "application/json",
+      ...(token ? { Authorization: "Bearer " + token } : {}),
+    },
+    redirect: "error",
+    retry: 0,
+    ignoreResponseError: true,
   });
   setResponseStatus(event, response.status);
   if (path === "login" && response.ok) {

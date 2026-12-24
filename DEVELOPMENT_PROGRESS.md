@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01 diimplementasikan dan diuji lokal. Tahap 02 belum dimulai.** Lihat [panduan Task 01](README.md#task-01).
+**Task 01 lulus WSL menurut pemilik. Task 02 siap diuji di WSL.** Lihat [panduan Task 01](README.md#task-01).
 
 ## Baseline historis Task 00
 
@@ -24,8 +24,8 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 
 | Tahap | Status | Hal yang perlu disiapkan |
 |---|---|---|
-| 01 Autentikasi dan RBAC | Implementasi lokal selesai | UAT PostgreSQL, SMTP dan konfirmasi Q1 |
-| 02 Master data | Belum dimulai | Q2 |
+| 01 Autentikasi dan RBAC | Lulus uji WSL oleh pemilik | Detail Q1 tetap dapat ditinjau |
+| 02 Master data | Implementasi dan tes Cloud selesai | Uji WSL, tinjau Q2 dan tujuan merge |
 | 03 PSB | Belum dimulai | Q2–Q3 dan sandbox |
 | 04 Assessment Builder | Belum dimulai | Q4–Q5 dan sumber template |
 | 05 Penugasan | Belum dimulai | Q4 |
@@ -67,3 +67,13 @@ Ketiga kelompok di atas belum dibuat atau diberi hak oleh seeder. Hak lintas ana
 - PHP 8.4, Composer validate, Pint dan PHPUnit lulus. 13 tes dengan 80 assertion pada SQLite dalam memori mencakup bootstrap, multirole, izin dicabut, nonaktif, reaktivasi, token kedaluwarsa, logout, reset sekali pakai dan registrasi tertutup.
 - Build Nuxt pada Node 24 dan validasi konfigurasi Compose lulus. Chromium dengan hasil build dan Laravel pada SQLite sementara berhasil mengalihkan tamu, login Superadmin, memuat ulang daftar, membuat Guru, logout dan mengalihkan Guru dari halaman administrasi.
 - Belum diuji pada stack WSL/PostgreSQL, layanan email nyata atau VPS. Tes notifikasi menggunakan simulasi. Lanjutkan dengan [uji lokal](README.md#task-01) sebelum rilis.
+
+## Task 02 · Master data
+
+Branch `feature/02-master-data` dari `dev` pada `ef8f72d`. [Struktur data, batas akses dan pengujian WSL](MASTER_DATA.md).
+
+- CRUD identitas sekolah, tahun ajaran, semester, jenjang, tingkat, kelas, individu, siswa, wali, SDM, relasi wali, penugasan guru, penempatan dan manager. Pencarian, filter relasi, paginasi dan arsip penugasan tersedia di Nuxt.
+- User dan semua entitas master memakai UUID v7. Migrasi upgrade menjaga ID referensi sesi, token dan dua pivot Spatie. Inisialisasi data dasar dijalankan saat migrasi. Akun opsional dan profil dapat digunakan lintas peran.
+- PHPUnit lulus pada SQLite dalam memori dan PostgreSQL 17 terisolasi, masing-masing 18 tes dengan 211 assertion. Pada PostgreSQL, skema disiapkan lewat migrasi biasa dan tes dijalankan dalam transaksi dengan bootstrap lokal yang menandai skema sudah dimigrasikan. Tidak menjalankan reset database persisten.
+- Uji instalasi baru dan upgrade dari migrasi asli dev dengan data sintetis. Token yang dibuat sebelum upgrade masih dapat memanggil me. Join pengguna, sesi, token, izin langsung dan role mengembalikan satu akun dengan ID baru. Pint, build Nuxt, validasi Compose dan pemeriksaan diff lulus.
+- Chromium dengan hasil build dan PostgreSQL berhasil membuka 14 daftar, membuat individu tanpa akun, membuat profil siswa dan menempatkannya di kelas. Belum ada UAT WSL Task 02. Belum ada merge atau implementasi Task 03.
