@@ -1,0 +1,34 @@
+# Keputusan produk Talent Journey AlGiva
+
+[Daftar PD-001–044](PROJECT_CONTEXT.md) tetap berlaku sepanjang selaras dengan arahan Task 00 berikut. Nomor di bawah melanjutkan daftar tersebut. Tahap kerja dan contoh pengujian tidak menetapkan aturan bisnis tambahan.
+
+## Keputusan final Task 00
+
+| ID | Aturan | Tahap |
+|---|---|---|
+| PD-045 | Single tenant. Tidak ada registrasi publik untuk akun internal. Pendaftaran orangtua melalui PSB mengikuti M01. | 01, 03 |
+| PD-046 | Master menerima siswa langsung tanpa PSB. Kelulusan otomatis mengonversi calon menjadi siswa tanpa duplikasi dan menjaga riwayat serta relasi wali. | 02–03 |
+| PD-047 | Satu Assessment Builder dinamis untuk TK A, TK B, SD kelas 1, 2, 3, 4, 5, 6 dan SDM ABS. Versikan formulir dan aturan pengolahan. | 04–09 |
+| PD-048 | Admin/operator mengatur periode penilaian siswa tiap semester. Asesmen mendukung draft belum lengkap dan finalisasi. | 02, 05–07 |
+| PD-049 | TK memakai BB=1, MB=2, BSH=3, BSB=4. Bintang SD bernilai internal 1–4 sesuai jumlah bintang. Dukung narasi. Perkembangan Sosial Emosional SD wajib berupa teks saat finalisasi. Tidak ada rata-rata atau ranking siswa. | 04, 06, 08–09 |
+| PD-050 | Admin menugaskan Manager. Manager dapat melihat Self dari SDM yang ditugaskan. Indikator sama, identitas dan jawaban penilai terpisah. Admin dapat mengatur rentang nilai ABS. | 04–05, 07 |
+| PD-051 | Semester 1 Self, Semester 1 Manager, Semester 2 Self dan Semester 2 Manager masing-masing menyumbang 25% hasil tahunan ABS. Hitung rata-rata per indikator, per Core Value dan keseluruhan. | 07–09 |
+| PD-052 | Pisahkan jawaban asli dari hasil kalkulasi. Beri label **Sementara** pada hasil belum lengkap. Status draft/final jawaban, kelengkapan hasil dan hak publikasi adalah hal berbeda. | 06–09 |
+| PD-053 | Sifat Bakat dan Potensi Kekuatan dari v15 tidak otomatis masuk ke template baru. Laporan dan metodologi interpretasi bakat dapat disempurnakan kemudian. | 04, 09 |
+
+Untuk empat skor komponen lengkap, hasil tahunan ABS adalah
+`0,25 × S1 Self + 0,25 × S1 Manager + 0,25 × S2 Self + 0,25 × S2 Manager`.
+Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belum menentukan cara membentuk setiap skor komponen.
+
+## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
+
+| ID | Tahap | Pertanyaan terbuka |
+|---|---|---|
+| Q1 | 01 | Apa matriks izin per tindakan, cara penyediaan akun pertama, masa berlaku token dan mekanisme pemulihan akun? |
+| Q2 | 02–03 | Identitas apa yang menentukan kecocokan siswa lintas jalur? Siapa yang menyelesaikan kecocokan ambigu? Apa aturan perpindahan kelas dan periode tumpang tindih? |
+| Q3 | 03 | Gateway mana, berapa biaya, berkas wajib, tahapan seleksi dan siapa yang menetapkan atau membatalkan kelulusan? |
+| Q4 | 04–06 | Di mana sumber resmi indikator sembilan template, kewajiban tiap butir dan variasi per penilai? Bagaimana menangani pergantian penilai, penutupan periode dan koreksi setelah final? |
+| Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Kapan Self terlihat oleh Manager? Bagaimana menghitung kelompok berbeda ukuran, nilai kosong, hasil sementara, pembulatan dan perubahan skala antarsemester? |
+| Q6 | 08–09 | Siapa penerima rekap ABS, apa format ekspor, pengesahan, retensi, dan metode membandingkan versi? Apakah instrumen lama akan dipakai dan dengan interpretasi apa? |
+
+Jangan menganggap nilai kosong sebagai nol atau membagi ulang bobot tanpa keputusan. Catat jawaban pemilik beserta dampaknya pada versi dan pengujian di dokumen ini.
