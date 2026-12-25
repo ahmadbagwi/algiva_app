@@ -100,3 +100,7 @@ Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifika
 - Pengguna mengonfirmasi Snap tampil di WSL setelah koreksi Server Key.
 - [Panduan staging](STAGING.md) mencakup Actions pada push dev, Nginx VPS, HTTPS, PostgreSQL, worker SMTP dan uji webhook sandbox. Belum merge ke dev.
 - actionlint, bash -n dan validasi Compose dengan data dummy lulus. Konfigurasi kosong ditolak. Simulasi skrip menerima 422 untuk webhook kosong dan menolak 404. Build Docker Cloud berhenti saat ekstraksi layer Node karena ruang disk habis. Build lengkap, SSH runner, deploy VPS dan webhook asli belum terverifikasi.
+
+### Diagnosis staging setelah push dev
+
+VPS menyelesaikan migrasi dan startup container pada ad3479f. Pemeriksaan HTTPS dan worker sebelumnya bisa gagal tanpa pesan. Skrip terpisah sekarang mencetak nama pemeriksaan dan kode HTTP. Simulasi lokal menguji sukses, 301/502 publik, 404 webhook dan worker berhenti. Proxy Cloud menolak koneksi sebelum mencapai staging. Penyebab aktual menunggu hasil pemeriksaan VPS.
