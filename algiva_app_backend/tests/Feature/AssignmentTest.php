@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Assessment\Indicator;
 use App\Assessment\Template;
 use App\Assessment\Version;
 use App\Assignments\Assignment;
@@ -12,6 +13,7 @@ use App\Models\Semester;
 use App\Models\Student;
 use App\Models\Teaching;
 use App\Models\User;
+use Database\Seeders\AssessmentReferenceSeeder;
 use Database\Seeders\DemoMasterSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -240,5 +242,99 @@ class AssignmentTest extends TestCase
         $this->admin->roles()->first()->revokePermissionTo('assessment.assign');
         $this->asUser($this->admin->fresh());
         $this->getJson(self::API)->assertForbidden();
+    }
+
+    private const ABS = '/api/v1/staff-assessments/';
+
+    private function cycle(): array
+    {
+        $this->seed(AssessmentReferenceSeeder::class);
+        $version = Template::whereCode('SDM-ABS')->sole()->versions()->sole();
+        $rules = $version->rules;
+        $rules['scale'] = ['min' => 0, 'max' => 4.5, 'precision' => 1, 'step' => 0.5];
+        $version->update(['rules' => $rules]);
+        $items = Indicator::whereVersionId($version->id)->orderBy('id')->get();
+        $this->assertCount(19, $items);
+        foreach ($items->take(2) as $item) {
+            $item->update(['required' => true]);
+        }
+        $this->asUser(User::factory()->create()->assignRole('Superadmin'));
+        $this->postJson('/api/v1/assessments/'.$version->id.'/publish', ['revision' => $version->revision])->assertOk();
+        $this->asUser($this->admin);
+        foreach ([1, 2] as $slot) {
+            $period = $this->period('SDM-ABS', $slot);
+            $this->postJson(self::API, $this->staff($period))->assertCreated();
+            foreach (Assignment::wherePeriodId($period)->get() as $task) {
+                $paths[$slot][$task->kind] = self::ABS.$task->id;
+            }
+        }
+        $this->travelTo(now()->parse('2027-01-09'));
+
+        return [$paths, $items[0]->id, $items[1]->id];
+    }
+
+    public function test_staff_cycle_drafts_scale_final_self_visibility_and_monitoring(): void
+    {
+        [$paths,$a,$b] = $this->cycle();
+        $monitor = self::ABS.'monitor?year_id='.$this->semester->year_id;
+        $this->getJson($monitor)->assertForbidden();
+        $admin = User::factory()->create()->assignRole('Superadmin');
+        $self = $paths[1]['self'];
+        $manager = $paths[1]['manager'];
+        $this->asUser($this->guru);
+        $draft = ['action' => 'draft', 'revision' => 0];
+        $final = ['action' => 'final', 'revision' => 0, 'answers' => [$a => 4.5, $b => 1.5]];
+        foreach ([-0.5, 5, 0.2, 0.55, 'ABC', true] as $bad) {
+            $this->putJson($self, $draft + ['answers' => [$a => $bad]])->assertUnprocessable();
+        }
+        $this->putJson($self, $draft + ['answers' => [$a => 0, $b => null]])->assertOk()->assertJsonCount(1, 'answers');
+        $this->getJson($self)->assertJsonPath("answers.$a", 0)->assertJsonPath('revision', 1);
+        $this->putJson($self, ['revision' => 1, 'action' => 'final', 'answers' => []])->assertUnprocessable();
+        $this->asUser($admin);
+        $this->getJson($self.'/result')->assertNotFound();
+        $this->getJson($monitor)->assertOk()->assertJsonFragment(['status' => 'in_progress'])->assertJsonMissing(['complete' => true]);
+        $this->asUser($this->boss);
+        $this->getJson($manager)->assertOk()->assertJsonPath('self_answers', null);
+        $this->putJson($manager, $draft + ['answers' => [$a => 2]])->assertOk();
+        $this->asUser($this->guru);
+        $this->putJson($self, ['action' => 'final', 'revision' => 1, 'answers' => [$b => 2.5]])->assertOk()->assertJsonPath('editable', false);
+        $this->putJson($self, $final)->assertConflict();
+        $this->asUser($this->boss);
+        $this->getJson($paths[2]['manager'])->assertOk()->assertJsonPath('self_answers', null);
+        $this->getJson($manager)->assertOk()->assertJsonPath("self_answers.$a", 0)->assertJsonPath("answers.$a", 2);
+        $this->putJson($manager, ['revision' => 1] + $final)->assertOk()->assertJsonPath("answers.$a", 4.5);
+        $this->putJson($manager, $draft + ['answers' => []])->assertConflict();
+        $this->putJson($paths[2]['manager'], $final)->assertOk();
+        $this->asUser($admin);
+        $this->getJson($monitor)->assertOk()->assertJsonMissing(['complete' => true]);
+        $this->getJson($self.'/result')->assertOk()->assertJsonPath("answers.$a", 0);
+        $this->asUser($this->guru);
+        $this->putJson($paths[2]['self'], $final)->assertOk();
+        $this->asUser($admin);
+        $this->getJson($monitor)->assertOk()->assertJsonFragment(['complete' => true]);
+        $this->getJson($manager.'/result')->assertOk()->assertJsonPath("answers.$a", 4.5)->assertJsonPath('editable', false);
+        $this->assertDatabaseCount('assessment_submissions', 4);
+        $this->assertDatabaseCount('assessment_answers', 8);
+    }
+
+    public function test_staff_ownership_window_and_cross_target_isolation(): void
+    {
+        [$paths,$a,$b] = $this->cycle();
+        $self = $paths[1]['self'];
+        $manager = $paths[1]['manager'];
+        $final = ['action' => 'final', 'revision' => 0, 'answers' => [$a => 1, $b => 2]];
+        foreach ([[$this->boss, $self], [$this->guru, $manager], [User::factory()->create()->assignRole('Manager'), $manager]] as [$actor,$path]) {
+            $this->asUser($actor);
+            $this->getJson($path)->assertNotFound();
+            $this->putJson($path, $final)->assertNotFound();
+        }
+        $this->asUser(User::factory()->create()->assignRole('Orangtua'));
+        $this->getJson($self)->assertForbidden();
+        $this->asUser($this->guru);
+        $this->getJson(str_replace('staff-', 'student-', $self))->assertNotFound();
+        $this->getJson(self::ABS.'monitor?year_id='.$this->semester->year_id)->assertForbidden();
+        $this->travelTo(now()->parse('2027-01-20'));
+        $this->putJson($self, $final)->assertForbidden();
+        $this->assertDatabaseCount('assessment_submissions', 0);
     }
 }

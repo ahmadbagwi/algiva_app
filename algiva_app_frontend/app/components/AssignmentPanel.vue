@@ -12,20 +12,28 @@ const api = useApi(),
   base = "assignments",
   listing = mine ? base + "/mine" : base;
 const user = useAccount();
-const studentId = ref("");
+const responseTask = ref<{ id: string; staff: boolean }>();
+function openTask(t: TaskRow) {
+  responseTask.value = { id: t.id, staff: t.kind !== "teacher" };
+}
 const isGuru = computed(() => mine && user.value?.roles.includes("Guru"));
 const ownFilters = ref<{
   rooms: { id: string; name: string }[];
   periods: { id: string; name: string }[];
 }>({ rooms: [], periods: [] });
-function studentAction(t: TaskRow) {
-  if (t.kind !== "teacher" || t.status === "cancelled") return "";
+function formAction(t: TaskRow) {
+  if (t.status === "cancelled") return "";
   if (!mine)
     return t.status === "completed" &&
       user.value?.permissions.includes("assessment.results")
       ? "Lihat Hasil"
       : "";
-  if (!isGuru.value) return "";
+  if (
+    t.kind === "teacher"
+      ? !isGuru.value
+      : !user.value?.roles.some((r) => ["Guru", "Manager", "SDM"].includes(r))
+  )
+    return "";
   if (t.status === "completed") return "Lihat Hasil";
   if (
     t.status === "scheduled" ||
@@ -35,10 +43,13 @@ function studentAction(t: TaskRow) {
     return t.status === "in_progress" ? "Lihat Draf" : "";
   return t.status === "in_progress" ? "Lanjutkan Penilaian" : "Mulai Penilaian";
 }
-function closeStudent() {
-  studentId.value = "";
+function closeForm() {
+  responseTask.value = undefined;
+  if (tab.value === "monitor") return;
   run(() => list(page.value.current_page));
 }
+const monitorYear = ref(""),
+  monitorPage = ref(1);
 const tab = ref("list"),
   busy = ref(false),
   error = ref(""),
@@ -308,11 +319,12 @@ function update(action: string) {
 }
 </script>
 <template>
-  <StudentAssessment
-    v-if="studentId"
-    :id="studentId"
+  <AssessmentForm
+    v-if="responseTask"
+    :id="responseTask.id"
+    :staff="responseTask.staff"
     :mine="mine"
-    @close="closeStudent"
+    @close="closeForm"
   />
   <section v-else class="card assignments">
     <p role="alert" v-if="error">{{ error }}</p>
@@ -326,10 +338,23 @@ function update(action: string) {
           {{ mine ? "Tugas saya" : "Daftar penugasan" }}
         </button>
         <template v-if="!mine">
+          <button
+            v-if="user?.permissions.includes('assessment.results')"
+            @click="tab = 'monitor'"
+          >
+            Monitoring ABS
+          </button>
           <button @click="edit()">Periode asesmen</button>
           <button class="primary" @click="prepare()">Buat penugasan</button>
         </template>
       </div>
+      <StaffMonitor
+        v-if="tab === 'monitor' && !mine"
+        :years="dir.years"
+        v-model:year="monitorYear"
+        v-model:page="monitorPage"
+        @open="responseTask = { id: $event, staff: true }"
+      />
       <template v-if="tab === 'periods'">
         <h3>{{ form.id ? "Edit" : "Tambah" }} periode</h3>
         <form @submit.prevent="savePeriod" class="line">
@@ -733,11 +758,11 @@ function update(action: string) {
               <td>
                 <button @click="run(() => open(t.id))">Detail</button
                 ><button
-                  v-if="studentAction(t)"
+                  v-if="formAction(t)"
                   class="primary"
-                  @click="studentId = t.id"
+                  @click="openTask(t)"
                 >
-                  {{ studentAction(t) }}
+                  {{ formAction(t) }}
                 </button>
               </td>
             </tr>
@@ -762,11 +787,11 @@ function update(action: string) {
       </template>
       <template v-if="tab === 'detail' && detail">
         <button
-          v-if="studentAction(detail)"
+          v-if="formAction(detail)"
           class="primary"
-          @click="studentId = detail.id"
+          @click="openTask(detail)"
         >
-          {{ studentAction(detail) }}
+          {{ formAction(detail) }}
         </button>
         <h3>{{ detail.participant }} · {{ taskStates[detail.status] }}</h3>
         <p>

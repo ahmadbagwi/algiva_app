@@ -5,7 +5,7 @@ namespace App\Assessment;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
-class StudentResponses
+class AssessmentResponses
 {
     public function active(Version $version): Collection
     {
@@ -49,7 +49,7 @@ class StudentResponses
 
                 continue;
             }
-            $answer = $this->convert($indicator, $value);
+            $answer = $this->convert($indicator, $value, $version);
             if (! $answer) {
                 $errors["answers.$id"] = 'Jawaban tidak valid — '.$indicator->name;
             } else {
@@ -66,13 +66,13 @@ class StudentResponses
         return $rows;
     }
 
-    private function convert(Indicator $indicator, mixed $value): ?array
+    private function convert(Indicator $indicator, mixed $value, Version $version): ?array
     {
         if ($indicator->type === 'textarea') {
             return is_string($value) && preg_match('/[\p{L}\p{N}]/u', $value) ? ['narrative' => $value] : null;
         }
         if ($indicator->type === 'numeric') {
-            $s = $indicator->scale;
+            $s = $version->target === 'staff' ? $version->rules['scale'] : $indicator->scale;
             if (! is_numeric($value) || $value < $s['min'] || $value > $s['max'] || round((float) $value, $s['precision']) != (float) $value) {
                 return null;
             }

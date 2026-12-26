@@ -4,10 +4,10 @@ use App\Http\Controllers\AccessController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\AssessmentPeriodController;
+use App\Http\Controllers\AssessmentResponseController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\SessionController;
-use App\Http\Controllers\StudentAssessmentController;
 use App\Http\Middleware\ActiveSession;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -75,11 +75,22 @@ Route::prefix('v1/assignments')->middleware(['auth:sanctum', ActiveSession::clas
     });
 });
 
-Route::prefix('v1/student-assessments')->middleware(['auth:sanctum', ActiveSession::class])->controller(StudentAssessmentController::class)->group(function () {
+Route::prefix('v1/student-assessments')->middleware(['auth:sanctum', ActiveSession::class])->controller(AssessmentResponseController::class)->group(function () {
     Route::middleware([RoleMiddleware::class.':Guru', 'can:assessment.tasks'])->group(function () {
         Route::get('filters', 'filters');
         Route::get('{id}', 'show')->whereUuid('id');
         Route::put('{id}', 'save')->whereUuid('id');
     });
     Route::get('{id}/result', 'result')->whereUuid('id')->middleware([RoleMiddleware::class.':Superadmin|Operator', 'can:assessment.assign', 'can:assessment.results']);
+});
+
+Route::prefix('v1/staff-assessments')->middleware(['auth:sanctum', ActiveSession::class])->name('staff.')->controller(AssessmentResponseController::class)->group(function () {
+    Route::middleware([RoleMiddleware::class.':SDM|Guru|Manager', 'can:assessment.tasks'])->group(function () {
+        Route::get('{id}', 'show')->whereUuid('id')->name('show');
+        Route::put('{id}', 'save')->whereUuid('id')->name('save');
+    });
+    Route::middleware([RoleMiddleware::class.':Superadmin|Operator', 'can:assessment.assign', 'can:assessment.results'])->group(function () {
+        Route::get('monitor', 'monitor')->name('monitor');
+        Route::get('{id}/result', 'result')->whereUuid('id')->name('result');
+    });
 });

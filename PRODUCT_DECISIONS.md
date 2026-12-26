@@ -11,7 +11,7 @@
 | PD-047 | Satu Assessment Builder dinamis untuk TK A, TK B, SD kelas 1, 2, 3, 4, 5, 6 dan SDM ABS. Versikan formulir dan aturan pengolahan. | 04–09 |
 | PD-048 | Admin/operator mengatur periode penilaian siswa tiap semester. Asesmen mendukung draft belum lengkap dan finalisasi. | 02, 05–07 |
 | PD-049 | TK memakai BB=1, MB=2, BSH=3, BSB=4. Bintang SD bernilai internal 1–4 sesuai jumlah bintang. Dukung narasi. Perkembangan Sosial Emosional SD wajib berupa teks saat finalisasi. Tidak ada rata-rata atau ranking siswa. | 04, 06, 08–09 |
-| PD-050 | Admin menugaskan Manager. Manager dapat melihat Self dari SDM yang ditugaskan. Indikator sama, identitas dan jawaban penilai terpisah. Admin dapat mengatur rentang nilai ABS. | 04–05, 07 |
+| PD-050 | Admin menugaskan Manager. Manager dapat melihat Self setelah finalisasi untuk SDM, semester dan versi yang sama pada tugasnya. Indikator sama, identitas dan jawaban penilai terpisah. Admin dapat mengatur rentang nilai ABS. | 04–05, 07 |
 | PD-051 | Semester 1 Self, Semester 1 Manager, Semester 2 Self dan Semester 2 Manager masing-masing menyumbang 25% hasil tahunan ABS. Hitung rata-rata per indikator, per Core Value dan keseluruhan. | 07–09 |
 | PD-052 | Pisahkan jawaban asli dari hasil kalkulasi. Beri label **Sementara** pada hasil belum lengkap. Status draft/final jawaban, kelengkapan hasil dan hak publikasi adalah hal berbeda. | 06–09 |
 | PD-053 | Sifat Bakat dan Potensi Kekuatan dari v15 tidak otomatis masuk ke template baru. Laporan dan metodologi interpretasi bakat dapat disempurnakan kemudian. | 04, 09 |
@@ -50,7 +50,7 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | PD-067 | Penugasan siswa mengacu pada kelas, penempatan, guru penilai dan versi terbit sesuai tingkat. Satu siswa tidak mendapat tugas ganda untuk template dan semester yang sama. |
 | PD-068 | Self dan Manager adalah tugas terpisah per semester dengan versi ABS yang konsisten dalam tahun ajaran. Penugasan tidak membuat akun. Self membutuhkan akun peserta terhubung. |
 | PD-069 | Penilai melihat tugas eksplisit miliknya. Perubahan master tidak memindahkan tugas historis. Ganti penilai atau batalkan hanya sebelum digunakan, dengan riwayat perubahan. |
-| PD-070 | Tugas tidak selesai hanya karena tenggat berlalu. In Progress dan Completed menunggu integrasi submission Task 06–07. |
+| PD-070 | Tugas tidak selesai hanya karena tenggat berlalu. Simpan draf mengubah status menjadi In Progress dan finalisasi mengubahnya menjadi Completed. |
 
 ## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
 
@@ -60,7 +60,7 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | Q2 | 02–03 | Identitas apa yang menentukan kecocokan siswa lintas jalur? Siapa yang menyelesaikan kecocokan ambigu? Apa aturan perpindahan kelas dan periode tumpang tindih? |
 | Q3 | 03 | Berapa biaya setiap penawaran, berkas wajib, tahapan seleksi dan siapa yang menetapkan atau membatalkan kelulusan? |
 | Q4 | 04–06 | Di mana sumber resmi indikator sembilan template, kewajiban tiap butir dan variasi per penilai? Bagaimana menangani pergantian penilai, penutupan periode dan koreksi setelah final? |
-| Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Kapan Self terlihat oleh Manager? Bagaimana menghitung kelompok berbeda ukuran, nilai kosong, hasil sementara, pembulatan dan perubahan skala antarsemester? |
+| Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Bagaimana menghitung kelompok berbeda ukuran, nilai kosong, hasil sementara, pembulatan dan perubahan skala antarsemester? |
 | Q6 | 08–09 | Siapa penerima rekap ABS, apa format ekspor, pengesahan, retensi, dan metode membandingkan versi? Apakah instrumen lama akan dipakai dan dengan interpretasi apa? |
 
 Jangan menganggap nilai kosong sebagai nol atau membagi ulang bobot tanpa keputusan. Catat jawaban pemilik beserta dampaknya pada versi dan pengujian di dokumen ini.

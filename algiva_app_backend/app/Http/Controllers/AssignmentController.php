@@ -19,6 +19,9 @@ class AssignmentController extends Controller
         $query = Assignment::with('period:id,name,active');
         if ($request->routeIs('tasks.*')) {
             $user = $request->user()->id;
+            if (! $request->user()->hasAnyRole(['Guru', 'SDM', 'Manager'])) {
+                $query->whereKind('teacher');
+            }
             $query->whereRaterUserId($user)->whereHas('rater.person', fn ($q) => $q->whereUserId($user));
         }
 

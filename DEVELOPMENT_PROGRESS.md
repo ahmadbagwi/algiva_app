@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01–03 lulus WSL dan staging menurut pemilik. Builder dan penugasan telah dicoba di WSL. [Pengisian penilaian siswa](STUDENT_ASSESSMENT.md) siap diuji di WSL.**
+**Task 01–06 selesai dan lulus uji lokal menurut pemilik. Task 05 Penugasan dan Task 06 Penilaian Siswa adalah dua milestone terpisah. [Task 07 ABS](STAFF_ASSESSMENT.md) siap diuji di WSL.**
 
 ## Baseline historis Task 00
 
@@ -57,7 +57,7 @@ Semua akun aktif dapat mengakses dashboard pribadi, memperbarui nama, mengganti 
 | Kebutuhan yang diusulkan | Batas relasi yang perlu dikonfirmasi |
 |---|---|
 | SDM — mengisi Self dan melihat hasil sendiri | Identitas SDM terkait, periode dan status publikasi |
-| Manager — membaca Self dan mengisi Manager | Hanya SDM yang ditugaskan admin, waktu akses Self perlu keputusan |
+| Manager — membaca Self dan mengisi Manager | Hanya SDM yang ditugaskan admin, Self final pada semester yang sama |
 | Petugas PSB — memeriksa berkas, memverifikasi pembayaran, mencatat seleksi, menetapkan kelulusan | Pisahkan izin per tindakan dan tentukan petugas yang boleh memutuskan kelulusan |
 
 Ketiga kelompok di atas belum dibuat atau diberi hak oleh seeder. Hak lintas anak, kelas, divisi dan penugasan diuji ketika relasinya tersedia.
@@ -115,7 +115,7 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - Editor, pratinjau lokal, versi terkunci, kategori bertingkat, opsi, aturan numerik, konfigurasi penilai dan izin assessment.manage. [Struktur dan panduan WSL](ASSESSMENT_BUILDER.md).
 - Sembilan draf dibuat dari konteks proyek dan arahan Task 04. Dokumen resmi detail TK, SD dan ABS belum tersedia. Tidak mengarang butir resmi. Rentang ABS awal 1–10 hanya contoh.
 - SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 39 tes dengan 532 asersi. Migrasi PostgreSQL, Pint dan build Nuxt berhasil. Chromium menguji pratinjau, publikasi dan penyalinan TK A, SD 1 dan ABS, serta pembuatan template SDM, validasi angka dan penghapusan draf. Pengujian lokal WSL pemilik masih menunggu.
-- Tidak ada perubahan deployment atau modul operasional penilaian. Task 05 menunggu persetujuan.
+- Tidak ada perubahan deployment atau modul operasional penilaian. Task 05 selesai pada milestone berikutnya.
 
 ### Task 04 — Seeder referensi sekolah
 
@@ -129,11 +129,18 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - Izin assessment.assign untuk Superadmin/Operator dan assessment.tasks untuk Guru, SDM dan Manager. Tidak ada pemberian role ke akun atau pembuatan akun otomatis.
 - SQLite memori dan PostgreSQL 17 terpisah masing-masing lulus 50 tes dengan 644 asersi. Data simulasi browser sempat mengganggu hitungan pada regresi pertama. Pengulangan memakai database uji terpisah. Build Nuxt berhasil.
 - Chromium memverifikasi periode, tugas kelas massal, pasangan Self/Manager, detail riwayat dan isolasi dua akun. Selisih tujuh jam pada PostgreSQL Asia/Jakarta diperbaiki dengan penyimpanan UTC. Batas 17.00 WIB terbaca kembali 17.00 WIB.
-- Belum ada pengisian, finalisasi, kalkulasi maupun laporan. Task 06 menunggu persetujuan.
+- Belum ada pengisian, finalisasi, kalkulasi maupun laporan. Task 06 selesai pada milestone berikutnya.
 
-### Task 05 Student Assessment Implementation · tahap 06 roadmap
+### Task 06 — Penilaian siswa (branch historis Task 05)
 
 - Branch `feature/05-student-assessment` menyertakan builder 40ebe39 dan penugasan aa964a4. [Panduan WSL dan tabel](STUDENT_ASSESSMENT.md).
 - Dashboard Guru, filter, formulir dinamis delapan tingkat, draf dengan revisi, validasi periode dan indikator wajib, finalisasi terkunci serta hasil baca saja. Izin assessment.results diberikan ke Superadmin. Belum ada koreksi final, publikasi, kalkulasi atau pengisian ABS.
-- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 55 tes dengan 757 assertion. Build Nuxt berhasil. Chromium dengan data sintetis SD 1 berhasil menyimpan dan melanjutkan draf, finalisasi dan membaca hasil sebagai Guru dan Superadmin. Pengujian WSL pemilik masih menunggu.
+- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 55 tes dengan 757 assertion. Build Nuxt berhasil. Chromium dengan data sintetis SD 1 berhasil menyimpan dan melanjutkan draf, finalisasi dan membaca hasil sebagai Guru dan Superadmin. Pengujian WSL pemilik selesai.
 - Revisi layout asesmen membatasi tinggi fieldset hanya dalam dialog. Build Nuxt lulus. Uji CSS terisolasi di Chromium pada lebar 390 dan 1366 piksel memastikan konten panjang mengembang sementara dialog tetap dibatasi.
+
+### Task 07 — Penilaian SDM ABS
+
+- Branch feature/07-staff-assessment dari dev bf1d09a. [Panduan pengujian WSL dan struktur data](STAFF_ASSESSMENT.md).
+- Penugasan dan formulir bersama mendukung Self dan Manager. Nilai Self final tersedia bagi manager yang ditugaskan pada semester dan versi yang sama. Monitoring tahunan menampilkan empat status dan detail final. Tidak ada perubahan skema atau kalkulasi agregat.
+- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 57 tes dengan 823 asersi, termasuk siklus empat komponen, skala desimal dan isolasi akses. Build Nuxt lulus. Chromium dengan data sintetis memverifikasi penugasan sepasang tugas, 19 indikator, draf, pembukaan ulang, finalisasi kedua penilai, referensi Self dan monitoring parsial dengan detail final.
+- Menunggu uji WSL pemilik. Periksa skala, kelengkapan Visionary dan indikator wajib sebelum penggunaan. Task 08 belum dimulai.

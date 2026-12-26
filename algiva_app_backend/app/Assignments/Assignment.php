@@ -114,11 +114,11 @@ class Assignment extends Model
         return $this->hasOne(Submission::class);
     }
 
-    public function studentWindowOpen(): bool
+    public function windowOpen(): bool
     {
         $now = now();
 
-        return $this->kind === 'teacher' && in_array($this->status, ['assigned', 'in_progress'], true)
+        return in_array($this->status, ['assigned', 'in_progress'], true)
         && $this->period->active && $now->betweenIncluded($this->starts_at, $this->ends_at)
         && $now->betweenIncluded($this->period->starts_at, $this->period->ends_at);
     }

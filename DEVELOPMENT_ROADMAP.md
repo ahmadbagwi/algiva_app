@@ -55,8 +55,8 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 
 **Dependensi** — 01, 02, 04 dan Q4.
 
-- [ ] Hubungkan peserta, penilai, versi formulir dan aturan dengan periode. Dukung satu siswa, pilihan siswa dan satu kelas.
-- [ ] Sediakan penugasan Manager oleh admin dan periksa relasi, jenjang serta periode di backend.
+- [x] Hubungkan peserta, penilai, versi formulir dan aturan dengan periode. Dukung satu siswa, pilihan siswa dan satu kelas.
+- [x] Sediakan penugasan Manager oleh admin dan periksa relasi, jenjang serta periode di backend.
 
 **Kriteria penerimaan** — Daftar tugas sesuai cakupan penilai. Struktur atasan saja tidak memberi akses Manager. Tidak ada asesmen siswa baru setelah kelas 6.
 
@@ -78,10 +78,10 @@ Implementasi mengikuti [Task 05 Student Assessment](STUDENT_ASSESSMENT.md) setel
 
 **Dependensi** — 04–05, Q4–Q5. Gunakan kembali alur draft dan final yang tersedia.
 
-- [ ] Sediakan Self dan Manager untuk dua semester pada indikator yang sama, dengan jawaban terpisah.
-- [ ] Validasi rentang versi aktif, batasi tampilan Self menurut penugasan dan tandai hasil parsial.
+- [x] Sediakan Self dan Manager untuk dua semester pada indikator yang sama, dengan jawaban terpisah.
+- [x] Validasi rentang versi aktif, batasi tampilan Self menurut penugasan dan tandai hasil parsial.
 
-**Kriteria penerimaan** — Keempat komponen dapat ditelusuri ke penilai masing-masing. Manager berwenang dapat membaca Self tanpa mengubahnya. Hasil belum lengkap berlabel Sementara.
+**Kriteria penerimaan** — Keempat komponen dapat ditelusuri ke penilai masing-masing. Manager yang ditugaskan dapat membaca Self final pada semester yang sama tanpa mengubahnya. Tampilkan Penilaian Belum Lengkap sampai keempat komponen final.
 
 **Uji** — Simpan draft Self, lanjutkan dan finalkan. Uji kedua batas rentang serta nilai di luarnya. Bandingkan akses dua Manager berbeda. Isi tiga komponen dan periksa label serta keutuhan Self.
 

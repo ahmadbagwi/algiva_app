@@ -6,15 +6,16 @@ type RecordView = {
   task: TaskRow;
   version: Instrument;
   answers: Record<string, Input>;
+  self_answers: Record<string, Input> | null;
   editable: boolean;
   revision: number;
   saved_at: string | null;
   finalized_at: string | null;
 };
-const props = defineProps<{ id: string; mine: boolean }>();
+const props = defineProps<{ id: string; mine: boolean; staff: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 const api = useApi(),
-  path = "student-assessments/" + props.id;
+  path = (props.staff ? "staff" : "student") + "-assessments/" + props.id;
 const result = ref<RecordView>(),
   busy = ref(false),
   message = ref(""),
@@ -31,6 +32,9 @@ const groups = computed(() =>
       }))
     : [],
 );
+const indicators = computed(() => groups.value.flatMap((g) => g.questions));
+const scale = (q: Indicator) =>
+  props.staff ? result.value?.version.rules.scale : q.scale;
 const mandatory = computed(() =>
   groups.value.flatMap((g) => g.questions.filter((q) => q.required)),
 );
@@ -101,20 +105,37 @@ onMounted(() => request());
     <p role="status" v-if="message">{{ message }}</p>
     <template v-if="result">
       <p>
-        {{ result.task.snapshot.grade }} ·
-        {{ result.task.snapshot.classroom }} · {{ result.task.snapshot.year }} ·
+        <template v-if="staff"
+          >ABS · {{ taskKinds[result.task.kind] }} · Semester
+          {{ result.task.snapshot.slot }} ·
+        </template>
+        <template v-else
+          >{{ result.task.snapshot.grade }} ·
+          {{ result.task.snapshot.classroom }} ·
+        </template>
+        {{ result.task.snapshot.year }} ·
         {{ result.task.snapshot.semester }}
       </p>
       <p>
         {{ result.task.snapshot.template }} v{{
           result.task.snapshot.version
         }}
-        · Guru {{ result.task.assessor }}
+        · Penilai {{ result.task.assessor }}
       </p>
       <p>
         {{ result.task.snapshot.period }} ·
         {{ displayWib(result.task.starts_at) }} sampai
         {{ displayWib(result.task.ends_at) }} WIB
+      </p>
+      <p v-if="staff && result.version.rules.scale">
+        Skala {{ result.version.rules.scale.min }} –
+        {{ result.version.rules.scale.max }} · Langkah
+        {{ result.version.rules.scale.step }} · Terisi
+        {{ indicators.filter((q) => filled(q.id)).length }} dari
+        {{ indicators.length }} indikator
+      </p>
+      <p v-if="mine && result.task.kind === 'manager' && !result.self_answers">
+        Hasil Self semester ini belum tersedia.
       </p>
       <p v-if="result.saved_at">
         Terakhir disimpan {{ displayWib(result.saved_at) }} WIB
@@ -152,6 +173,9 @@ onMounted(() => request());
           @input="dirty = true"
         >
           <legend>{{ q.name }} {{ q.required ? "*" : "" }}</legend>
+          <p v-if="result.self_answers">
+            Self final · {{ result.self_answers[q.id] ?? "Belum diisi" }}
+          </p>
           <p v-if="q.description">{{ q.description }}</p>
           <template v-if="!result.editable">
             <p class="answer" v-if="!filled(q.id)">Belum diisi</p>
@@ -164,9 +188,7 @@ onMounted(() => request());
             <template v-else>
               <template v-for="o in ordered(q.options)" :key="o.value">
                 <p v-if="result.answers[q.id] === o.value">
-                  {{
-                    q.type === "star_rating" ? "★".repeat(o.score) : o.value
-                  }}
+                  {{ q.type === "star_rating" ? "★".repeat(o.score) : o.value }}
                   · {{ o.label }}
                 </p>
               </template>
@@ -181,12 +203,12 @@ onMounted(() => request());
               v-model="result.answers[q.id]"
             />
             <label v-else-if="q.type === 'numeric'"
-              >Nilai {{ q.scale?.min }} – {{ q.scale?.max }}
+              >Nilai {{ scale(q)?.min }} – {{ scale(q)?.max }}
               <input
                 type="number"
-                :min="q.scale?.min"
-                :max="q.scale?.max"
-                :step="q.scale?.step"
+                :min="scale(q)?.min"
+                :max="scale(q)?.max"
+                :step="scale(q)?.step"
                 :required="q.required"
                 v-model.number="result.answers[q.id]"
             /></label>

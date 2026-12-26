@@ -41,7 +41,7 @@ class Roster
     {
         $account = $employee->person->user;
 
-        return $account && $account->active && $account->can('assessment.tasks');
+        return $account && $account->active && $account->hasAnyRole(['Guru', 'SDM', 'Manager']) && $account->can('assessment.tasks');
     }
 
     public function option(Employee $employee, bool $teacher = false): array
@@ -82,7 +82,7 @@ class Roster
         }
         $rater = Employee::lockForUpdate()->findOrFail($id);
         $this->ensure($kind !== 'teacher' || $rater->is_teacher, 'Penilai harus guru.');
-        $this->ensure($this->eligible($rater), 'Penilai memerlukan akun aktif terhubung dengan izin assessment.tasks.');
+        $this->ensure($this->eligible($rater), 'Penilai memerlukan akun aktif terhubung dengan role Guru, SDM atau Manager dan izin assessment.tasks.');
 
         $this->ensure($kind !== 'teacher' || $rater->person->user->hasRole('Guru'), 'Akun guru perlu role Guru.');
 
