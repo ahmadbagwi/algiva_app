@@ -54,3 +54,7 @@ PostgreSQL 17 hanya tersedia di jaringan Compose pada postgres:5432. Volume post
 - Periksa http://localhost:8009/up untuk Laravel dan http://localhost:3009 untuk Nuxt. Di dalam container gunakan backend:8000 untuk Laravel.
 - Setelah perubahan backend jalankan `docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: backend php artisan test`. Untuk frontend jalankan `docker compose exec frontend npm run build`.
 - Laporkan pengujian yang dijalankan, kegagalan dan langkah yang belum terverifikasi. Perbarui panduan ini saat ada keputusan proyek baru.
+
+## Assessment Builder
+
+Baca [panduan Task 04](ASSESSMENT_BUILDER.md). Pertahankan tampilan tabel dan formulir sederhana selama pengembangan. Gunakan definisi bersama dan versi terbit yang terkunci. Jangan mengisi indikator resmi tanpa sumber sekolah. Setelah Task 04, tunggu pengujian WSL dan persetujuan sebelum Task 05. Push dev memicu staging, gunakan branch fitur.

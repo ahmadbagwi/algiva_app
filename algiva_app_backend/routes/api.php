@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\AccessController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\SessionController;
 use App\Http\Middleware\ActiveSession;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 Route::prefix('v1')->group(function () {
     Route::post('forgot-password', [SessionController::class, 'forgot'])->middleware('throttle:account');
@@ -40,3 +42,10 @@ Route::prefix('v1')->group(function () {
     });
 });
 require __DIR__.'/psb.php';
+
+Route::prefix('v1/assessments')->middleware(['auth:sanctum', ActiveSession::class, RoleMiddleware::class.':Superadmin', 'can:assessment.manage'])->controller(AssessmentController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/', 'create');
+    Route::get('{version}', 'show')->whereUuid('version');
+    Route::post('{version}/{action}', 'change')->whereUuid('version')->whereIn('action', ['save', 'copy', 'publish', 'archive', 'toggle', 'discard']);
+});

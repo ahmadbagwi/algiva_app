@@ -33,6 +33,15 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | PD-060 | Lulus menghubungkan atau membuat siswa dan relasi wali sekali, tanpa akun siswa dan tanpa penempatan kelas otomatis. Tidak lulus tidak mengonversi. |
 | PD-061 | Refund manual di sekolah. Perubahan eksternal dicatat untuk pemeriksaan tanpa menghapus hak, arsip atau pembayaran. |
 
+## Keputusan Task 04
+
+| ID | Keputusan |
+|---|---|
+| PD-062 | Satu builder untuk TK, SD dan ABS, terpisah dari formulir PSB. Semua kategori, indikator, opsi, aturan dan penilai mengikuti versi instrumen. |
+| PD-063 | Draf dapat diubah. Publikasi mengunci isi. Revisi melalui salinan baru dengan kode indikator stabil. Arsip dan penonaktifan menjaga riwayat. |
+| PD-064 | Periode terpisah dari versi. Satu siklus tahunan ABS menggunakan versi dan skala yang konsisten. Skala contoh tidak menetapkan batas final. |
+| PD-065 | Pratinjau tidak menyimpan jawaban. Pertahankan tabel dan formulir sederhana selama pengembangan. Penyempurnaan visual dilakukan pada tahap akhir. |
+
 ## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
 
 | ID | Tahap | Pertanyaan terbuka |

@@ -20,6 +20,9 @@ export const canAdminister = (user: Account | null) =>
   !!user?.roles.includes("Superadmin") &&
   user.permissions.includes("access.manage");
 
+export const canBuild = (user: Account | null) =>
+  !!user?.roles.includes("Superadmin") &&
+  user.permissions.includes("assessment.manage");
 export const canManage = (user: Account | null, section: string) =>
   !!user?.permissions.includes("master.manage") &&
   (user.roles.includes("Superadmin") ||
@@ -49,6 +52,14 @@ export function useApi() {
         throw new Error(e.data.message + " (" + e.data.payment_error + ")");
       }
       const field = Object.keys(e.data?.errors || {})[0];
+      if (field && path.startsWith("assessments")) {
+        const reason = e.data.errors[field][0];
+        throw new Error(
+          reason.startsWith("The ")
+            ? "Periksa isian " + field + " (" + reason + ")"
+            : reason,
+        );
+      }
       if (field && path.startsWith("psb/")) {
         const reason = e.data.errors[field][0];
         throw new Error(

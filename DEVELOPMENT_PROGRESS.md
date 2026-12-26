@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01 dan 02 lulus WSL menurut pemilik. Task 03 siap untuk review dan uji lokal.** Lihat [panduan PSB](PSB.md).
+**Task 01–03 lulus pengujian menurut pemilik. Task 04 siap diuji di WSL.** Lihat [panduan builder](ASSESSMENT_BUILDER.md).
 
 ## Baseline historis Task 00
 
@@ -26,8 +26,8 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 |---|---|---|
 | 01 Autentikasi dan RBAC | Lulus uji WSL oleh pemilik | Detail Q1 tetap dapat ditinjau |
 | 02 Master data | Lulus WSL dan terintegrasi ke dev | Q2 untuk kecocokan data |
-| 03 PSB | Implementasi dan uji simulasi selesai | UAT WSL, sandbox, webhook dan SMTP nyata |
-| 04 Assessment Builder | Belum dimulai | Q4–Q5 dan sumber template |
+| 03 PSB | Lulus staging menurut pemilik | Webhook sandbox berhasil dengan mode dedicated |
+| 04 Assessment Builder | Implementasi dan regresi selesai | UAT WSL, sumber resmi dan skala ABS |
 | 05 Penugasan | Belum dimulai | Q4 |
 | 06 Penilaian siswa | Belum dimulai | Q4 |
 | 07 ABS | Belum dimulai | Q4–Q5 |
@@ -108,3 +108,11 @@ Pengguna mengonfirmasi bootstrap Superadmin, registrasi, pembelian, simulasi pem
 ### Task 03 — Kontak Snap dan diagnosis 403
 
 POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumnya hanya berlaku setelah validasi berhasil. Payload baru memuat kontak pembeli, log membedakan kegagalan signature dan konfigurasi, mode server tetap default. Mode kunci terpisah bersifat opsional dan belum terkonfirmasi untuk merchant ini. Pint dan 32 tes SQLite (484 asersi) lulus. Perlu pengujian transaksi baru dan pencocokan log staging.
+
+### Task 04 — Dynamic Assessment Builder
+
+- Branch feature/04-assessment-builder dari dev 3e3b903. Task 03 dinyatakan lulus oleh pemilik. Staging menerima notifikasi Midtrans HTTP 200 dalam mode dedicated.
+- Editor, pratinjau lokal, versi terkunci, kategori bertingkat, opsi, aturan numerik, konfigurasi penilai dan izin assessment.manage. [Struktur dan panduan WSL](ASSESSMENT_BUILDER.md).
+- Sembilan draf dibuat dari konteks proyek dan arahan Task 04. Dokumen resmi detail TK, SD dan ABS belum tersedia. Tidak mengarang butir resmi. Rentang ABS awal 1–10 hanya contoh.
+- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 39 tes dengan 532 asersi. Migrasi PostgreSQL, Pint dan build Nuxt berhasil. Chromium menguji pratinjau, publikasi dan penyalinan TK A, SD 1 dan ABS, serta pembuatan template SDM, validasi angka dan penghapusan draf. Pengujian lokal WSL pemilik masih menunggu.
+- Tidak ada perubahan deployment atau modul operasional penilaian. Task 05 menunggu persetujuan.

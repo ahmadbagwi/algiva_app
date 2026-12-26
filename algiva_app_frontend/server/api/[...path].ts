@@ -12,7 +12,12 @@ export default defineEventHandler(async (event) => {
   );
   const psb =
     /^psb\/(filters|catalog|quote|email\/(register|resend|repeat)|confirm|additional|payment\/(snap|status|bill)|setup(\/(periods|templates|offers)(\/[a-f0-9-]{36})?)?|(mine|admin)\/(entries|invoices)|(documents|review|reconcile)\/[a-f0-9-]{36}|entries\/[a-f0-9-]{36}(\/files(\/[a-f0-9-]{36})?)?)$/;
-  if (!route.test(path) && !psb.test(path))
+  const assessments = new RegExp(
+    "^assessments(/" +
+      uuid +
+      "(/(save|copy|publish|archive|toggle|discard))?)?$",
+  );
+  if (!route.test(path) && !psb.test(path) && !assessments.test(path))
     throw createError({ statusCode: 404 });
   if (
     getHeader(event, "x-algiva") !== "dashboard" ||
