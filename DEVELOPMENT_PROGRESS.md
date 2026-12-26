@@ -100,3 +100,7 @@ Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifika
 - Pengguna mengonfirmasi Snap tampil di WSL setelah koreksi Server Key.
 - [Panduan staging](STAGING.md) mencakup Actions pada push dev, Nginx VPS, HTTPS, PostgreSQL, worker SMTP dan uji webhook sandbox. Belum merge ke dev.
 - actionlint, bash -n dan validasi Compose dengan data dummy lulus. Konfigurasi kosong ditolak. Simulasi skrip menerima 422 untuk webhook kosong dan menolak 404. Build Docker Cloud berhenti saat ekstraksi layer Node karena ruang disk habis. Build lengkap, SSH runner, deploy VPS dan webhook asli belum terverifikasi.
+
+### Task 03 — UAT staging dan respons webhook
+
+Pengguna mengonfirmasi bootstrap Superadmin, registrasi, pembelian, simulasi pembayaran, pengisian dan kelulusan. Transkrip Midtrans menampilkan kegagalan pengiriman, penyebab belum terkonfirmasi. Webhook valid kini membalas HTTP 200 JSON setelah pemrosesan dan mencatat Order ID. Pint dan 30 tes SQLite lulus (458 asersi), termasuk pending 201, settlement berulang dan penolakan signature salah. Pengiriman ulang di sandbox perlu diverifikasi.

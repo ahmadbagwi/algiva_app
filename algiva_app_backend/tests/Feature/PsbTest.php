@@ -78,8 +78,9 @@ class PsbTest extends TestCase
     private function payload(Attempt $attempt): array
     {
         $amount = $attempt->invoice->total.'.00';
+        $code = $this->state === 'pending' ? '201' : '200';
 
-        return ['order_id' => $attempt->id, 'transaction_status' => $this->state, 'status_code' => '200', 'fraud_status' => 'accept', 'gross_amount' => $amount, 'signature_key' => hash('sha512', $attempt->id.'200'.$amount.'fake')];
+        return ['order_id' => $attempt->id, 'transaction_status' => $this->state, 'status_code' => $code, 'fraud_status' => 'accept', 'gross_amount' => $amount, 'signature_key' => hash('sha512', $attempt->id.$code.$amount.'fake')];
     }
 
     private function token(User $user): string
@@ -108,7 +109,7 @@ class PsbTest extends TestCase
 
     private function notifyGateway(): void
     {
-        $this->postJson(self::BASE.'webhook', $this->payload(Attempt::orderByDesc('id')->first()))->assertNoContent();
+        $this->postJson(self::BASE.'webhook', $this->payload(Attempt::orderByDesc('id')->first()))->assertOk()->assertExactJson(['status' => 'ok']);
     }
 
     public function test_mixed_cart_snapshot_duplicate_webhook_and_additional_order(): void
@@ -234,7 +235,7 @@ class PsbTest extends TestCase
         $this->postJson(self::BASE.'payment/snap', ['token' => $token])->assertOk();
         $this->assertDatabaseCount('psb_attempts', 2);
         $this->state = 'settlement';
-        $this->postJson(self::BASE.'webhook', $this->payload($first))->assertNoContent();
+        $this->postJson(self::BASE.'webhook', $this->payload($first))->assertOk()->assertExactJson(['status' => 'ok']);
         $this->assertTrue(Invoice::sole()->review);
         $this->assertDatabaseCount('psb_entries', 0);
         $this->travel(config('services.midtrans.link_minutes') + 1)->minutes();

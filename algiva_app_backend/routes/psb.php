@@ -9,6 +9,7 @@ use App\Psb\Payment;
 use App\Psb\Period;
 use App\Psb\Version;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/psb')->group(function () {
@@ -21,7 +22,9 @@ Route::prefix('v1/psb')->group(function () {
     Route::post('webhook', function (Request $request, Payment $payment) {
         $payment->webhook($request->all());
 
-        return response()->noContent();
+        Log::info('psb.webhook.processed', ['order_id' => $request->input('order_id')]);
+
+        return response()->json(['status' => 'ok']);
     });
     Route::middleware(['auth:sanctum', ActiveSession::class])->group(function () {
         Route::post('additional', [CheckoutController::class, 'additional'])->middleware('throttle:10,1');
