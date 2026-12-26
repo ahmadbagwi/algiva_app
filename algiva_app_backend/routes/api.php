@@ -3,6 +3,8 @@
 use App\Http\Controllers\AccessController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\AssessmentPeriodController;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\SessionController;
 use App\Http\Middleware\ActiveSession;
@@ -48,4 +50,26 @@ Route::prefix('v1/assessments')->middleware(['auth:sanctum', ActiveSession::clas
     Route::post('/', 'create');
     Route::get('{version}', 'show')->whereUuid('version');
     Route::post('{version}/{action}', 'change')->whereUuid('version')->whereIn('action', ['save', 'copy', 'publish', 'archive', 'toggle', 'discard']);
+});
+
+Route::prefix('v1/assignments')->middleware(['auth:sanctum', ActiveSession::class])->group(function () {
+    Route::middleware('can:assessment.tasks')->group(function () {
+        Route::get('mine', [AssignmentController::class, 'index'])->name('tasks.index');
+        Route::get('mine/{id}', [AssignmentController::class, 'show'])->whereUuid('id')->name('tasks.show');
+    });
+    Route::middleware([RoleMiddleware::class.':Superadmin|Operator', 'can:assessment.assign'])->group(function () {
+        Route::controller(AssessmentPeriodController::class)->group(function () {
+            Route::get('periods', 'index');
+            Route::post('periods', 'write');
+            Route::put('periods/{period}', 'write')->whereUuid('period');
+            Route::delete('periods/{period}', 'destroy')->whereUuid('period');
+            Route::get('periods/{period}/candidates', 'candidates')->whereUuid('period');
+        });
+        Route::controller(AssignmentController::class)->group(function () {
+            Route::get('/', 'index');
+            Route::post('/', 'create');
+            Route::get('{id}', 'show')->whereUuid('id');
+            Route::put('{assignment}', 'change')->whereUuid('assignment');
+        });
+    });
 });

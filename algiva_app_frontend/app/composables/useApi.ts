@@ -20,6 +20,11 @@ export const canAdminister = (user: Account | null) =>
   !!user?.roles.includes("Superadmin") &&
   user.permissions.includes("access.manage");
 
+export const canAssign = (user: Account | null) =>
+  !!user?.permissions.includes("assessment.assign") &&
+  user.roles.some((r) => ["Superadmin", "Operator"].includes(r));
+export const hasTasks = (user: Account | null) =>
+  !!user?.permissions.includes("assessment.tasks");
 export const canBuild = (user: Account | null) =>
   !!user?.roles.includes("Superadmin") &&
   user.permissions.includes("assessment.manage");
@@ -52,7 +57,10 @@ export function useApi() {
         throw new Error(e.data.message + " (" + e.data.payment_error + ")");
       }
       const field = Object.keys(e.data?.errors || {})[0];
-      if (field && path.startsWith("assessments")) {
+      if (
+        field &&
+        (path.startsWith("assessments") || path.startsWith("assignments"))
+      ) {
         const reason = e.data.errors[field][0];
         throw new Error(
           reason.startsWith("The ")

@@ -57,4 +57,4 @@ PostgreSQL 17 hanya tersedia di jaringan Compose pada postgres:5432. Volume post
 
 ## Assessment Builder
 
-Baca [panduan Task 04](ASSESSMENT_BUILDER.md). Pertahankan tampilan tabel dan formulir sederhana selama pengembangan. Gunakan definisi bersama dan versi terbit yang terkunci. Jangan mengisi indikator resmi tanpa sumber sekolah. Setelah Task 04, tunggu pengujian WSL dan persetujuan sebelum Task 05. Push dev memicu staging, gunakan branch fitur.
+Baca [panduan Task 04](ASSESSMENT_BUILDER.md). Pertahankan tampilan tabel dan formulir sederhana selama pengembangan. Gunakan definisi bersama dan versi terbit yang terkunci. Jangan mengisi indikator resmi tanpa sumber sekolah. Baca [penugasan Task 05](ASSESSMENT_ASSIGNMENT.md). Pertahankan konteks versi dan identitas penilai historis, periksa kepemilikan tugas pada backend. Tunggu uji WSL dan persetujuan sebelum Task 06. Push dev memicu staging, gunakan branch fitur.

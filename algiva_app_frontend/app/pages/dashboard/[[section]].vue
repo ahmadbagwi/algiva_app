@@ -71,6 +71,12 @@ async function logout() {
           <NuxtLink v-if="canBuild(account)" to="/dashboard/assessments"
             >Assessment Builder</NuxtLink
           >
+          <NuxtLink v-if="canAssign(account)" to="/dashboard/assignments"
+            >Penugasan asesmen</NuxtLink
+          >
+          <NuxtLink v-if="hasTasks(account)" to="/dashboard/tasks"
+            >Tugas asesmen saya</NuxtLink
+          >
           <template v-if="admin">
             <button
               :aria-expanded="expanded"
@@ -122,11 +128,17 @@ async function logout() {
           </button>
           <h2>
             {{
-              section === "assessments"
-                ? "Assessment Builder"
-                : section === "psb"
-                  ? "Pendaftaran siswa baru"
-                  : resources[section]?.title || menus[section] || "Dashboard"
+              section === "assignments"
+                ? "Penugasan asesmen"
+                : section === "tasks"
+                  ? "Tugas asesmen saya"
+                  : section === "assessments"
+                    ? "Assessment Builder"
+                    : section === "psb"
+                      ? "Pendaftaran siswa baru"
+                      : resources[section]?.title ||
+                        menus[section] ||
+                        "Dashboard"
             }}
           </h2>
           <button
@@ -154,6 +166,16 @@ async function logout() {
           <PsbPanel v-else-if="section === 'psb' && hasPsb(account)" />
           <AssessmentBuilder
             v-else-if="section === 'assessments' && canBuild(account)"
+          />
+          <AssignmentPanel
+            v-else-if="section === 'assignments' && canAssign(account)"
+            key="assignments"
+            :mine="false"
+          />
+          <AssignmentPanel
+            v-else-if="section === 'tasks' && hasTasks(account)"
+            key="tasks"
+            :mine="true"
           />
           <MasterData
             v-else-if="

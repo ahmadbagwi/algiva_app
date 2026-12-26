@@ -12,13 +12,17 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const section = String(to.params.section || "");
   if (
     section &&
-    !(section === "assessments"
-      ? canBuild(account.value)
-      : section === "psb"
-        ? hasPsb(account.value)
-        : Object.hasOwn(resources, section)
-          ? canManage(account.value, section)
-          : canAdminister(account.value))
+    !(section === "assignments"
+      ? canAssign(account.value)
+      : section === "tasks"
+        ? hasTasks(account.value)
+        : section === "assessments"
+          ? canBuild(account.value)
+          : section === "psb"
+            ? hasPsb(account.value)
+            : Object.hasOwn(resources, section)
+              ? canManage(account.value, section)
+              : canAdminister(account.value))
   )
     return navigateTo("/dashboard");
 });

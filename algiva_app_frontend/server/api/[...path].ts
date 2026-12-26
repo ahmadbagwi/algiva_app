@@ -17,7 +17,21 @@ export default defineEventHandler(async (event) => {
       uuid +
       "(/(save|copy|publish|archive|toggle|discard))?)?$",
   );
-  if (!route.test(path) && !psb.test(path) && !assessments.test(path))
+  const assignment = new RegExp(
+    "^assignments(/(" +
+      uuid +
+      "|mine(/" +
+      uuid +
+      ")?|periods(/" +
+      uuid +
+      "(/candidates)?)?))?$",
+  );
+  if (
+    !assignment.test(path) &&
+    !route.test(path) &&
+    !psb.test(path) &&
+    !assessments.test(path)
+  )
     throw createError({ statusCode: 404 });
   if (
     getHeader(event, "x-algiva") !== "dashboard" ||

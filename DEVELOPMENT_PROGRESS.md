@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01–03 lulus pengujian menurut pemilik. Task 04 telah berjalan di WSL menurut pemilik. Impor referensi menunggu verifikasi lokal.** Lihat [panduan builder](ASSESSMENT_BUILDER.md).
+**Task 01–04 lulus WSL dan staging menurut pemilik. Task 05 siap untuk uji WSL.** Lihat [panduan penugasan](ASSESSMENT_ASSIGNMENT.md).
 
 ## Baseline historis Task 00
 
@@ -27,8 +27,8 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 | 01 Autentikasi dan RBAC | Lulus uji WSL oleh pemilik | Detail Q1 tetap dapat ditinjau |
 | 02 Master data | Lulus WSL dan terintegrasi ke dev | Q2 untuk kecocokan data |
 | 03 PSB | Lulus staging menurut pemilik | Webhook sandbox berhasil dengan mode dedicated |
-| 04 Assessment Builder | Implementasi dan regresi selesai | Verifikasi impor, kelanjutan foto ABS dan skala final |
-| 05 Penugasan | Belum dimulai | Q4 |
+| 04 Assessment Builder | Lulus WSL dan staging | Kelanjutan foto ABS dan skala final |
+| 05 Penugasan | Implementasi dan regresi selesai | Uji WSL pemilik dan verifikasi cakupan izin |
 | 06 Penilaian siswa | Belum dimulai | Q4 |
 | 07 ABS | Belum dimulai | Q4–Q5 |
 | 08 Riwayat dan rekapitulasi | Belum dimulai | Q6 |
@@ -122,3 +122,11 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - AssessmentReferenceSeeder mengisi draf awal dengan 96 pilihan TK, 90 bintang SD, 6 narasi wajib SD dan 19 angka ABS. Sumber tiga DOCX dan satu foto pemilik. [Panduan impor](ASSESSMENT_BUILDER.md).
 - Foto berakhir pada indikator ketiga Visionary. Konfirmasi kelanjutan, skala ABS dan kewajiban butir selain narasi SD sebelum publikasi.
 - SQLite dan PostgreSQL 17 masing-masing lulus 41 tes dengan 556 asersi. Pada PostgreSQL uji, urutan 211 butir cocok dengan berkas referensi. Pengulangan dan perlindungan perubahan lokal teruji. Tanpa migrasi baru.
+
+### Task 05 — Penugasan asesmen
+
+- Branch feature/05-assessment-assignment dari dev 40ebe39. Tiga tabel baru dengan UUID v7. Periode pelaksanaan, pilihan individual dan massal, penilaian siswa dan komponen ABS sebagai tugas, filter, riwayat dan daftar pribadi. [Panduan WSL dan relasi](ASSESSMENT_ASSIGNMENT.md).
+- Izin assessment.assign untuk Superadmin/Operator dan assessment.tasks untuk Guru, SDM dan Manager. Tidak ada pemberian role ke akun atau pembuatan akun otomatis.
+- SQLite memori dan PostgreSQL 17 terpisah masing-masing lulus 50 tes dengan 644 asersi. Data simulasi browser sempat mengganggu hitungan pada regresi pertama. Pengulangan memakai database uji terpisah. Build Nuxt berhasil.
+- Chromium memverifikasi periode, tugas kelas massal, pasangan Self/Manager, detail riwayat dan isolasi dua akun. Selisih tujuh jam pada PostgreSQL Asia/Jakarta diperbaiki dengan penyimpanan UTC. Batas 17.00 WIB terbaca kembali 17.00 WIB.
+- Belum ada pengisian, finalisasi, kalkulasi maupun laporan. Task 06 menunggu persetujuan.

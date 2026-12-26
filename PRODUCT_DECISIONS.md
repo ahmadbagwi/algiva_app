@@ -42,6 +42,16 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | PD-064 | Periode terpisah dari versi. Satu siklus tahunan ABS menggunakan versi dan skala yang konsisten. Skala contoh tidak menetapkan batas final. |
 | PD-065 | Pratinjau tidak menyimpan jawaban. Pertahankan tabel dan formulir sederhana selama pengembangan. Penyempurnaan visual dilakukan pada tahap akhir. |
 
+## Keputusan Task 05
+
+| ID | Keputusan |
+|---|---|
+| PD-066 | Jadwal asesmen terhubung ke tahun ajaran dan semester master. Waktu pelaksanaan boleh berbeda dari batas akademik. |
+| PD-067 | Penugasan siswa mengacu pada kelas, penempatan, guru penilai dan versi terbit sesuai tingkat. Satu siswa tidak mendapat tugas ganda untuk template dan semester yang sama. |
+| PD-068 | Self dan Manager adalah tugas terpisah per semester dengan versi ABS yang konsisten dalam tahun ajaran. Penugasan tidak membuat akun. Self membutuhkan akun peserta terhubung. |
+| PD-069 | Penilai melihat tugas eksplisit miliknya. Perubahan master tidak memindahkan tugas historis. Ganti penilai atau batalkan hanya sebelum digunakan, dengan riwayat perubahan. |
+| PD-070 | Tugas tidak selesai hanya karena tenggat berlalu. In Progress dan Completed menunggu integrasi submission Task 06–07. |
+
 ## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
 
 | ID | Tahap | Pertanyaan terbuka |
