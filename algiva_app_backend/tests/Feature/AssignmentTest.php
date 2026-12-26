@@ -291,9 +291,12 @@ class AssignmentTest extends TestCase
         $this->getJson($self)->assertJsonPath("answers.$a", 0)->assertJsonPath('revision', 1);
         $this->putJson($self, ['revision' => 1, 'action' => 'final', 'answers' => []])->assertUnprocessable();
         $this->asUser($admin);
+        $partial = $this->getJson('/api/v1/history/staff/'.basename($manager))->assertOk()->assertJsonPath('columns.1_self.status', 'in_progress');
+        $this->assertNull(collect($partial->json('rows'))->firstWhere('id', $a)['values']['1_self']);
         $this->getJson($self.'/result')->assertNotFound();
         $this->getJson($monitor)->assertOk()->assertJsonFragment(['status' => 'in_progress'])->assertJsonMissing(['complete' => true]);
         $this->asUser($this->boss);
+        $this->getJson('/api/v1/history/staff/'.basename($manager))->assertOk()->assertJsonMissingPath('columns.1_self');
         $this->getJson($manager)->assertOk()->assertJsonPath('self_answers', null);
         $this->putJson($manager, $draft + ['answers' => [$a => 2]])->assertOk();
         $this->asUser($this->guru);
@@ -315,6 +318,19 @@ class AssignmentTest extends TestCase
         $this->getJson($manager.'/result')->assertOk()->assertJsonPath("answers.$a", 4.5)->assertJsonPath('editable', false);
         $this->assertDatabaseCount('assessment_submissions', 4);
         $this->assertDatabaseCount('assessment_answers', 8);
+        $history = '/api/v1/history/staff';
+        $detail = $history.'/'.basename($manager);
+        $this->getJson($history)->assertOk()->assertJsonPath('summary.finals', 4);
+        $annual = $this->getJson($detail)->assertOk()->assertJsonCount(4, 'columns')->assertJsonCount(19, 'rows');
+        $this->assertEquals(0, collect($annual->json('rows'))->firstWhere('id', $a)['values']['1_self']['value']);
+        $this->asUser($this->guru);
+        $this->getJson($detail)->assertNotFound();
+        $this->getJson($history.'/'.basename($self))->assertJsonCount(2, 'columns')->assertJsonMissingPath('columns.1_manager');
+        $this->asUser($this->boss);
+        $this->getJson($detail)->assertJsonCount(4, 'columns');
+        $this->getJson($history.'?kind=self')->assertJsonPath('summary.total', 0);
+        $this->asUser(User::factory()->create()->assignRole('Manager'));
+        $this->getJson($detail)->assertNotFound();
     }
 
     public function test_staff_ownership_window_and_cross_target_isolation(): void

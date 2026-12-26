@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccessController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\AssessmentHistoryController;
 use App\Http\Controllers\AssessmentPeriodController;
 use App\Http\Controllers\AssessmentResponseController;
 use App\Http\Controllers\AssignmentController;
@@ -93,4 +94,10 @@ Route::prefix('v1/staff-assessments')->middleware(['auth:sanctum', ActiveSession
         Route::get('monitor', 'monitor')->name('monitor');
         Route::get('{id}/result', 'result')->whereUuid('id')->name('result');
     });
+});
+
+Route::prefix('v1/history/{target}')->whereIn('target', ['student', 'staff'])->middleware(['auth:sanctum', ActiveSession::class])->controller(AssessmentHistoryController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::get('options', 'options');
+    Route::get('{id}/{other?}', 'detail')->whereUuid('id')->whereUuid('other');
 });

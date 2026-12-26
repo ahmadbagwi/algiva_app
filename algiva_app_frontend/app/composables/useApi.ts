@@ -110,3 +110,17 @@ export function useApi() {
     }
   };
 }
+
+export function canHistory(user: Account | null, target?: string) {
+  if (!user) return false;
+  if (canAssign(user) && user.permissions.includes("assessment.results"))
+    return true;
+  return (
+    hasTasks(user) &&
+    user.roles.some(
+      (role) =>
+        role === "Guru" ||
+        (target !== "student" && ["SDM", "Manager"].includes(role)),
+    )
+  );
+}

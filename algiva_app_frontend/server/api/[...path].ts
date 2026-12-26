@@ -26,6 +26,9 @@ export default defineEventHandler(async (event) => {
       uuid +
       "(/candidates)?)?))?$",
   );
+  const history = new RegExp(
+    "^history/(student|staff)(/(options|" + uuid + "(/" + uuid + ")?))?$",
+  );
   const staff = new RegExp(
     "^staff-assessments/(monitor|" + uuid + "(/result)?)$",
   );
@@ -33,6 +36,7 @@ export default defineEventHandler(async (event) => {
     "^student-assessments/(filters|" + uuid + "(/result)?)$",
   );
   if (
+    !history.test(path) &&
     !staff.test(path) &&
     !student.test(path) &&
     !assignment.test(path) &&

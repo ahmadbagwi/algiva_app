@@ -5,6 +5,7 @@ const route = useRoute(),
   account = useAccount();
 const menus: Record<string, string> = {
   users: "Manajemen User",
+  history: "Riwayat dan rekap asesmen",
   roles: "Manajemen Role",
   permissions: "Manajemen Akses",
 };
@@ -73,6 +74,9 @@ async function logout() {
           >
           <NuxtLink v-if="canAssign(account)" to="/dashboard/assignments"
             >Penugasan asesmen</NuxtLink
+          >
+          <NuxtLink v-if="canHistory(account)" to="/dashboard/history"
+            >Riwayat asesmen</NuxtLink
           >
           <NuxtLink v-if="hasTasks(account)" to="/dashboard/tasks"
             >Tugas asesmen saya</NuxtLink
@@ -163,6 +167,9 @@ async function logout() {
             <h1>Selamat datang, {{ account.name }}</h1>
             <p>Sistem Manajemen Sekolah Al Giva</p>
           </section>
+          <AssessmentHistory
+            v-else-if="section === 'history' && canHistory(account)"
+          />
           <PsbPanel v-else-if="section === 'psb' && hasPsb(account)" />
           <AssessmentBuilder
             v-else-if="section === 'assessments' && canBuild(account)"

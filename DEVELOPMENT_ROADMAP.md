@@ -89,12 +89,15 @@ Implementasi mengikuti [Task 05 Student Assessment](STUDENT_ASSESSMENT.md) setel
 
 **Dependensi** — 06–07 dan Q6 untuk akses hasil.
 
-- [ ] Sajikan histori per peserta, periode, penilai dan versi, termasuk rekap kelas, divisi dan status kelengkapan.
-- [ ] Pisahkan izin mengisi dan melihat. Terapkan Private dan Public internal siswa pada daftar, detail dan unduhan.
+- [x] Sajikan riwayat per peserta, periode, penilai dan versi, rekap pelaksanaan dan empat komponen ABS.
+- [x] Bandingkan hasil siswa hanya pada indikator yang sebanding.
+- [ ] Rekap divisi menunggu definisi unit dan cakupan izin.
+- [x] Batasi riwayat internal berdasarkan izin dan penugasan.
+- [ ] Publikasi dan unduhan untuk wali menunggu kebijakan terpisah.
 
 **Kriteria penerimaan** — Riwayat tetap dapat dibaca setelah pergantian versi atau kelulusan kelas 6 sesuai izin. Rekap tidak mencampur periode atau membuka data unit lain.
 
-**Uji** — Bandingkan hasil lama sebelum dan sesudah perubahan template. Uji wali terkait saat Private lalu Public internal. Tolak pengunjung dan wali lain pada kedua status. Cocokkan jumlah komponen ABS dengan sumber.
+**Uji** — Bandingkan hasil lama sebelum dan sesudah perubahan template. Tolak pengunjung serta wali terkait maupun tidak terkait selama publikasi belum tersedia. Cocokkan jumlah komponen ABS dengan sumber.
 
 ## 09 · Kalkulasi dan pelaporan — M06
 

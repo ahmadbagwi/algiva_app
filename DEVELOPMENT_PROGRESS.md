@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01–06 selesai dan lulus uji lokal menurut pemilik. Task 05 Penugasan dan Task 06 Penilaian Siswa adalah dua milestone terpisah. [Task 07 ABS](STAFF_ASSESSMENT.md) siap diuji di WSL.**
+**Task 01–07 telah diuji lokal oleh pemilik. [Task 08 Riwayat dan rekap](ASSESSMENT_HISTORY.md) siap untuk uji WSL.**
 
 ## Baseline historis Task 00
 
@@ -28,10 +28,10 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 | 02 Master data | Lulus WSL dan terintegrasi ke dev | Q2 untuk kecocokan data |
 | 03 PSB | Lulus staging menurut pemilik | Webhook sandbox berhasil dengan mode dedicated |
 | 04 Assessment Builder | Lulus WSL dan staging | Kelanjutan foto ABS dan skala final |
-| 05 Penugasan | Implementasi dan regresi selesai | Uji WSL pemilik dan verifikasi cakupan izin |
-| 06 Penilaian siswa | Belum dimulai | Q4 |
-| 07 ABS | Belum dimulai | Q4–Q5 |
-| 08 Riwayat dan rekapitulasi | Belum dimulai | Q6 |
+| 05 Penugasan | Lulus WSL | Selesai |
+| 06 Penilaian siswa | Lulus WSL | Selesai |
+| 07 ABS | Lulus WSL | Digabung ke dev |
+| 08 Riwayat dan rekapitulasi | Implementasi internal selesai | Uji WSL pemilik |
 | 09 Kalkulasi dan pelaporan | Belum dimulai | Q5–Q6 dan contoh manual |
 
 ## Verifikasi Task 00
@@ -143,4 +143,11 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - Branch feature/07-staff-assessment dari dev bf1d09a. [Panduan pengujian WSL dan struktur data](STAFF_ASSESSMENT.md).
 - Penugasan dan formulir bersama mendukung Self dan Manager. Nilai Self final tersedia bagi manager yang ditugaskan pada semester dan versi yang sama. Monitoring tahunan menampilkan empat status dan detail final. Tidak ada perubahan skema atau kalkulasi agregat.
 - SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 57 tes dengan 823 asersi, termasuk siklus empat komponen, skala desimal dan isolasi akses. Build Nuxt lulus. Chromium dengan data sintetis memverifikasi penugasan sepasang tugas, 19 indikator, draf, pembukaan ulang, finalisasi kedua penilai, referensi Self dan monitoring parsial dengan detail final.
-- Menunggu uji WSL pemilik. Periksa skala, kelengkapan Visionary dan indikator wajib sebelum penggunaan. Task 08 belum dimulai.
+- Lulus uji WSL pemilik dan digabung ke dev. Periksa skala, kelengkapan Visionary dan indikator wajib sebelum penggunaan.
+
+### Task 08 — Riwayat dan rekapitulasi asesmen
+
+- Branch feature/08-assessment-history dari dev d56c81c. [Panduan WSL, cakupan akses dan definisi progres](ASSESSMENT_HISTORY.md).
+- Dashboard siswa dan SDM, ringkasan per periode dan versi, pencarian serta pagination server, riwayat per peserta, perbandingan dua periode siswa dan tabel tahunan ABS. Akses wali tetap tertutup. Tanpa migrasi atau penyalinan data.
+- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 58 tes dan 886 asersi. Build Nuxt lulus. Chromium dengan data sintetis memverifikasi perbandingan dua periode SD, narasi, pencarian dan rekap ABS parsial untuk Superadmin, SDM dan Manager.
+- Menunggu pengujian WSL pemilik. Belum ada pemetaan kesetaraan lintas versi atau publikasi keluarga. Task 09 belum dimulai.
