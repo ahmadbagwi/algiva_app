@@ -303,6 +303,8 @@ fieldset {
   margin: 18px 0 0;
   border: 1px solid #dde5e4;
   border-radius: 9px;
+}
+dialog fieldset {
   max-height: 220px;
   overflow: auto;
 }
