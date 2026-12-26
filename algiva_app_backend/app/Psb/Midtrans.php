@@ -6,6 +6,7 @@ use GuzzleHttp\Exception\ConnectException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class Midtrans
 {
@@ -33,9 +34,24 @@ class Midtrans
             'order_id' => 'required|uuid:7', 'status_code' => 'required|string|size:3', 'gross_amount' => 'required|string|max:30',
             'transaction_status' => 'required|string|max:40', 'signature_key' => 'required|string|size:128',
         ])->validate();
-        // Classic Snap notification signature uses Server Key, not the SNAP BI secret.
-        $expected = hash('sha512', $data['order_id'].$data['status_code'].$data['gross_amount'].$this->key());
-        abort_unless(hash_equals($expected, $data['signature_key']), 403);
+        $mode = config('services.midtrans.signing_mode', 'server');
+        $key = match ($mode) {
+            'server' => $this->key(),
+            'dedicated' => trim((string) config('services.midtrans.signature_secret')),
+            default => '',
+        };
+        if ($key === '') {
+            Log::error('psb.webhook.signing_config_invalid');
+            abort(503);
+        }
+        $expected = hash('sha512', $data['order_id'].$data['status_code'].$data['gross_amount'].$key);
+        if (! hash_equals($expected, $data['signature_key'])) {
+            Log::warning('psb.webhook.signature_mismatch', [
+                'order_id' => $data['order_id'],
+                'mode' => $mode,
+            ]);
+            abort(403);
+        }
 
         return $data['order_id'];
     }
@@ -86,7 +102,13 @@ class Midtrans
         if ($minutes < 1) {
             throw new GatewayFailure('EXPIRY', 'Durasi transaksi Snap tidak valid.', 503);
         }
+        $buyer = $invoice->purchase->user;
         $payload = [
+            'customer_details' => array_filter([
+                'first_name' => mb_substr(trim($buyer->name), 0, 50),
+                'email' => $buyer->email,
+                'phone' => $buyer->phone,
+            ], static fn ($value) => filled($value)),
             'transaction_details' => ['order_id' => $attempt->id, 'gross_amount' => $invoice->total],
             'item_details' => $invoice->purchase->items->map(fn ($item) => [
                 'id' => $item->id, 'name' => mb_strcut(str_replace(' · ', ' - ', $item->name), 0, 50, 'UTF-8'),

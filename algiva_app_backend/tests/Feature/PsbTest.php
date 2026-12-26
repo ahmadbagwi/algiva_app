@@ -112,6 +112,28 @@ class PsbTest extends TestCase
         $this->postJson(self::BASE.'webhook', $this->payload(Attempt::orderByDesc('id')->first()))->assertOk()->assertExactJson(['status' => 'ok']);
     }
 
+    public function test_snap_uses_buyer_contact_only(): void
+    {
+        $this->register();
+        Http::assertSent(fn ($request) => $request['customer_details'] === [
+            'first_name' => 'Wali', 'email' => 'demo@example.test', 'phone' => '08123456789',
+        ]);
+    }
+
+    public function test_explicit_signing_key_never_falls_back_to_server_key(): void
+    {
+        $this->register();
+        $data = $this->payload(Attempt::sole());
+        config(['services.midtrans.signing_mode' => 'dedicated', 'services.midtrans.signature_secret' => '']);
+        $this->postJson(self::BASE.'webhook', $data)->assertStatus(503);
+        config(['services.midtrans.signature_secret' => 'test-notification']);
+        $this->postJson(self::BASE.'webhook', $data)->assertForbidden();
+        $this->assertDatabaseCount('psb_entries', 0);
+        $data['signature_key'] = hash('sha512', $data['order_id'].'20040000.00test-notification');
+        $this->postJson(self::BASE.'webhook', $data)->assertOk();
+        $this->assertDatabaseCount('psb_entries', 3);
+    }
+
     public function test_mixed_cart_snapshot_duplicate_webhook_and_additional_order(): void
     {
         $user = $this->register();

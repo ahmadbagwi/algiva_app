@@ -104,3 +104,7 @@ Branch `feature/03-psb` dibuat dari `dev` pada `05ab3c7`. Mencakup dua spesifika
 ### Task 03 — UAT staging dan respons webhook
 
 Pengguna mengonfirmasi bootstrap Superadmin, registrasi, pembelian, simulasi pembayaran, pengisian dan kelulusan. Transkrip Midtrans menampilkan kegagalan pengiriman, penyebab belum terkonfirmasi. Webhook valid kini membalas HTTP 200 JSON setelah pemrosesan dan mencatat Order ID. Pint dan 30 tes SQLite lulus (458 asersi), termasuk pending 201, settlement berulang dan penolakan signature salah. Pengiriman ulang di sandbox perlu diverifikasi.
+
+### Task 03 — Kontak Snap dan diagnosis 403
+
+POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumnya hanya berlaku setelah validasi berhasil. Payload baru memuat kontak pembeli, log membedakan kegagalan signature dan konfigurasi, mode server tetap default. Mode kunci terpisah bersifat opsional dan belum terkonfirmasi untuk merchant ini. Pint dan 32 tes SQLite (484 asersi) lulus. Perlu pengujian transaksi baru dan pencocokan log staging.
