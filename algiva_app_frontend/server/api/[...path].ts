@@ -26,7 +26,11 @@ export default defineEventHandler(async (event) => {
       uuid +
       "(/candidates)?)?))?$",
   );
+  const student = new RegExp(
+    "^student-assessments/(filters|" + uuid + "(/result)?)$",
+  );
   if (
+    !student.test(path) &&
     !assignment.test(path) &&
     !route.test(path) &&
     !psb.test(path) &&

@@ -7,6 +7,7 @@ use App\Http\Controllers\AssessmentPeriodController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\StudentAssessmentController;
 use App\Http\Middleware\ActiveSession;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -72,4 +73,13 @@ Route::prefix('v1/assignments')->middleware(['auth:sanctum', ActiveSession::clas
             Route::put('{assignment}', 'change')->whereUuid('assignment');
         });
     });
+});
+
+Route::prefix('v1/student-assessments')->middleware(['auth:sanctum', ActiveSession::class])->controller(StudentAssessmentController::class)->group(function () {
+    Route::middleware([RoleMiddleware::class.':Guru', 'can:assessment.tasks'])->group(function () {
+        Route::get('filters', 'filters');
+        Route::get('{id}', 'show')->whereUuid('id');
+        Route::put('{id}', 'save')->whereUuid('id');
+    });
+    Route::get('{id}/result', 'result')->whereUuid('id')->middleware([RoleMiddleware::class.':Superadmin|Operator', 'can:assessment.assign', 'can:assessment.results']);
 });

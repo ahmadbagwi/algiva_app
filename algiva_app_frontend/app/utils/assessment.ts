@@ -60,3 +60,19 @@ export type Registry = {
 };
 export const ordered = <T extends { position: number }>(values: T[]) =>
   [...values].sort((a, b) => a.position - b.position);
+
+export function assessmentGroups(version: Instrument) {
+  const output: { group: Group; depth: number }[] = [];
+  const seen = new Set<Group>();
+  function visit(parent: string | null, depth: number) {
+    for (const group of ordered(version.sections)) {
+      if (!group.active || (group.parent || null) !== parent || seen.has(group))
+        continue;
+      seen.add(group);
+      output.push({ group, depth });
+      if (group.key) visit(group.key, depth + 1);
+    }
+  }
+  visit(null, 0);
+  return output;
+}

@@ -2,6 +2,7 @@
 
 namespace App\Assignments;
 
+use App\Assessment\Submission;
 use App\Assessment\Template;
 use App\Assessment\Version;
 use App\Models\AcademicYear;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Assignment extends Model
 {
@@ -105,5 +107,19 @@ class Assignment extends Model
     public function record(): array
     {
         return $this->only(['rater_id', 'rater_user_id', 'assessor', 'status', 'starts_at', 'ends_at']);
+    }
+
+    public function submission(): HasOne
+    {
+        return $this->hasOne(Submission::class);
+    }
+
+    public function studentWindowOpen(): bool
+    {
+        $now = now();
+
+        return $this->kind === 'teacher' && in_array($this->status, ['assigned', 'in_progress'], true)
+        && $this->period->active && $now->betweenIncluded($this->starts_at, $this->ends_at)
+        && $now->betweenIncluded($this->period->starts_at, $this->period->ends_at);
     }
 }

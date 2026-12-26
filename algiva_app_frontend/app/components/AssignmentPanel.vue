@@ -11,6 +11,34 @@ const { mine } = defineProps<{ mine: boolean }>();
 const api = useApi(),
   base = "assignments",
   listing = mine ? base + "/mine" : base;
+const user = useAccount();
+const studentId = ref("");
+const isGuru = computed(() => mine && user.value?.roles.includes("Guru"));
+const ownFilters = ref<{
+  rooms: { id: string; name: string }[];
+  periods: { id: string; name: string }[];
+}>({ rooms: [], periods: [] });
+function studentAction(t: TaskRow) {
+  if (t.kind !== "teacher" || t.status === "cancelled") return "";
+  if (!mine)
+    return t.status === "completed" &&
+      user.value?.permissions.includes("assessment.results")
+      ? "Lihat Hasil"
+      : "";
+  if (!isGuru.value) return "";
+  if (t.status === "completed") return "Lihat Hasil";
+  if (
+    t.status === "scheduled" ||
+    !t.period.active ||
+    Date.now() > Date.parse(t.ends_at)
+  )
+    return t.status === "in_progress" ? "Lihat Draf" : "";
+  return t.status === "in_progress" ? "Lanjutkan Penilaian" : "Mulai Penilaian";
+}
+function closeStudent() {
+  studentId.value = "";
+  run(() => list(page.value.current_page));
+}
 const tab = ref("list"),
   busy = ref(false),
   error = ref(""),
@@ -85,6 +113,8 @@ const raters = computed(
 );
 const change = ref({ reason: "", rater_id: "", starts_at: "", ends_at: "" });
 const historyLabels: Record<string, string> = {
+  started: "Mulai mengisi",
+  finalized: "Finalisasi",
   created: "Dibuat",
   schedule: "Jadwal tugas",
   period_schedule: "Jadwal periode",
@@ -114,6 +144,10 @@ async function list(n = 1) {
 onMounted(() =>
   run(async () => {
     await directory();
+    if (isGuru.value)
+      ownFilters.value = await api<typeof ownFilters.value>(
+        "student-assessments/filters",
+      );
     await list();
   }),
 );
@@ -274,7 +308,13 @@ function update(action: string) {
 }
 </script>
 <template>
-  <section class="card assignments">
+  <StudentAssessment
+    v-if="studentId"
+    :id="studentId"
+    :mine="mine"
+    @close="closeStudent"
+  />
+  <section v-else class="card assignments">
     <p role="alert" v-if="error">{{ error }}</p>
     <p role="status" v-if="notice">{{ notice }}</p>
     <p v-if="busy">Memproses…</p>
@@ -530,6 +570,28 @@ function update(action: string) {
       </template>
       <template v-if="tab === 'list'">
         <form class="line" @submit.prevent="run(() => list())">
+          <template v-if="isGuru">
+            <label
+              >Kelas<select v-model="filters.classroom_id">
+                <option value="">Semua</option>
+                <option v-for="r in ownFilters.rooms" :key="r.id" :value="r.id">
+                  {{ r.name }}
+                </option>
+              </select></label
+            >
+            <label
+              >Periode<select v-model="filters.period_id">
+                <option value="">Semua</option>
+                <option
+                  v-for="p in ownFilters.periods"
+                  :key="p.id"
+                  :value="p.id"
+                >
+                  {{ p.name }}
+                </option>
+              </select></label
+            >
+          </template>
           <template v-if="!mine">
             <label
               >Tahun ajaran<select
@@ -662,12 +724,22 @@ function update(action: string) {
               <td>{{ t.assessor }} · {{ taskKinds[t.kind] }}</td>
               <td>{{ t.snapshot.template }} v{{ t.snapshot.version }}</td>
               <td>
-                {{ t.period.name }} · {{ t.snapshot.semester }}
+                {{ t.period.name }} · {{ t.snapshot.year }} ·
+                {{ t.snapshot.semester }}
                 {{ t.period.active ? "" : "(nonaktif)" }}
               </td>
               <td>{{ displayWib(t.ends_at) }}</td>
               <td>{{ taskStates[t.status] }}</td>
-              <td><button @click="run(() => open(t.id))">Detail</button></td>
+              <td>
+                <button @click="run(() => open(t.id))">Detail</button
+                ><button
+                  v-if="studentAction(t)"
+                  class="primary"
+                  @click="studentId = t.id"
+                >
+                  {{ studentAction(t) }}
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -689,6 +761,13 @@ function update(action: string) {
         </div>
       </template>
       <template v-if="tab === 'detail' && detail">
+        <button
+          v-if="studentAction(detail)"
+          class="primary"
+          @click="studentId = detail.id"
+        >
+          {{ studentAction(detail) }}
+        </button>
         <h3>{{ detail.participant }} · {{ taskStates[detail.status] }}</h3>
         <p>
           {{ detail.snapshot.grade }} {{ detail.snapshot.classroom || "SDM" }} ·

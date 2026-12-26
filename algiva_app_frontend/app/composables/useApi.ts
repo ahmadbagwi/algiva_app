@@ -56,6 +56,21 @@ export function useApi() {
       if (path.startsWith("psb/payment/") && e.data?.payment_error) {
         throw new Error(e.data.message + " (" + e.data.payment_error + ")");
       }
+      if (path.startsWith("student-assessments/")) {
+        if (e.status === 409)
+          throw new Error(e.data?.message || "Draf berubah. Muat ulang tugas.");
+        if (e.status === 403)
+          throw new Error(
+            "Akses atau jadwal penilaian tidak mengizinkan tindakan ini.",
+          );
+        if (e.status === 422)
+          throw new Error(
+            String(
+              Object.values(e.data?.errors || {}).flat()[0] ||
+                "Periksa kembali isian.",
+            ),
+          );
+      }
       const field = Object.keys(e.data?.errors || {})[0];
       if (
         field &&

@@ -64,10 +64,11 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 
 ## 06 · Penilaian siswa — M02 dan M06
 
+Implementasi mengikuti [Task 05 Student Assessment](STUDENT_ASSESSMENT.md) setelah penugasan tahap 05. Hasil final hanya dapat dibaca.
 **Dependensi** — 04–05 dan Q4.
 
-- [ ] Terapkan kategori TK, bintang SD dan narasi sesuai PD-049 pada formulir semester.
-- [ ] Simpan dan lanjutkan draft. Validasi butir wajib saat finalisasi di backend.
+- [x] Terapkan kategori TK, bintang SD dan narasi sesuai PD-049 pada formulir semester.
+- [x] Simpan dan lanjutkan draft. Validasi butir wajib saat finalisasi di backend.
 
 **Kriteria penerimaan** — Draft parsial dapat dibuka kembali. Final SD memerlukan teks Sosial Emosional. Hasil menyimpan konteks penilai dan versi tanpa rata-rata atau ranking.
 

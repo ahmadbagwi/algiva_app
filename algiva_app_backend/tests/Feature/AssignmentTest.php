@@ -146,6 +146,7 @@ class AssignmentTest extends TestCase
         $this->getJson(self::API.'/mine')->assertJsonPath('total', 2);
         $this->putJson(self::API.'/'.$id, ['action' => 'cancel'])->assertForbidden();
         $this->asUser($this->admin);
+        $this->boss->assignRole('Guru');
         $this->manager->update(['is_teacher' => true]);
         Teaching::create(['teacher_id' => $this->manager->id, 'classroom_id' => $this->room->id]);
         $this->putJson(self::API.'/'.$id, ['action' => 'reassign', 'rater_id' => $this->manager->id])->assertOk();

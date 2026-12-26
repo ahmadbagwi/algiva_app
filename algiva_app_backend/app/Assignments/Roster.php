@@ -44,9 +44,9 @@ class Roster
         return $account && $account->active && $account->can('assessment.tasks');
     }
 
-    public function option(Employee $employee): array
+    public function option(Employee $employee, bool $teacher = false): array
     {
-        return ['id' => $employee->id, 'name' => $employee->person->name, 'code' => $employee->code, 'ready' => $this->eligible($employee)];
+        return ['id' => $employee->id, 'name' => $employee->person->name, 'code' => $employee->code, 'ready' => $this->eligible($employee) && (! $teacher || $employee->person->user->hasRole('Guru'))];
     }
 
     public function candidates(Period $period, ?string $classroom): array
@@ -54,7 +54,7 @@ class Roster
         if ($period->version->target === 'student') {
             $room = Classroom::findOrFail($classroom);
             $participants = $this->students($period, $room)->with('student.person')->get()->unique('student_id')->map(fn ($p) => ['id' => $p->student_id, 'name' => $p->student->person->name, 'code' => $p->student->code])->values();
-            $teachers = $room->teachings()->with('teacher.person.user.roles.permissions')->get()->filter(fn ($t) => $t->teacher->is_teacher)->map(fn ($t) => $this->option($t->teacher))->values();
+            $teachers = $room->teachings()->with('teacher.person.user.roles.permissions')->get()->filter(fn ($t) => $t->teacher->is_teacher)->map(fn ($t) => $this->option($t->teacher, true))->values();
 
             return compact('participants', 'teachers');
         }
@@ -83,6 +83,8 @@ class Roster
         $rater = Employee::lockForUpdate()->findOrFail($id);
         $this->ensure($kind !== 'teacher' || $rater->is_teacher, 'Penilai harus guru.');
         $this->ensure($this->eligible($rater), 'Penilai memerlukan akun aktif terhubung dengan izin assessment.tasks.');
+
+        $this->ensure($kind !== 'teacher' || $rater->person->user->hasRole('Guru'), 'Akun guru perlu role Guru.');
 
         return ['rater_id' => $id, 'rater_user_id' => $rater->person->user_id, 'assessor' => $rater->person->name];
     }
