@@ -1,0 +1,48 @@
+[
+  {
+    "key": "a",
+    "name": "PERKEMBANGAN LITERASI",
+    "items": [
+      "Belajar mengekspresikan diri melalui kata-kata",
+      "Mengidentifikasi huruf vokal",
+      "Mengidentifikasi huruf konsonan",
+      "Bisa mengeja nama depan mereka",
+      "Mengucapkan kata-kata dengan benar",
+      "Mengikuti serangkaian instruksi 2 tahap dengan tepat",
+      "Membaca kata-kata sederhana"
+    ]
+  },
+  {
+    "key": "b",
+    "name": "PERKEMBANGAN NUMERASI",
+    "items": [
+      "Mampu berhitung 1-50",
+      "Mampu menghitung 1- 20 benda pada satu waktu",
+      "Menyelesaikan operasi hitung penjumlahan (konsep penjumlahan)",
+      "Mampu menyebutkan konsep waktu (hari ini, besok dan kemarin)"
+    ]
+  },
+  {
+    "key": "c",
+    "name": "PERKEMBANGAN MOTORIK",
+    "items": [
+      "Mampu memegang pinsil dengan benar.",
+      "Bisa menulis nama sendiri",
+      "Mampu menyalin huruf dengan benar",
+      "Mampu menulis angka 1-10 dengan tepat",
+      "Menggambar seseorang dengan setidaknya 8 bagian",
+      "Menggunting bentuk bangun datar",
+      "Aktif berlari, memanjat, melompat",
+      "Melompati rintangan dengan tinggi ± 20 cm dengan mudah",
+      "Bisa menangkap dan melempar bola",
+      "Mampu angkat 1 kaki dalam hitungan 10 detik"
+    ]
+  },
+  {
+    "key": "d",
+    "name": "PERKEMBANGAN SOSIAL EMOSIONAL",
+    "items": [
+      "PERKEMBANGAN SOSIAL EMOSIONAL"
+    ]
+  }
+]

@@ -2,17 +2,26 @@
 
 Buka **Dashboard → Assessment Builder** di `/dashboard/assessments`. Dibutuhkan akun aktif, role Superadmin dan izin `assessment.manage`. Migrasi kedua mendaftarkan izin itu untuk Superadmin. Route Laravel memeriksa ketiganya meskipun permintaan dikirim langsung ke API. Pemberian izin tunggal kepada Guru tidak cukup.
 
-## Sumber dan batas data awal
+## Mengisi draf dari dokumen sekolah
 
-Lampiran Task 04 dan [konteks proyek](PROJECT_CONTEXT.md) memberi struktur berikut. Dokumen instrumen lengkap tidak ditemukan di repo atau lampiran Task 04.
+Pada branch feature/04-assessment-builder, jalankan dari root repo setelah backend lokal siap dan migrasi Task 04 selesai.
 
-| Draf | Sudah tersedia | Perlu sumber sekolah |
+```bash
+git pull --ff-only origin feature/04-assessment-builder
+docker compose exec backend php artisan db:seed --class=AssessmentReferenceSeeder
+```
+
+Jalankan perintah ini secara eksplisit, termasuk untuk instalasi baru. Seeder dasar menyiapkan kerangka yang belum ada. Seeder referensi memeriksa isi kerangka dan hanya mengisi draf aktif versi 1 revisi 1 yang masih asli. Draf yang telah disimpan, versi terbit, arsip, template nonaktif atau terhapus dilewati. Tidak ada publikasi otomatis. Muat ulang editor setelah impor. Bila template dilewati, tinjau perubahan lokal dan gunakan berkas [referensi](algiva_app_backend/database/seeders/assessments/) untuk melengkapi draf secara manual.
+
+| Kode | Sumber | Butir |
 |---|---|---|
-| TK A dan TK B | Bahasa, Logika Berpikir, Kemandirian dan Sosialisasi, Sensori Motor. Tambah indikator pilihan untuk mendapatkan BB, MB, BSH, BSB dengan nilai internal 1–4 | Subkategori, pertanyaan, urutan, kewajiban tiap butir dan perbedaan tingkat |
-| SD kelas 1–6 | Empat kategori, narasi sosial emosional wajib, opsi bintang 1–4 saat indikator ditambahkan | Daftar indikator per kelas dan pemeriksaan redaksi label |
-| SDM ABS | Akhlak, Learning, Giving, Inspiring, Visionary dan komponen semester | Narasi budaya, indikator perilaku, urutan, variasi per divisi serta skala final |
+| TK-A, TK-B | Laporan Tahap Perkembangan TK A dan TK B Semester 1 | 41 dan 55 pilihan BB–BSB |
+| SD-1 hingga SD-6 | tahapan perkembangan SD 2026.docx | 22, 16, 14, 14, 17, 13 termasuk satu narasi per tingkat |
+| SDM-ABS | Foto ABS (Budaya Al Giva) | 4 Akhlak, 4 Learning, 4 Giving, 4 Inspiring, 3 Visionary |
 
-Semua masih draf. Pratinjau hanya menampilkan butir yang telah ditambahkan. Jangan menerbitkan untuk penggunaan sekolah sebelum mencocokkan dengan dokumen resmi. Validasi aplikasi memeriksa struktur, bukan kelengkapan terhadap dokumen yang belum tersedia. Contoh angka 1–10 dapat diubah. Tidak ada impor instrumen v15.
+Jumlah pada sembilan kerangka asli adalah 211 butir. Redaksi dipertahankan dengan normalisasi spasi. Sensori motor TK terdiri dari 12 subkategori termasuk tiga butir Visual. Formulir SD 5 berlabel kelas Damaskus dipakai untuk tingkat SD 5. Tidak ada nama penanda tangan atau identitas personal yang diimpor.
+
+Foto terpotong setelah butir ketiga Visionary. Belum diketahui apakah ada lanjutan. Skala ABS 1–10 tetap contoh. Hanya narasi sosial emosional SD ditandai wajib. Status wajib butir lain belum disebutkan sumber dan bisa disesuaikan dalam draf sebelum terbit. Kunci awal mengikuti kelompok dan nomor butir. Pertahankan kunci tersebut saat mengurutkan ulang dalam versi berikut.
 
 ## Data dan versi
 
@@ -56,12 +65,12 @@ Tunggu startup menjalankan migrasi dan menyiapkan Nuxt. Jika container sudah ber
 ```bash
 docker compose exec backend php artisan migrate
 docker compose exec backend php artisan migrate:status
-docker compose exec backend php artisan db:seed --class=AssessmentSeeder
+docker compose exec backend php artisan db:seed --class=AssessmentReferenceSeeder
 docker compose exec -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: -e DB_URL= backend php artisan test
 docker compose exec frontend npm run build
 ```
 
-Seeder melewati kode yang sudah ada termasuk template yang dihapus. Bila master tingkat awal sudah berganti nama, periksa pemetaan pada AssessmentSeeder. Seeder melewati tingkat yang tidak ditemukan tanpa menambah master baru.
+Bila master tingkat awal sudah berganti nama, periksa pemetaan pada AssessmentSeeder. Seeder melewati tingkat yang tidak ditemukan tanpa menambah master baru.
 
 1. Login Superadmin melalui http://localhost:3009. Periksa sembilan template dan buka versi draf. Gunakan data sintetis untuk simulasi.
 2. Pada TK A, buka kategori melalui judulnya. Tambah kategori anak, pilih induk, tambahkan indikator dengan kode unik. Ubah urutan lalu periksa empat pilihan perkembangan di pratinjau.

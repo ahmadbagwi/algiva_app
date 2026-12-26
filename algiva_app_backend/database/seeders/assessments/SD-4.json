@@ -1,0 +1,40 @@
+[
+  {
+    "key": "a",
+    "name": "PERKEMBANGAN LITERASI",
+    "items": [
+      "Membaca bilangan ribuan, decimal dan singkatan satuan ukur (panjang/berat)",
+      "Menuliskan cerita dengan runut",
+      "Menyebutkan informasi dari teks yang dibaca",
+      "Mendeskripsikan benda (tanaman) dengan spesifik"
+    ]
+  },
+  {
+    "key": "b",
+    "name": "PERKEMBANGAN NUMERASI",
+    "items": [
+      "Mampu menyelesaikan operasi hitung penjumlahan 4 digit dengan menyimpan",
+      "Mampu menyelesaikan operasi hitung pengurangan 4 digit dengan meminjam",
+      "Menjelaskan konsep pecahan",
+      "Menyelesaikan operasi hitung perkalian bersusun 1 digit",
+      "Menyelesaikan operasi hitung pembagian 1 digit"
+    ]
+  },
+  {
+    "key": "c",
+    "name": "PERKEMBANGAN MOTORIK",
+    "items": [
+      "Mampu mengikuti permainan aktif (basket : drible, shot)",
+      "Mampu mengikuti permainan tradisional (kelereng)",
+      "Mampu bekerjasama dalam olahraga tim (kasti relay)",
+      "Menulis dengan penempatan huruf kapital yang tepat"
+    ]
+  },
+  {
+    "key": "d",
+    "name": "PERKEMBANGAN SOSIAL EMOSIONAL",
+    "items": [
+      "PERKEMBANGAN SOSIAL EMOSIONAL"
+    ]
+  }
+]

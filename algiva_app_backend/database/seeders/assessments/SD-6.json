@@ -1,0 +1,39 @@
+[
+  {
+    "key": "a",
+    "name": "PERKEMBANGAN LITERASI",
+    "items": [
+      "Mampu mencari informasi dari suatu teks",
+      "Mampu menulis ekspresif (mengarang) dengan memperhatikan penggunaan huruf kapital, tanda baca dan susun kalimat",
+      "Mampu menyimak dan menganalisis informasi dari teks non fiksi",
+      "Mampu menceritakan kembali dengan bahasa sendiri"
+    ]
+  },
+  {
+    "key": "b",
+    "name": "PERKEMBANGAN NUMERASI",
+    "items": [
+      "Mampu menyebutkan nama bulan dalam setahun secara berurutan",
+      "Mampu menghitung volume bangun ruang",
+      "Terampil dalam menyelesaikan hitungan campuran",
+      "Menyelesaikan soal cerita yang melibatkan 2 operasi hitung"
+    ]
+  },
+  {
+    "key": "c",
+    "name": "PERKEMBANGAN MOTORIK",
+    "items": [
+      "Menulis dengan rapi",
+      "Mampu mengkoordinasikan gerak tubuh saat Peraturan Baris Berbaris (PBB)",
+      "Mampu mengikuti permainan aktif (basket : drible, shot)",
+      "Terampil dalam permainan kerjasama dan konsentrasi (kasti relay)"
+    ]
+  },
+  {
+    "key": "d",
+    "name": "PERKEMBANGAN SOSIAL EMOSIONAL",
+    "items": [
+      "PERKEMBANGAN SOSIAL EMOSIONAL"
+    ]
+  }
+]

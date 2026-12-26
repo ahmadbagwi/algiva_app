@@ -1,0 +1,56 @@
+[
+  {
+    "key": "akhlak",
+    "name": "Akhlak",
+    "description": "Aku berbuat baik kepada sesama, menyayangi makhluk hidup dan menjaga lingkungan.",
+    "items": [
+      "Menerapkan 5S, menghormati, dan menjaga adab dalam berinteraksi dengan peserta didik, orang tua, rekan kerja, dan mitra.",
+      "Menunjukkan kejujuran, tanggung jawab, dan menjaga amanah dalam setiap pekerjaan.",
+      "Menjaga integritas dengan bertindak sesuai kewajiban dan aturan sekolah.",
+      "Bersedia mengakui kesalahan, menerima nasihat, dan memperbaiki diri ketika melakukan kekeliruan."
+    ]
+  },
+  {
+    "key": "learning",
+    "name": "Learning",
+    "description": "Aku ingin tahu, mencoba dan terus belajar.",
+    "items": [
+      "Terbuka terhadap masukan.",
+      "Aktif mengembangkan kompetensi melalui belajar mandiri maupun program sekolah.",
+      "Menerapkan hasil pembelajaran untuk meningkatkan kualitas pekerjaan.",
+      "Melakukan refleksi, evaluasi dan perbaikan secara berkelanjutan."
+    ]
+  },
+  {
+    "key": "giving",
+    "name": "Giving",
+    "description": "Aku berbagi dan memberi manfaat.",
+    "items": [
+      "Menyelesaikan pekerjaan dengan kualitas terbaik sesuai tanggung jawab.",
+      "Memberikan pelayanan yang ramah, cepat, dan solutif kepada peserta didik, orang tua, maupun rekan kerja.",
+      "Bersedia membantu dan bekerja sama demi keberhasilan tim dan sekolah.",
+      "Berinisiatif memberikan kontribusi di luar tugas rutin ketika dibutuhkan."
+    ]
+  },
+  {
+    "key": "inspiring",
+    "name": "Inspiring",
+    "description": "Aku memberi contoh yang baik.",
+    "items": [
+      "Menunjukkan sikap positif dalam menghadapi tantangan.",
+      "Menjadi teladan dalam disiplin dan etos kerja",
+      "Memberikan motivasi dan pengaruh positif kepada orang lain.",
+      "Menjadi teladan dalam menjalankan nilai-nilai Al Giva"
+    ]
+  },
+  {
+    "key": "visionary",
+    "name": "Visionary",
+    "description": "Aku membuat sesuatu yang berarti.",
+    "items": [
+      "Memahami tujuan setiap pekerjaan dan kaitannya dengan visi sekolah.",
+      "Menyusun prioritas kerja secara efektif.",
+      "Melaksanakan pekerjaan dengan mempertimbangkan tujuan dan kepentingan sekolah, bukan hanya kepentingan pribadi atau unit kerja."
+    ]
+  }
+]

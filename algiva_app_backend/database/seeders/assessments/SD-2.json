@@ -1,0 +1,42 @@
+[
+  {
+    "key": "a",
+    "name": "PERKEMBANGAN LITERASI",
+    "items": [
+      "Menuliskan kalimat dengan tata bahasa yang benar",
+      "Mampu membaca dengan tepat dan cepat teks pendek",
+      "Mengulang informasi yang didengar",
+      "Menjawab pertanyaan sesuai teks yang dibaca",
+      "Mampu menuliskan kata dengan ejaan yang tepat"
+    ]
+  },
+  {
+    "key": "b",
+    "name": "PERKEMBANGAN NUMERASI",
+    "items": [
+      "Mampu menyelesaikan operasi penjumlahan 2 digit dengan menyimpan",
+      "Mampu menyelesaikan operasi pengurangan 2 digit tanpa meminjam",
+      "Mampu menyebutkan hari, bulan, dan tahun."
+    ]
+  },
+  {
+    "key": "c",
+    "name": "PERKEMBANGAN MOTORIK",
+    "items": [
+      "Lebih terkoordinasi pada aktivitas menggunakan otot besar (memanjat)",
+      "Mampu menulis dengan aturan menulis yang benar (spasi, bentuk huruf)",
+      "Mampu melakukan gerakan senam sederhana",
+      "Mampu melempar bola dengan akurat ke sasaran",
+      "Berjalan di papan titian tanpa terjatuh",
+      "Bisa mengikat tali sepatu sendiri",
+      "Menggambar orang dengan 12 bagian"
+    ]
+  },
+  {
+    "key": "d",
+    "name": "PERKEMBANGAN SOSIAL EMOSIONAL",
+    "items": [
+      "PERKEMBANGAN SOSIAL EMOSIONAL"
+    ]
+  }
+]

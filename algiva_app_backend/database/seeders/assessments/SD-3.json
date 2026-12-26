@@ -1,0 +1,40 @@
+[
+  {
+    "key": "a",
+    "name": "PERKEMBANGAN LITERASI",
+    "items": [
+      "Mampu menceritakan pengalaman",
+      "Membuat kalimat dengan memperhatikan Subjek Predikat Objek dan Keterangan",
+      "Mampu membaca lancar dengan memperhatikan tanda baca (intonasi)"
+    ]
+  },
+  {
+    "key": "b",
+    "name": "PERKEMBANGAN NUMERASI",
+    "items": [
+      "Mampu menyelesaikan penjumlahan dan pengurangan 3 digit",
+      "Hafal perkalian 1-10",
+      "Mampu menyelesaikan perkalian dan pembagian 1 digit",
+      "Membaca Jam analog dan digital"
+    ]
+  },
+  {
+    "key": "c",
+    "name": "PERKEMBANGAN MOTORIK",
+    "items": [
+      "Keterampilan bergerak yang lebih kompleks (berlari zig-zag, jungkir balik)",
+      "Berlari untuk menendang bola",
+      "Mampu menggunting bentuk yang tidak beraturan",
+      "Mampu menulis huruf kecil di dalam baris pada buku tulis",
+      "Memiliki kontrol dan kordinasi jari yang lebih baik",
+      "Mampu berlari jauh 10 Menit (1 Km)"
+    ]
+  },
+  {
+    "key": "d",
+    "name": "PERKEMBANGAN SOSIAL EMOSIONAL",
+    "items": [
+      "PERKEMBANGAN SOSIAL EMOSIONAL"
+    ]
+  }
+]

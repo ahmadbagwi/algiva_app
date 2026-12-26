@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01–03 lulus pengujian menurut pemilik. Task 04 siap diuji di WSL.** Lihat [panduan builder](ASSESSMENT_BUILDER.md).
+**Task 01–03 lulus pengujian menurut pemilik. Task 04 telah berjalan di WSL menurut pemilik. Impor referensi menunggu verifikasi lokal.** Lihat [panduan builder](ASSESSMENT_BUILDER.md).
 
 ## Baseline historis Task 00
 
@@ -27,7 +27,7 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 | 01 Autentikasi dan RBAC | Lulus uji WSL oleh pemilik | Detail Q1 tetap dapat ditinjau |
 | 02 Master data | Lulus WSL dan terintegrasi ke dev | Q2 untuk kecocokan data |
 | 03 PSB | Lulus staging menurut pemilik | Webhook sandbox berhasil dengan mode dedicated |
-| 04 Assessment Builder | Implementasi dan regresi selesai | UAT WSL, sumber resmi dan skala ABS |
+| 04 Assessment Builder | Implementasi dan regresi selesai | Verifikasi impor, kelanjutan foto ABS dan skala final |
 | 05 Penugasan | Belum dimulai | Q4 |
 | 06 Penilaian siswa | Belum dimulai | Q4 |
 | 07 ABS | Belum dimulai | Q4–Q5 |
@@ -116,3 +116,9 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - Sembilan draf dibuat dari konteks proyek dan arahan Task 04. Dokumen resmi detail TK, SD dan ABS belum tersedia. Tidak mengarang butir resmi. Rentang ABS awal 1–10 hanya contoh.
 - SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 39 tes dengan 532 asersi. Migrasi PostgreSQL, Pint dan build Nuxt berhasil. Chromium menguji pratinjau, publikasi dan penyalinan TK A, SD 1 dan ABS, serta pembuatan template SDM, validasi angka dan penghapusan draf. Pengujian lokal WSL pemilik masih menunggu.
 - Tidak ada perubahan deployment atau modul operasional penilaian. Task 05 menunggu persetujuan.
+
+### Task 04 — Seeder referensi sekolah
+
+- AssessmentReferenceSeeder mengisi draf awal dengan 96 pilihan TK, 90 bintang SD, 6 narasi wajib SD dan 19 angka ABS. Sumber tiga DOCX dan satu foto pemilik. [Panduan impor](ASSESSMENT_BUILDER.md).
+- Foto berakhir pada indikator ketiga Visionary. Konfirmasi kelanjutan, skala ABS dan kewajiban butir selain narasi SD sebelum publikasi.
+- SQLite dan PostgreSQL 17 masing-masing lulus 41 tes dengan 556 asersi. Pada PostgreSQL uji, urutan 211 butir cocok dengan berkas referensi. Pengulangan dan perlindungan perubahan lokal teruji. Tanpa migrasi baru.

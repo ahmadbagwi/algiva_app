@@ -1,0 +1,150 @@
+[
+  {
+    "key": "a",
+    "name": "Bahasa",
+    "items": [
+      "Menyimak cerita atau instruksi sederhana.",
+      "Menyampaikan kebutuhan secara lisan.",
+      "Menceritakan pengalaman sederhana.",
+      "Menjawab pertanyaan sederhana.",
+      "Mengajukan pertanyaan sederhana.",
+      "Menceritakan kembali bagian sederhana dari cerita dengan dukungan.",
+      "Menyebutkan gambar, tanda, nama, atau simbol yang dikenalnya."
+    ]
+  },
+  {
+    "key": "b",
+    "name": "Logika Berpikir",
+    "items": [
+      "Menghitung benda konkret 1-10.",
+      "Mencocokkan jumlah benda dengan simbol bilangan yang sesuai.",
+      "Membandingkan jumlah dua kelompok benda.",
+      "Membandingkan ukuran benda.",
+      "Mengelompokkan benda berdasarkan satu ciri.",
+      "Melanjutkan pola sederhana.",
+      "Menunjukkan posisi benda sesuai instruksi.",
+      "Mencoba menyelesaikan persoalan sederhana menggunakan benda, gambar, atau tindakan."
+    ]
+  },
+  {
+    "key": "c",
+    "name": "Kemandirian dan Sosialisasi",
+    "items": [
+      "Mengikuti urutan kegiatan rutin dengan pengingat.",
+      "Menyelesaikan kegiatan dengan pendampingan.",
+      "Melakukan kebutuhan diri dengan bantuan yang semakin berkurang.",
+      "Menjaga barang pribadi dengan bantuan yang semakin berkurang.",
+      "Mengembalikan alat atau barang setelah digunakan dengan pengingat.",
+      "Menyebutkan perasaan yang sedang dialaminya.",
+      "Menyampaikan kebutuhan dengan cara yang sesuai.",
+      "Menunggu giliran dalam kegiatan bersama.",
+      "Berbagi dalam kegiatan bersama.",
+      "Bermain atau bekerja bersama teman.",
+      "Meminta bantuan dengan cara yang baik.",
+      "Memberikan bantuan ketika diminta."
+    ]
+  },
+  {
+    "key": "d",
+    "name": "Perkembangan sensori motor",
+    "items": []
+  },
+  {
+    "key": "d_1",
+    "parent": "d",
+    "name": "Visual (Penglihatan)",
+    "items": [
+      "Membedakan warna",
+      "Membedakan bentuk",
+      "Membedakan ukuran"
+    ]
+  },
+  {
+    "key": "d_2",
+    "parent": "d",
+    "name": "Tactile (Perabaan)",
+    "items": [
+      "Membedakan tekstur melalui perabaan."
+    ]
+  },
+  {
+    "key": "d_3",
+    "parent": "d",
+    "name": "Auditory (Pendengaran)",
+    "items": [
+      "Membedakan bunyi sederhana."
+    ]
+  },
+  {
+    "key": "d_4",
+    "parent": "d",
+    "name": "Olfactory (Penciuman)",
+    "items": [
+      "Membedakan aroma sederhana."
+    ]
+  },
+  {
+    "key": "d_5",
+    "parent": "d",
+    "name": "Gustatory (Pengecapan)",
+    "items": [
+      "Membedakan rasa melalui pengalaman yang aman."
+    ]
+  },
+  {
+    "key": "d_6",
+    "parent": "d",
+    "name": "Vestibular (Keseimbangan)",
+    "items": [
+      "Menjaga keseimbangan saat bergerak."
+    ]
+  },
+  {
+    "key": "d_7",
+    "parent": "d",
+    "name": "Proprioceptive (Persendian)",
+    "items": [
+      "Menyesuaikan tenaga saat menggunakan atau memindahkan benda."
+    ]
+  },
+  {
+    "key": "d_8",
+    "parent": "d",
+    "name": "Body Awareness (Kesadaran tubuh)",
+    "items": [
+      "Menggerakkan bagian tubuh sesuai instruksi."
+    ]
+  },
+  {
+    "key": "d_9",
+    "parent": "d",
+    "name": "Bilateral Coordination (Koordinasi 2 sisi tubuh)",
+    "items": [
+      "Menggunakan kedua sisi tubuh secara terkoordinasi."
+    ]
+  },
+  {
+    "key": "d_10",
+    "parent": "d",
+    "name": "Visual-Motor Coordination (Koordinasi mata dan Gerak tubuh)",
+    "items": [
+      "Mengarahkan gerakan berdasarkan apa yang dilihat."
+    ]
+  },
+  {
+    "key": "d_11",
+    "parent": "d",
+    "name": "Spatial Awareness (Kesadaran spasial)",
+    "items": [
+      "Menempatkan tubuh sesuai posisi atau arah yang diminta."
+    ]
+  },
+  {
+    "key": "d_12",
+    "parent": "d",
+    "name": "Motor Planning (Perencanaan Gerak)",
+    "items": [
+      "Melakukan rangkaian gerak sederhana sesuai urutan."
+    ]
+  }
+]

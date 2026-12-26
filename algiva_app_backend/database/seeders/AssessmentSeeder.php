@@ -26,20 +26,28 @@ class AssessmentSeeder extends Seeder
 
                     continue;
                 }
-                $names = $staff ? ['Akhlak', 'Learning', 'Giving', 'Inspiring', 'Visionary'] : ($sd ? ['Perkembangan Literasi', 'Perkembangan Numerasi', 'Perkembangan Motorik', 'Perkembangan Sosial Emosional'] : ['Bahasa', 'Logika Berpikir', 'Kemandirian dan Sosialisasi', 'Sensori Motor']);
-                $sections = [];
-                foreach ($names as $n => $label) {
-                    $indicators = [];
-                    if ($sd && $n === 3) {
-                        $indicators[] = ['key' => 'sosial_emosional', 'name' => $label, 'type' => 'textarea', 'required' => true, 'active' => true, 'position' => 1, 'options' => []];
-                    }
-                    $sections[] = ['key' => 'group_'.($n + 1), 'name' => $label, 'position' => $n + 1, 'active' => true, 'indicators' => $indicators];
-                }
-                $target = $staff ? 'staff' : 'student';
                 $definition = new Definition;
-                $data = $definition->validate(compact('name', 'target', 'sections') + ['grade_id' => $grade?->id, 'description' => 'Draf awal. Lengkapi indikator dari dokumen resmi sebelum publikasi.'.($staff ? ' Skala contoh, perlu konfirmasi.' : ''), 'rules' => Definition::defaults($target)]);
+                $data = $definition->validate(self::initial($name, $grade));
                 $definition->write(Template::create(['code' => $code])->versions()->make(['number' => 1]), $data);
             }
         });
+    }
+
+    public static function initial(string $name, ?Grade $grade): array
+    {
+        $staff = $name === 'SDM ABS';
+        $sd = str_starts_with($name, 'SD ');
+        $names = $staff ? ['Akhlak', 'Learning', 'Giving', 'Inspiring', 'Visionary'] : ($sd ? ['Perkembangan Literasi', 'Perkembangan Numerasi', 'Perkembangan Motorik', 'Perkembangan Sosial Emosional'] : ['Bahasa', 'Logika Berpikir', 'Kemandirian dan Sosialisasi', 'Sensori Motor']);
+        $sections = [];
+        foreach ($names as $n => $label) {
+            $indicators = [];
+            if ($sd && $n === 3) {
+                $indicators[] = ['key' => 'sosial_emosional', 'name' => $label, 'type' => 'textarea', 'required' => true, 'active' => true, 'position' => 1, 'options' => []];
+            }
+            $sections[] = ['key' => 'group_'.($n + 1), 'name' => $label, 'position' => $n + 1, 'active' => true, 'indicators' => $indicators];
+        }
+        $target = $staff ? 'staff' : 'student';
+
+        return compact('name', 'target', 'sections') + ['grade_id' => $grade?->id, 'description' => 'Draf awal. Lengkapi indikator dari dokumen resmi sebelum publikasi.'.($staff ? ' Skala contoh, perlu konfirmasi.' : ''), 'rules' => Definition::defaults($target)];
     }
 }

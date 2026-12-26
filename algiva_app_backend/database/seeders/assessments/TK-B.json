@@ -1,0 +1,164 @@
+[
+  {
+    "key": "a",
+    "name": "Bahasa",
+    "items": [
+      "Menyimak cerita atau informasi sampai selesai.",
+      "Menyebutkan informasi penting yang didengar.",
+      "Menceritakan pengalaman secara runtut.",
+      "Menyampaikan gagasan secara lisan.",
+      "Menceritakan hasil pengamatan sederhana.",
+      "Mengajukan pertanyaan untuk memperoleh informasi.",
+      "Memberikan tanggapan dalam percakapan.",
+      "Memberikan alasan sederhana atas pendapat atau pilihannya.",
+      "Menceritakan kembali isi cerita secara runtut.",
+      "Menggunakan buku atau gambar untuk memperoleh informasi.",
+      "Menggunakan gambar, simbol, atau tulisan awal untuk menyampaikan informasi."
+    ]
+  },
+  {
+    "key": "b",
+    "name": "Logika Berpikir",
+    "items": [
+      "Menghubungkan jumlah benda dengan simbol bilangan yang sesuai.",
+      "Membandingkan jumlah benda.",
+      "Mengurutkan benda berdasarkan ukuran atau jumlah.",
+      "Mengelompokkan benda berdasarkan kriteria tertentu.",
+      "Mengumpulkan data sederhana.",
+      "Melanjutkan pola.",
+      "Membuat pola sederhana.",
+      "Menyebutkan bentuk yang ditemukan pada benda konkret.",
+      "Menempatkan benda sesuai posisi atau arah yang diminta.",
+      "Mengukur benda menggunakan satuan tidak baku.",
+      "Memilih cara untuk menyelesaikan persoalan konkret.",
+      "Menceritakan cara memperoleh jawaban."
+    ]
+  },
+  {
+    "key": "c",
+    "name": "Kemandirian dan Sosialisasi",
+    "items": [
+      "Mengikuti urutan kegiatan rutin tanpa banyak pengingat.",
+      "Menyelesaikan tanggung jawab sederhana.",
+      "Memilih kegiatan yang ingin dilakukan.",
+      "Memulai kegiatan yang telah dipilih.",
+      "Menyelesaikan kegiatan yang telah dimulai.",
+      "Melakukan kebutuhan diri tanpa banyak bantuan.",
+      "Menjaga barang pribadi.",
+      "Mengembalikan alat atau barang setelah digunakan.",
+      "Menceritakan penyebab perasaan yang dialaminya.",
+      "Memilih cara sederhana untuk menenangkan diri ketika diperlukan.",
+      "Menyampaikan kebutuhan dengan cara yang sesuai.",
+      "Menyampaikan perasaan dengan cara yang sesuai.",
+      "Menyampaikan ketidaksetujuan dengan cara yang baik.",
+      "Bekerja sama dalam kegiatan kelompok.",
+      "Mengambil peran dalam kegiatan kelompok.",
+      "Meminta bantuan ketika diperlukan.",
+      "Menawarkan bantuan kepada orang lain.",
+      "Mencoba menyelesaikan persoalan sosial sederhana."
+    ]
+  },
+  {
+    "key": "d",
+    "name": "Perkembangan sensori motor",
+    "items": []
+  },
+  {
+    "key": "d_1",
+    "parent": "d",
+    "name": "Visual (Penglihatan)",
+    "items": [
+      "Membandingkan benda berdasarkan warna.",
+      "Membandingkan benda berdasarkan bentuk.",
+      "Mengurutkan benda berdasarkan ukuran."
+    ]
+  },
+  {
+    "key": "d_2",
+    "parent": "d",
+    "name": "Tactile (Perabaan)",
+    "items": [
+      "Mengelompokkan benda berdasarkan tekstur melalui perabaan."
+    ]
+  },
+  {
+    "key": "d_3",
+    "parent": "d",
+    "name": "Auditory (Pendengaran)",
+    "items": [
+      "Membedakan bunyi atau pola bunyi.."
+    ]
+  },
+  {
+    "key": "d_4",
+    "parent": "d",
+    "name": "Olfactory (Penciuman)",
+    "items": [
+      "Membedakan aroma."
+    ]
+  },
+  {
+    "key": "d_5",
+    "parent": "d",
+    "name": "Gustatory (Pengecapan)",
+    "items": [
+      "Membedakan rasa melalui pengalaman yang aman."
+    ]
+  },
+  {
+    "key": "d_6",
+    "parent": "d",
+    "name": "Vestibular (Keseimbangan)",
+    "items": [
+      "Menjaga keseimbangan saat bergerak."
+    ]
+  },
+  {
+    "key": "d_7",
+    "parent": "d",
+    "name": "Proprioceptive (Persendian)",
+    "items": [
+      "Menyesuaikan tenaga saat menggunakan atau memindahkan benda."
+    ]
+  },
+  {
+    "key": "d_8",
+    "parent": "d",
+    "name": "Body Awareness (Kesadaran tubuh)",
+    "items": [
+      "Menggerakkan bagian tubuh sesuai instruksi dalam rangkaian gerak."
+    ]
+  },
+  {
+    "key": "d_9",
+    "parent": "d",
+    "name": "Bilateral Coordination (Koordinasi 2 sisi tubuh)",
+    "items": [
+      "Menggunakan kedua sisi tubuh secara terkoordinasi dalam aktivitas."
+    ]
+  },
+  {
+    "key": "d_10",
+    "parent": "d",
+    "name": "Visual-Motor Coordination (Koordinasi mata dan gerak tubuh)",
+    "items": [
+      "Mengarahkan gerakan berdasarkan apa yang dilihat."
+    ]
+  },
+  {
+    "key": "d_11",
+    "parent": "d",
+    "name": "Spatial Awareness (Kesadaran spasial)",
+    "items": [
+      "Menyesuaikan posisi atau arah tubuh terhadap benda."
+    ]
+  },
+  {
+    "key": "d_12",
+    "parent": "d",
+    "name": "Motor Planning (Perencanaan gerak)",
+    "items": [
+      "Melakukan rangkaian gerak sesuai urutan."
+    ]
+  }
+]
