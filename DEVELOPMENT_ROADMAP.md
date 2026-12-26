@@ -1,6 +1,6 @@
 # Rencana pengembangan Talent Journey AlGiva
 
-Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 03 diizinkan pemilik. Tahap berikutnya menunggu pengujian dan instruksi.
+Urutan kerja yang diusulkan untuk M00–M03 dan M06. Lihat [keputusan dan pertanyaan Q1–Q6](PRODUCT_DECISIONS.md) dan [status aktual](DEVELOPMENT_PROGRESS.md). Nomor dependensi menunjukkan hasil tahap yang diperlukan. Task 01–08 selesai. Tahap 09 dibagi menjadi empat bagian.
 
 Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu catat hasil sesuai [AGENTS.md](AGENTS.md). Uji integritas dan konkurensi di PostgreSQL tes terpisah. Selesaikan pertanyaan yang memengaruhi perilaku sebelum menerapkannya.
 
@@ -58,7 +58,7 @@ Untuk setiap tahap, gunakan data sintetis, uji API langsung dan alur Nuxt, lalu 
 - [x] Hubungkan peserta, penilai, versi formulir dan aturan dengan periode. Dukung satu siswa, pilihan siswa dan satu kelas.
 - [x] Sediakan penugasan Manager oleh admin dan periksa relasi, jenjang serta periode di backend.
 
-**Kriteria penerimaan** — Daftar tugas sesuai cakupan penilai. Struktur atasan saja tidak memberi akses Manager. Tidak ada asesmen siswa baru setelah kelas 6.
+**Kriteria penerimaan** — Daftar tugas sesuai cakupan penilai. Struktur atasan saja tidak memberi akses Manager. Aturan kelas 6 akan diperbarui pada 09D sesuai PD-073.
 
 **Uji** — Tugaskan kelas dan periksa siswa di kelas lain tidak ikut. Ganti ID tugas ke milik penilai lain. Tolak pembuatan tugas SMP dan pengisian di luar periode melalui API.
 
@@ -99,13 +99,24 @@ Implementasi mengikuti [Task 05 Student Assessment](STUDENT_ASSESSMENT.md) setel
 
 **Uji** — Bandingkan hasil lama sebelum dan sesudah perubahan template. Tolak pengunjung serta wali terkait maupun tidak terkait selama publikasi belum tersedia. Cocokkan jumlah komponen ABS dengan sumber.
 
-## 09 · Kalkulasi dan pelaporan — M06
+## 09A · Calculation Engine Foundation — M06
 
-**Dependensi** — 06–08, Q5–Q6 dan contoh hitung yang disahkan sekolah.
+**Dependensi** — Task 06–08 dan PD-051, PD-071, PD-072.
 
-- [ ] Hitung rata-rata ABS per indikator, Core Value dan keseluruhan. Terapkan PD-051 dan simpan hasil turunan terpisah beserta versi aturan.
-- [ ] Sajikan laporan semester dan tahunan sesuai izin, sertakan status kelengkapan. Pertahankan bentuk kategori, bintang dan narasi siswa.
+- [x] Pisahkan kalkulasi dari penyimpanan dan finalisasi jawaban.
+- [x] Hitung skor indikator ABS hanya dari empat komponen final yang konsisten.
+- [x] Versikan aturan dan simpan hasil terpisah. Tampilkan skor dalam detail dan riwayat ABS sesuai akses.
 
-**Kriteria penerimaan** — Hasil cocok dengan contoh manual dan dapat dihitung ulang dari versi yang sama tanpa mengubah jawaban. Laporan parsial jelas bertanda Sementara. Laporan siswa bebas ranking dan rata-rata.
+**Kriteria penerimaan dan uji** — Nilai 1, 2, 3, 4 menghasilkan 2,5. Hilangkan satu nilai atau gunakan draf dan periksa indikator tidak mendapat skor. Hitung ulang untuk memastikan hasil tidak ganda dan jawaban tidak berubah. Uji pemisahan akun serta regresi TK dan SD. Lihat [panduan 09A](CALCULATION_ENGINE.md).
 
-**Uji** — Gunakan contoh sintetis pada skala uji 1–4. Empat skor komponen 1, 2, 3, 4 menghasilkan 2,5 sebelum pembulatan. Hilangkan satu komponen dan periksa status sementara. Bandingkan agregasi kelompok berbeda ukuran dengan contoh sekolah. Uji ekspor lintas divisi dan pastikan ditolak.
+## 09B · Calculation Methodology & Result Interpretation
+
+**Menunggu konfirmasi kebutuhan bisnis AlGiva.** Bergantung pada 09A dan contoh resmi. Konfirmasikan agregasi kategori, keseluruhan, bobot, presisi, penanganan data parsial dan interpretasi. Uji terhadap contoh sekolah termasuk kelompok berbeda ukuran setelah metodenya disahkan.
+
+## 09C · Report Generation & Publication
+
+**Menunggu konfirmasi kebutuhan bisnis AlGiva.** Bergantung pada hasil yang disetujui, contoh laporan semester dan tahunan, penerima, pengesahan, ekspor serta kebijakan publikasi. Uji izin lintas divisi dan wali, termasuk pembedaan finalisasi dan publikasi. Pertahankan kategori, bintang dan narasi siswa.
+
+## 09D · Student Talent & Interest Analysis
+
+**Menunggu konfirmasi kebutuhan bisnis AlGiva.** Arah PD-073 sudah diputuskan. Gunakan asesmen semester kelas 1–5 untuk laporan kesimpulan minat dan bakat pada kelas 6 tanpa asesmen perkembangan baru. Konfirmasikan pemetaan, perhitungan dan interpretasi. Uji data lintas versi, semester yang hilang, pembatasan penugasan baru serta keterbacaan histori kelas 6. Jangan hapus template atau jawaban lama.

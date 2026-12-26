@@ -12,13 +12,13 @@
 | PD-048 | Admin/operator mengatur periode penilaian siswa tiap semester. Asesmen mendukung draft belum lengkap dan finalisasi. | 02, 05–07 |
 | PD-049 | TK memakai BB=1, MB=2, BSH=3, BSB=4. Bintang SD bernilai internal 1–4 sesuai jumlah bintang. Dukung narasi. Perkembangan Sosial Emosional SD wajib berupa teks saat finalisasi. Tidak ada rata-rata atau ranking siswa. | 04, 06, 08–09 |
 | PD-050 | Admin menugaskan Manager. Manager dapat melihat Self setelah finalisasi untuk SDM, semester dan versi yang sama pada tugasnya. Indikator sama, identitas dan jawaban penilai terpisah. Admin dapat mengatur rentang nilai ABS. | 04–05, 07 |
-| PD-051 | Semester 1 Self, Semester 1 Manager, Semester 2 Self dan Semester 2 Manager masing-masing menyumbang 25% hasil tahunan ABS. Hitung rata-rata per indikator, per Core Value dan keseluruhan. | 07–09 |
-| PD-052 | Pisahkan jawaban asli dari hasil kalkulasi. Beri label **Sementara** pada hasil belum lengkap. Status draft/final jawaban, kelengkapan hasil dan hak publikasi adalah hal berbeda. | 06–09 |
+| PD-051 | Semester 1 Self, Semester 1 Manager, Semester 2 Self dan Semester 2 Manager masing-masing menyumbang 25% hasil tahunan ABS. Pada 09A hanya rata-rata per indikator yang disetujui. Agregasi Core Value dan keseluruhan menunggu konfirmasi. | 07–09 |
+| PD-052 | Pisahkan jawaban asli dari hasil kalkulasi. Gunakan **Penilaian Belum Lengkap** tanpa skor sementara bila nilai ABS belum lengkap. Status draft/final jawaban, kelengkapan hasil dan hak publikasi adalah hal berbeda. | 06–09 |
 | PD-053 | Sifat Bakat dan Potensi Kekuatan dari v15 tidak otomatis masuk ke template baru. Laporan dan metodologi interpretasi bakat dapat disempurnakan kemudian. | 04, 09 |
 
-Untuk empat skor komponen lengkap, hasil tahunan ABS adalah
+Untuk empat nilai final yang lengkap, skor tahunan setiap indikator ABS adalah
 `0,25 × S1 Self + 0,25 × S1 Manager + 0,25 × S2 Self + 0,25 × S2 Manager`.
-Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belum menentukan cara membentuk setiap skor komponen.
+Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Setiap komponen merupakan nilai asli indikator yang sama.
 
 ## Keputusan final Task 03 dan revisi pembelian tambahan
 
@@ -52,6 +52,14 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | PD-069 | Penilai melihat tugas eksplisit miliknya. Perubahan master tidak memindahkan tugas historis. Ganti penilai atau batalkan hanya sebelum digunakan, dengan riwayat perubahan. |
 | PD-070 | Tugas tidak selesai hanya karena tenggat berlalu. Simpan draf mengubah status menjadi In Progress dan finalisasi mengubahnya menjadi Completed. |
 
+## Keputusan Task 09A dan arah Task 09D
+
+| ID | Keputusan |
+|---|---|
+| PD-071 | Gunakan empat jawaban final untuk indikator, SDM, tahun ajaran, versi instrumen dan skala yang sama. Nol yang sah tetap nilai. Draf dan jawaban kosong tidak menghasilkan skor indikator. |
+| PD-072 | Pisahkan hasil dari jawaban. Simpan versi aturan dan instrumen, waktu hitung dan referensi sumber. Kalkulasi ulang tidak menimpa histori. |
+| PD-073 | Menggantikan batas lama PD-017 dan PD-018. Analisis minat dan bakat SD memakai riwayat setiap semester kelas 1–5. Kelas 6 menghasilkan laporan kesimpulan tanpa asesmen perkembangan baru. Perubahan operasional ditunda hingga 09D. Pertahankan template dan seluruh histori kelas 6. Admin dapat menonaktifkan template sekarang. |
+
 ## Perlu konfirmasi pemilik sebelum menerapkan bagian terkait
 
 | ID | Tahap | Pertanyaan terbuka |
@@ -60,7 +68,7 @@ Bobot ini menggantikan catatan lama bahwa bobot belum ditentukan. Rumus ini belu
 | Q2 | 02–03 | Identitas apa yang menentukan kecocokan siswa lintas jalur? Siapa yang menyelesaikan kecocokan ambigu? Apa aturan perpindahan kelas dan periode tumpang tindih? |
 | Q3 | 03 | Berapa biaya setiap penawaran, berkas wajib, tahapan seleksi dan siapa yang menetapkan atau membatalkan kelulusan? |
 | Q4 | 04–06 | Di mana sumber resmi indikator sembilan template, kewajiban tiap butir dan variasi per penilai? Bagaimana menangani pergantian penilai, penutupan periode dan koreksi setelah final? |
-| Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Bagaimana menghitung kelompok berbeda ukuran, nilai kosong, hasil sementara, pembulatan dan perubahan skala antarsemester? |
+| Q5 | 04, 07, 09 | Berapa batas awal dan langkah skala ABS? Bagaimana agregasi Core Value dan keseluruhan, perlakuan kelompok berbeda ukuran, pembulatan dan interpretasi? Bagaimana pemetaan riwayat minat dan bakat untuk 09D? |
 | Q6 | 08–09 | Siapa penerima rekap ABS, apa format ekspor, pengesahan, retensi, dan metode membandingkan versi? Apakah instrumen lama akan dipakai dan dengan interpretasi apa? |
 
 Jangan menganggap nilai kosong sebagai nol atau membagi ulang bobot tanpa keputusan. Catat jawaban pemilik beserta dampaknya pada versi dan pengujian di dokumen ini.

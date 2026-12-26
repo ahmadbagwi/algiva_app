@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AnnualScores } from "~/utils/abs";
 import type { Instrument, Indicator } from "~/utils/assessment";
 import type { TaskRow } from "~/utils/assignments";
 type Input = string | number | null;
@@ -16,6 +17,19 @@ const props = defineProps<{ id: string; mine: boolean; staff: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 const api = useApi(),
   path = (props.staff ? "staff" : "student") + "-assessments/" + props.id;
+const annual = ref<AnnualScores>();
+const yearlyValues = computed(
+  () => new Map(annual.value?.rows.map((row) => [row.id, row.values] as const)),
+);
+const annualError = ref(false);
+async function loadAnnual() {
+  annualError.value = false;
+  try {
+    annual.value = await api<AnnualScores>("history/staff/" + props.id);
+  } catch {
+    annualError.value = true;
+  }
+}
 const result = ref<RecordView>(),
   busy = ref(false),
   message = ref(""),
@@ -79,6 +93,7 @@ async function request(action?: "draft" | "final") {
           answers: result.value!.answers,
         })
       : await api<RecordView>(path + (props.mine ? "" : "/result"));
+    if (props.staff && result.value.finalized_at) await loadAnnual();
     dirty.value = missing.value = false;
     message.value =
       action === "draft"
@@ -137,6 +152,17 @@ onMounted(() => request());
       <p v-if="mine && result.task.kind === 'manager' && !result.self_answers">
         Hasil Self semester ini belum tersedia.
       </p>
+      <p v-if="annualError" role="alert">
+        Rekap tahunan belum dapat dimuat.
+        <button @click="loadAnnual">Coba lagi</button>
+      </p>
+      <p v-if="annual?.calculation">
+        Aturan {{ annual.calculation.rule_version }} · Dihitung
+        {{ displayWib(annual.calculation.calculated_at) }} WIB
+      </p>
+      <p v-if="annual && !annual.full_access">
+        Hanya nilai dalam cakupan akses Anda yang ditampilkan.
+      </p>
       <p v-if="result.saved_at">
         Terakhir disimpan {{ displayWib(result.saved_at) }} WIB
       </p>
@@ -173,7 +199,18 @@ onMounted(() => request());
           @input="dirty = true"
         >
           <legend>{{ q.name }} {{ q.required ? "*" : "" }}</legend>
-          <p v-if="result.self_answers">
+          <div v-if="annual && q.type === 'numeric'">
+            <p>
+              <span v-for="key in absComponents" :key="key"
+                >S{{ key[0] }} {{ taskKinds[key.slice(2)] }}
+                {{ yearlyValues.get(q.id)?.[key]?.value ?? "—" }} ·
+              </span>
+              <strong
+                >Skor akhir indikator {{ scoreLabel(annual, q.id) }}</strong
+              >
+            </p>
+          </div>
+          <p v-else-if="result.self_answers">
             Self final · {{ result.self_answers[q.id] ?? "Belum diisi" }}
           </p>
           <p v-if="q.description">{{ q.description }}</p>

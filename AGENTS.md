@@ -2,7 +2,7 @@
 
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) sebelum mengimplementasikan fitur. Ikuti hanya keputusan FINAL. Konfirmasikan hal yang belum disepakati sebelum menerapkannya.
 
-Baca juga [keputusan produk](PRODUCT_DECISIONS.md), [rencana sembilan tahap](DEVELOPMENT_ROADMAP.md) dan [progres](DEVELOPMENT_PROGRESS.md). Sembilan tahap mengatur urutan kerja. Gunakan tujuh modul M00–M06 dan keputusan PD-001 sampai PD-044 di dokumen konteks. Asesmen siswa berakhir di kelas 6 SD. Jangan tambahkan absensi atau modul kinerja terpisah. Gunakan mesin asesmen bersama dan pertahankan histori. Konfirmasikan rumus yang belum disepakati.
+Baca juga [keputusan produk](PRODUCT_DECISIONS.md), [rencana sembilan tahap](DEVELOPMENT_ROADMAP.md) dan [progres](DEVELOPMENT_PROGRESS.md). Sembilan tahap mengatur urutan kerja. Gunakan tujuh modul M00–M06 dan keputusan PD-001 sampai PD-044 di dokumen konteks. Target 09D memakai asesmen semester SD kelas 1–5 untuk laporan kelas 6 tanpa asesmen baru. Sampai implementasi 09D, pertahankan operasi dan histori kelas 6. Pada 09A hanya skor per indikator ABS lengkap yang boleh dihitung. Jangan tambahkan absensi atau modul kinerja terpisah. Gunakan mesin asesmen bersama dan pertahankan histori. Konfirmasikan rumus yang belum disepakati.
 
 Gunakan satu endpoint login dengan Sanctum bearer token. Periksa izin Spatie, Laravel Policies dan relasi data di backend. Bedakan publikasi internal hasil dari dokumen publik tanpa login.
 

@@ -131,7 +131,10 @@ class StudentAssessmentTest extends TestCase
                 },
             ])->all();
             $this->save($task, $answers, 0, 'final')->assertOk()->assertJsonPath('task.status', 'completed')->assertJsonCount(count($answers), 'answers');
+            $this->getJson('/api/v1/history/student/'.$task->id)->assertOk()->assertJsonMissingPath('calculation');
         }
+        $this->artisan('assessment:calculate-abs')->assertSuccessful();
+        $this->assertDatabaseCount('assessment_calculations', 0);
     }
 
     public function test_access_and_scope(): void

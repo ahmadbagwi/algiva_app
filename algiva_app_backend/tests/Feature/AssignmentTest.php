@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Assessment\Calculation\AbsCalculator;
+use App\Assessment\Calculation\Calculation;
 use App\Assessment\Indicator;
 use App\Assessment\Template;
 use App\Assessment\Version;
@@ -16,6 +18,9 @@ use App\Models\User;
 use Database\Seeders\AssessmentReferenceSeeder;
 use Database\Seeders\DemoMasterSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Ramsey\Uuid\Uuid;
 use Tests\TestCase;
 
 class AssignmentTest extends TestCase
@@ -352,5 +357,62 @@ class AssignmentTest extends TestCase
         $this->travelTo(now()->parse('2027-01-20'));
         $this->putJson($self, $final)->assertForbidden();
         $this->assertDatabaseCount('assessment_submissions', 0);
+    }
+
+    public function test_abs_exact_scores_use_four_final_answers_and_preserve_history(): void
+    {
+        [$paths,$a,$b] = $this->cycle();
+        $admin = User::factory()->create()->assignRole('Superadmin');
+        $url = '/api/v1/history/staff/'.basename($paths[1]['manager']);
+        $c = Indicator::whereVersionId(Assignment::first()->version_id)->whereNotIn('id', [$a, $b])->first()->id;
+        foreach ([[1, 'self', 1], [1, 'manager', 2], [2, 'self', 3], [2, 'manager', 4]] as [$slot,$kind,$score]) {
+            $this->asUser($kind === 'self' ? $this->guru : $this->boss);
+            $answers = [$a => $score, $b => $score === 1 ? 0.5 : 0];
+            if ($score !== 4) {
+                $answers[$c] = 1;
+            }
+            $this->putJson($paths[$slot][$kind], ['answers' => $answers, 'revision' => 0, 'action' => $score === 4 ? 'draft' : 'final'])->assertOk();
+        }
+        $this->asUser($admin);
+        $this->getJson($url)->assertOk()->assertJsonPath('calculation', null);
+        $this->artisan('assessment:calculate-abs')->assertSuccessful();
+        $this->assertDatabaseCount('assessment_calculations', 0);
+        $this->asUser($this->boss);
+        $this->putJson($paths[2]['manager'], ['answers' => [], 'revision' => 1, 'action' => 'final'])->assertOk();
+        $this->assertDatabaseCount('assessment_calculations', 0);
+        $this->asUser($admin);
+        $original = DB::table('assessment_answers')->orderBy('id')->get()->toJson();
+        $this->getJson($url)->assertOk()->assertJsonPath("calculation.scores.$a", '2.5')->assertJsonPath("calculation.scores.$b", '0.125')
+            ->assertJsonMissingPath("calculation.scores.$c")->assertJsonCount(2, 'calculation.scores');
+        $run = Calculation::sole();
+        $this->assertSame(7, Uuid::fromString($run->id)->getVersion());
+        $this->assertSame(Assignment::first()->version_id, $run->version_id);
+        $this->assertCount(4, $run->sources);
+        $this->assertNotNull($run->calculated_at);
+        $this->artisan('assessment:calculate-abs', ['--year' => $run->year_id])->assertSuccessful();
+        $this->getJson($url)->assertOk();
+        $this->assertDatabaseCount('assessment_calculations', 1);
+        $old = $run->replicate();
+        $old->rule_version = 'legacy-test';
+        $old->scores = [$a => '1'];
+        $old->save();
+        $this->artisan('assessment:calculate-abs')->assertSuccessful();
+        $this->assertDatabaseCount('assessment_calculations', 2);
+        $this->assertSame('1', $old->fresh()->scores[$a]);
+        $this->asUser($this->guru);
+        $this->getJson('/api/v1/history/staff/'.basename($paths[1]['self']))->assertOk()->assertJsonPath('calculation', null);
+        $this->assertSame($original, DB::table('assessment_answers')->orderBy('id')->get()->toJson());
+        $tasks = Assignment::with('submission.answers', 'version.sections.indicators')->get();
+        $version = $tasks->first()->version;
+        $version->status = 'archived';
+        $this->assertSame($run->id, app(AbsCalculator::class)->calculate($tasks)->id);
+        $originalRules = $version->rules;
+        $invalid = $originalRules;
+        $invalid['components']['1:self'] = 50;
+        $version->rules = $invalid;
+        $this->assertNull(app(AbsCalculator::class)->calculate($tasks));
+        $version->rules = $originalRules;
+        $tasks->last()->version_id = (string) Str::uuid7();
+        $this->assertNull(app(AbsCalculator::class)->calculate($tasks));
     }
 }

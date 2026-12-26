@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-**Task 01–07 telah diuji lokal oleh pemilik. [Task 08 Riwayat dan rekap](ASSESSMENT_HISTORY.md) siap untuk uji WSL.**
+**Task 01–08 lulus WSL menurut pemilik. [Task 09A](CALCULATION_ENGINE.md) siap untuk pengujian lokal. Task 09B–09D menunggu konfirmasi kebutuhan bisnis AlGiva.**
 
 ## Baseline historis Task 00
 
@@ -31,8 +31,11 @@ Gunakan [checklist dan kriteria penerimaan](DEVELOPMENT_ROADMAP.md). Perbarui se
 | 05 Penugasan | Lulus WSL | Selesai |
 | 06 Penilaian siswa | Lulus WSL | Selesai |
 | 07 ABS | Lulus WSL | Digabung ke dev |
-| 08 Riwayat dan rekapitulasi | Implementasi internal selesai | Uji WSL pemilik |
-| 09 Kalkulasi dan pelaporan | Belum dimulai | Q5–Q6 dan contoh manual |
+| 08 Riwayat dan rekapitulasi | Lulus WSL | Digabung ke dev |
+| 09A Fondasi kalkulasi | Implementasi dan regresi selesai | Uji WSL pemilik |
+| 09B Metodologi dan interpretasi | Menunggu konfirmasi | AlGiva |
+| 09C Laporan dan publikasi | Menunggu konfirmasi | AlGiva |
+| 09D Minat dan bakat siswa | Menunggu konfirmasi | Metodologi AlGiva |
 
 ## Verifikasi Task 00
 
@@ -150,4 +153,12 @@ POST Veritrans mencapai backend staging dengan respons 403. Respons 200 sebelumn
 - Branch feature/08-assessment-history dari dev d56c81c. [Panduan WSL, cakupan akses dan definisi progres](ASSESSMENT_HISTORY.md).
 - Dashboard siswa dan SDM, ringkasan per periode dan versi, pencarian serta pagination server, riwayat per peserta, perbandingan dua periode siswa dan tabel tahunan ABS. Akses wali tetap tertutup. Tanpa migrasi atau penyalinan data.
 - SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 58 tes dan 886 asersi. Build Nuxt lulus. Chromium dengan data sintetis memverifikasi perbandingan dua periode SD, narasi, pencarian dan rekap ABS parsial untuk Superadmin, SDM dan Manager.
-- Menunggu pengujian WSL pemilik. Belum ada pemetaan kesetaraan lintas versi atau publikasi keluarga. Task 09 belum dimulai.
+- Lulus WSL dan digabung ke dev. Belum ada pemetaan kesetaraan lintas versi atau publikasi keluarga.
+
+### Task 09A — Calculation Engine Foundation
+
+- Branch feature/09a-calculation-engine dari dev 8195cf7. [Audit, struktur hasil dan panduan WSL](CALCULATION_ENGINE.md).
+- Skor ABS per indikator lengkap, aturan berversi, penyimpanan terpisah dan perintah hitung ulang. Tampilan detail serta riwayat mengikuti cakupan Task 08. Tidak ada perubahan operasional TK, SD atau kelas 6.
+- SQLite memori dan PostgreSQL 17 terisolasi masing-masing lulus 60 tes dan 941 asersi. Tes dokumen PSB sempat menerima 404 saat kedua rangkaian berjalan paralel dengan penyimpanan uji bersama. Seluruh regresi PostgreSQL lulus saat dijalankan terpisah. Pint dan build Nuxt lulus.
+- Chromium dengan data sintetis memperlihatkan 3, 5, 4, 6 menghasilkan 4,5 di riwayat dan detail. Indikator kosong tidak mendapat skor. Akun Self tidak melihat skor gabungan. Perintah kedua tidak membuat hasil tambahan.
+- Task 09B, 09C dan 09D belum diimplementasikan.

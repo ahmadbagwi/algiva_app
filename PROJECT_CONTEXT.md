@@ -23,7 +23,7 @@ CMS di luar kebutuhan PSB, M04, M05, kinerja di luar ABS dan pengembangan lanjut
 |---|---|---|
 | M00 | Core System | Akun, akses, master data, penugasan, konfigurasi, notifikasi, audit dan CMS Berita |
 | M01 | Penerimaan Siswa Baru (PSB) | Registrasi, pembayaran, berkas, seleksi dan konversi |
-| M02 | Asesmen Siswa | Talent Journey dan tahapan perkembangan sampai kelas 6 SD |
+| M02 | Asesmen Siswa | Perkembangan SD kelas 1–5 dan laporan kesimpulan kelas 6 sesuai target 09D |
 | M03 | Asesmen SDM dan Penilaian Kinerja | Budaya Al Giva (ABS), penilaian umum dan divisi |
 | M04 | Pusat Data dan Dokumen | Dokumen publik dan terbatas, portofolio SDM serta materi kelas |
 | M05 | Saran dan Masukan | Masukan orangtua per periode dan tindak lanjut |
@@ -58,14 +58,15 @@ Operator menugaskan guru untuk satu siswa, beberapa siswa terpilih atau seluruh 
 
 - **Referensi prototipe, tidak otomatis digunakan pada formulir baru.** **Sifat Bakat** memakai 102 pernyataan, 34 tema dan tujuh sifat dominan. **Potensi Kekuatan** memakai 40 aktivitas di tujuh area dengan Enjoy dan Easy. Jika penggunaannya disetujui, pertahankan pemetaan, tampilan dan perilaku asli v15 yang terverifikasi. Jangan menebak aturan kesimpulan profil atau menyamakan instrumen guru dengan orangtua.
 - **TK A/B** mencakup bahasa, logika berpikir, kemandirian dan sosialisasi, serta sensori motor dengan subkategori. BB berarti Belum Berkembang, MB Mulai Berkembang, BSH Berkembang Sesuai Harapan, BSB Berkembang Sangat Baik.
-- **SD 1–6** mencakup literasi, numerasi, motorik dan sosial emosional. Bintang 1–4 berarti Belum Berkembang, Mulai Berkembang, Cukup Berkembang dan Berkembang. Bagian D sosial emosional berupa narasi wajib guru tanpa skor otomatis. Indikator berbeda menurut jenjang.
-- **Setelah kelas 6** gunakan histori untuk rekap bakat, minat dan potensi. Jika melanjutkan ke SMP Al Giva, sistem memberi notifikasi kepada operator/guru untuk aktivasi akun manual. Siswa dapat mengakses materi dan data yang diizinkan. Tolak asesmen baru termasuk melalui API.
+- **Template SD 1–6 yang tersedia** mencakup literasi, numerasi, motorik dan sosial emosional. Bintang 1–4 berarti Belum Berkembang, Mulai Berkembang, Cukup Berkembang dan Berkembang. Bagian D sosial emosional berupa narasi wajib guru tanpa skor otomatis. Indikator berbeda menurut jenjang.
+- **Target 09D** menggunakan riwayat asesmen setiap semester SD kelas 1–5. Kelas 6 menerima laporan kesimpulan minat dan bakat tanpa asesmen perkembangan baru. Metode pemetaan, perhitungan dan interpretasi menunggu konfirmasi AlGiva. Operasi kelas 6 tetap seperti sebelumnya hingga 09D. Admin dapat menonaktifkan template tanpa menghapus data.
+- **Setelah kelas 6** pertahankan akses histori sesuai izin. Jika melanjutkan ke SMP Al Giva, sistem memberi notifikasi kepada operator/guru untuk aktivasi akun manual. Siswa dapat mengakses materi dan data yang diizinkan. Tolak asesmen baru termasuk melalui API.
 
 ### M03 · Budaya dan kinerja SDM
 
 Guru dan non-guru menggunakan instrumen umum atau per divisi. ABS mengelompokkan indikator perilaku menurut budaya dan nilai Akhlak, Learning, Giving, Inspiring dan Visionary. Lengkapi indikator dari sumber sekolah karena contoh terpotong. Absensi di luar cakupan.
 
-SDM mengisi Self dan atasan yang ditugaskan mengisi Manager dengan jawaban terpisah. Admin menugaskan Manager yang dapat melihat Self. Referensikan indikator dan versi yang sama, pisahkan jawaban dan identitas penilai. Tampilkan rekap kedua penilai per semester dan hasil tahunan sesuai rumus yang disetujui. Hitung rata-rata indikator, Core Value dan keseluruhan ABS. Empat komponen tahunan masing-masing berbobot 25%. Tandai hasil belum lengkap sebagai sementara.
+SDM mengisi Self dan atasan yang ditugaskan mengisi Manager dengan jawaban terpisah. Admin menugaskan Manager yang dapat melihat Self. Referensikan indikator dan versi yang sama, pisahkan jawaban dan identitas penilai. Tampilkan rekap kedua penilai per semester dan hasil tahunan sesuai rumus yang disetujui. Pada 09A rata-ratakan empat komponen final per indikator, masing-masing berbobot 25%. Jika ada nilai kosong, tampilkan Penilaian Belum Lengkap tanpa skor sementara. Agregasi Core Value dan keseluruhan menunggu persetujuan di 09B.
 
 ### M04 · Akses berkas
 
@@ -117,8 +118,8 @@ Instrumen hanya dapat dipakai setelah aturan pengolahan tersedia. Perubahan memb
 | PD-014 | Satu orangtua dapat memiliki beberapa anak. |
 | PD-015 | Guru ditugaskan per siswa atau per kelas. |
 | PD-016 | Instrumen orangtua dan guru dapat berbeda. |
-| PD-017 | Asesmen siswa berhenti setelah kelas 6. |
-| PD-018 | Setelah kelas 6 gunakan histori sebagai rekap. |
+| PD-017 | Diperbarui oleh PD-073. Pada 09D asesmen perkembangan berakhir di kelas 5 SD. |
+| PD-018 | Pada 09D gunakan histori kelas 1–5 untuk laporan kesimpulan di kelas 6. |
 | PD-019 | Aktivasi akun SMP manual operator/guru berdasarkan notifikasi. |
 | PD-020 | Asesmen SDM dan kinerja guru satu modul. |
 | PD-021 | Self dan Manager memakai indikator sama, jawaban terpisah. |

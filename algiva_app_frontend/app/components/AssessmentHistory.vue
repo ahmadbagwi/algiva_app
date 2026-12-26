@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AbsCalculation } from "~/utils/abs";
 import type { Named, TaskRow } from "~/utils/assignments";
 type Stats = {
   participants: number;
@@ -35,6 +36,7 @@ type Value = {
   stars: number | null;
 };
 type Detail = {
+  calculation: AbsCalculation | null;
   full_access: boolean;
   comparable: boolean;
   columns: Record<string, Task>;
@@ -88,9 +90,7 @@ const options = ref<Record<string, Named[]>>({}),
 const busy = ref(false),
   error = ref("");
 const keys = computed(() =>
-  student.value
-    ? Object.keys(detail.value?.columns ?? {})
-    : ["1_self", "1_manager", "2_self", "2_manager"],
+  student.value ? Object.keys(detail.value?.columns ?? {}) : [...absComponents],
 );
 function state(t?: Task) {
   return t
@@ -228,6 +228,10 @@ onMounted(() => list(1, 1, true));
             </p>
           </template>
         </div>
+        <p v-if="!student && detail.calculation">
+          Aturan {{ detail.calculation.rule_version }} · Dihitung
+          {{ displayWib(detail.calculation.calculated_at) }} WIB
+        </p>
         <p>— berarti tidak ada nilai final yang dapat ditampilkan.</p>
         <div class="scroll">
           <table>
@@ -237,6 +241,7 @@ onMounted(() => list(1, 1, true));
                 <th v-if="!student">Deskripsi budaya</th>
                 <th>Indikator</th>
                 <th v-for="k in keys" :key="k">{{ title(k) }}</th>
+                <th v-if="!student">Skor akhir indikator</th>
               </tr>
             </thead>
             <tbody>
@@ -251,6 +256,7 @@ onMounted(() => list(1, 1, true));
                       : format(row.values[k])
                   }}
                 </td>
+                <td v-if="!student">{{ scoreLabel(detail, row.id) }}</td>
               </tr>
             </tbody>
           </table>

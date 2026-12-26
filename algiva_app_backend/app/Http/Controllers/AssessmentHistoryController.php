@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Assessment\AssessmentResponses;
+use App\Assessment\Calculation\AbsCalculator;
 use App\Assessment\HistoryAccess;
 use App\Assignments\Assignment;
 use App\Models\Stage;
@@ -12,7 +13,7 @@ use Illuminate\Http\Request;
 
 class AssessmentHistoryController extends Controller
 {
-    public function __construct(private HistoryAccess $access, private AssessmentResponses $responses) {}
+    public function __construct(private HistoryAccess $access, private AssessmentResponses $responses, private AbsCalculator $calculator) {}
 
     private const FILTERS = ['year_id' => 'year', 'semester_id' => 'semester', 'period_id' => 'period', 'template_id' => 'template', 'version_id' => 'version', 'grade_id' => 'grade', 'classroom_id' => 'classroom'];
 
@@ -153,7 +154,13 @@ class AssessmentHistoryController extends Controller
             }
         }
 
-        return ['columns' => $meta, 'rows' => array_values($rows), 'comparable' => count($records->pluck('version_id')->unique()) === 1,
+        $annualResult = [];
+        if ($target === 'staff') {
+            $result = $this->calculator->calculate($records);
+            $annualResult = ['calculation' => $result?->only(['rule_version', 'calculated_at', 'scores'])];
+        }
+
+        return $annualResult + ['columns' => $meta, 'rows' => array_values($rows), 'comparable' => count($records->pluck('version_id')->unique()) === 1,
             'full_access' => $this->access->admin($user)];
     }
 }
